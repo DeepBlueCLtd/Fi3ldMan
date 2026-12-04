@@ -153,7 +153,7 @@ test asserts what it marks rather than only that it registered.
 
 ## Which output is tested
 
-In order: `PUBLISH_DIR` if set, else `publications/pub-5/dita/out/webhelp-responsive`
+In order: `PUBLISH_DIR` if set, else `publications/pub-5/out`
 (where the `Fieldman Webhelp 2026` scenario writes), else
 `site/pub-5/oxygen-28`. That last is the frozen 28.1 publish; the fallback keeps
 the suite runnable on a fresh clone, where the output directory is gitignored.
