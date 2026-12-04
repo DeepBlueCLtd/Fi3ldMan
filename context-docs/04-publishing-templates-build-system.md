@@ -142,7 +142,7 @@ The header fragment contains:
 ### `f13ldman.css` - Custom Branding
 
 Key style rules:
-- **Container**: Full width (max-width: 100%)
+- **Container**: Oxygen's own 1600px cap, centred — not overridden (a `max-width: 100%` override was removed for issue #206). The header bar stays full width via `.c-full-width`
 - **Sections**: Top border (8px solid #448), large bottom padding (200px)
 - **Tiles**: Flexbox layout, 2 columns on desktop, stacked on mobile (breakpoint ~985px)
 - **PlatformData tile**: Full width (100%) via `[data-id]` selector

@@ -1,8 +1,10 @@
 /* user-defined CSS */
 
-.container-fluid {
-  max-width: 100% !important;
-}
+/* No override of `.container-fluid` here, deliberately. Oxygen caps the page
+   body at `max-width: 1600px` and centres it, which gives the wide left and
+   right margins on a large screen. An earlier `max-width: 100% !important`
+   stripped that cap and pushed content to within ~20px of the left edge
+   (issue #206). The header stays full width via `.c-full-width` below. */
 
 /* Icons in the related-links panel.
 
