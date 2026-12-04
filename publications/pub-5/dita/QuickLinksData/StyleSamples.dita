@@ -425,6 +425,26 @@
 					<image height="177" href="../Britain.Legacy/Content/Images/leyland_2.jpg" width="133"/>
 				</xref>
 			</div>
+
+			<!--
+				Authored image heights (issue #208): two plain images, not linked, so
+				neither the tile rule nor the row rule above reaches them. Only the
+				height attributes can size them.
+
+				Both are authored 177 high. daf_1 is authored at its own shape (natural
+				275x183). leyland_1 is not: it is a 453x600 portrait authored 259x177,
+				as unit_banjo.dita has it. If Oxygen's `.image { height: auto }` wins,
+				leyland_1 renders about 259x343, twice the height of its neighbour.
+				`img.image[height] { height: revert-layer }` in f13ldman.css stops that.
+			-->
+			<p outputclass="h1">Authored image height</p>
+			<p>Two unlinked images, both authored 177px high. They should be the same
+				height. A portrait twice the height of its neighbour means the authored
+				height is being ignored.</p>
+			<p>
+				<image height="177" href="../Britain.Legacy/Content/Images/daf_1.jpeg" width="266"/>
+				<image height="177" href="../Britain.Legacy/Content/Images/leyland_1.jpg" width="259"/>
+			</p>
 		</section>
 	</refbody>
 	<!--

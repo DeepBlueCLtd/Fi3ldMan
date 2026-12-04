@@ -514,6 +514,53 @@ test.describe('linked images', () => {
   })
 })
 
+/*
+ * Authored image heights (issue #208).
+ *
+ * From Oxygen 26, Oxygen's topic.css carries `.image { height: auto }`, which
+ * overrides every `<image height=>` attribute. An image authored 259x177 then
+ * renders 259 wide at its own aspect ratio, so a portrait comes out twice the
+ * height of a landscape neighbour authored at the same 177. f13ldman.css
+ * restores the attribute with `img.image[height] { height: revert-layer }`.
+ *
+ * The tile and row rules above force their own sizes and would pass either
+ * way, so this reads the sample on StyleSamples.dita that neither reaches: two
+ * unlinked images side by side in a <p>, one a portrait authored far from its
+ * real shape. Checked red then green by hand on 2026-12-04, publishing with
+ * and without the rule.
+ *
+ * Skipped when the publish has no such sample, which is every frozen snapshot:
+ * the sample was added to the source after they were taken.
+ */
+test.describe('authored image heights', () => {
+  test('unlinked images render at their authored height', async ({ page }) => {
+    const assets = await visit(page, PAGES.styleSamples, { optional: true })
+    test.skip(!assets, 'this publish has no StyleSamples page')
+
+    const images = page.locator('.body p > img.image[height]')
+    test.skip(
+      (await images.count()) < 2,
+      'this publish predates the authored-height sample on StyleSamples.dita',
+    )
+
+    const measured = await images.evaluateAll((imgs) =>
+      imgs.map((img) => ({
+        src: img.getAttribute('src') || '',
+        height: img.getBoundingClientRect().height,
+        attrHeight: Number(img.getAttribute('height')),
+      })),
+    )
+
+    for (const m of measured) {
+      expect(
+        m.height,
+        `${m.src} is authored height="${m.attrHeight}" but renders ` +
+          `${m.height}px — Oxygen's .image { height: auto } is winning again`,
+      ).toBe(m.attrHeight)
+    }
+  })
+})
+
 test.describe('headings', () => {
   /*
    * `.title:has(> .title-country)` lays a heading out as a flex row only when
