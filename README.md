@@ -58,7 +58,7 @@ which is what Pages serves. It also gives every pull request that changes
 ## Publishing a change
 
 1. Author DITA in Oxygen and run the publication's WebHelp scenario. Output
-   lands in the gitignored `publications/<pub>/dita/out/`.
+   lands in the gitignored `publications/<pub>/out/`.
 2. Verify it:
    ```bash
    python publications/pub-5/check-publish.py <output-dir>   # pages, refs, scripts
