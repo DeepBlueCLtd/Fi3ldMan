@@ -67,23 +67,24 @@ test.describe('protection banners', () => {
 })
 
 test.describe('layout overrides', () => {
-  test('the content container is uncapped', async ({ page }) => {
+  test('the content container keeps Oxygen’s width cap', async ({ page }) => {
     await visit(page, PAGES.topic)
-    // Defensive against Oxygen capping .container-fluid in some future era.
-    // Asserting it also proves f13ldman.css is applied at all.
+    // Oxygen caps the body at 1600px and centres it; that cap is what gives
+    // the page its left margin on a wide screen. A `max-width: 100%` override
+    // in f13ldman.css removed it and the author objected (issue #206). Output
+    // published before that fix fails here, which is the point.
     expect(
       await computed(page, '#wh_topic_container', 'max-width'),
-      'the content container has picked up a width cap',
-    ).toBe('100%')
+      'the content container has lost its width cap — check f13ldman.css for a .container-fluid override',
+    ).toBe('1600px')
   })
 
   test('the nav bar is not width-capped', async ({ page }) => {
     await visit(page, PAGES.topic)
-    // f13ldman.css says `.c-full-width { max-width: unset }`, which would
-    // compute to `none` on its own. It does not: the element is also a
-    // .container-fluid, and our own `max-width: 100% !important` outranks the
-    // unset. Same outcome, different value — so assert the outcome (no fixed
-    // cap) rather than the literal, and don't "fix" the rule to match.
+    // f13ldman.css says `.c-full-width { max-width: unset }`, which computes
+    // to `none`. Output published before issue #206 gives `100%` instead: a
+    // `.container-fluid { max-width: 100% !important }` rule outranked the
+    // unset. Same outcome, so assert the outcome (no fixed cap), not a literal.
     const maxWidth = await computed(page, '.c-full-width', 'max-width')
     expect(
       ['none', '100%'],

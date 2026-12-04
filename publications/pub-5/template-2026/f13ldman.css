@@ -1,8 +1,10 @@
 /* user-defined CSS */
 
-.container-fluid {
-  max-width: 100% !important;
-}
+/* No override of `.container-fluid` here, deliberately. Oxygen caps the page
+   body at `max-width: 1600px` and centres it, which gives the wide left and
+   right margins on a large screen. An earlier `max-width: 100% !important`
+   stripped that cap and pushed content to within ~20px of the left edge
+   (issue #206). The header stays full width via `.c-full-width` below. */
 
 /* Icons in the related-links panel.
 
@@ -504,6 +506,29 @@ padding: 0 10px;
 }
 
 /*
+ * Honour the authored image height (issue #208).
+ *
+ * Oxygen 25's topic.css had `.image:not(img[height]) { height: auto }`, which
+ * left an image that carried a height attribute alone. From Oxygen 26 the rule
+ * is `.image, .image:not(img[height]) { height: auto }`, and the bare `.image`
+ * catches every image. So `<image width="274" height="177">` renders 274 wide
+ * at the image's own aspect ratio: a portrait photo comes out taller than a
+ * landscape one, though both are authored at the same size.
+ *
+ * `revert-layer` discards Oxygen's declaration and falls back to the
+ * presentational hint, i.e. the HTML height attribute. That is what Oxygen 25
+ * did. Images with no height attribute are not matched and keep `height: auto`.
+ * The equal-height rules below are more specific and still win where they
+ * apply.
+ *
+ * With both attributes honoured, an image whose real aspect ratio differs from
+ * the authored box is stretched to fit, as it was under Oxygen 25.
+ */
+img.image[height] {
+  height: revert-layer;
+}
+
+/*
  * ---------------------------------------------------------------------------
  * Equal-height linked images.
  *
@@ -522,12 +547,11 @@ padding: 0 10px;
  *                              tiles form an even grid. An image whose real
  *                              aspect ratio differs is stretched to fit.
  *
- * The table case has to restate the authored size rather than defer to the
- * `<image width= height=>` attributes, because it cannot defer to them: HTML
- * presentational attributes lose to *any* author declaration, and Oxygen's
- * `.image { height: auto }` is one. The attribute can never win on its own, so
- * the only way to honour the authored size is for the CSS to carry the same
- * numbers.
+ * The table case restates the authored size rather than deferring to the
+ * `<image width= height=>` attributes. It was written when the attributes
+ * always lost to Oxygen's `.image { height: auto }`. The `revert-layer` rule
+ * above now lets them through, but the explicit numbers also guarantee an even
+ * grid when a topic's attributes are missing or wrong, so they stay.
  *
  * That makes these two variables and the content a matched pair. If you change
  * the tile size here, change `<image width= height=>` in the ImageLinksTable
