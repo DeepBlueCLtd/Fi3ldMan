@@ -104,7 +104,7 @@ Everything else in this folder is stock. These are the only customisations:
 | `page-templates/wt_search.html` | Removes the stock body-level search input (marked `FI3LDMAN DELTA`) |
 | `page-templates/wt_terms.html` | None — byte-identical to stock |
 | `xslt/`, `page-templates-fragments/`, `f13ldman.css`, `resources/corp_logo.png`, `resources/*.js`, `resources/images/*` | Fi3ldMan-owned |
-| `resources/gramframe.bundle.js` | **Vendored, not Fi3ldMan-owned** — GramFrame **v0.2.0**. Pub-10's spectrogram viewer; loaded by every publication, a no-op where there is no `gram-config` table. Never edit in place; refresh from a release, see "Refreshing GramFrame" |
+| `resources/gramframe.bundle.js` | **Vendored, not Fi3ldMan-owned** — GramFrame **v0.3.2**. Pub-10's spectrogram viewer; loaded by every publication, a no-op where there is no `gram-config` table. Never edit in place; refresh from a release, see "Refreshing GramFrame" |
 | `resources/template-version.txt` | Fi3ldMan-owned. Version stamp — committed as a placeholder, rewritten by the release script. Rides into the published output on the `resources/**/*` fileset |
 | `oxygen.css`, `oxygen-theme.css`, `oxygen-print.css`, `notes.css` | Stock — replaced wholesale on upgrade, never edited. `notes.css` looks like ours and is not: Oxygen generates it from the note-styling options picked when a template is created |
 
