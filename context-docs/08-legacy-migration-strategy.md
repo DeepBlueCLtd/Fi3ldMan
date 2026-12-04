@@ -92,9 +92,15 @@ An early architectural decision (Issue #8) chose **DITA-Heavy**: publish the ent
 
 | Platform | Purpose | Status |
 |----------|---------|--------|
-| Heroku | Static content serving trial | Abandoned |
+| Heroku | Static content serving trial | Retired (app `f13ldman-main` deleted, Dec 2026) |
 | `serve` (npm) | Local development server | Active |
 | GitHub Pages | Demo hosting | Active |
 | Oxygen WebHelp | Production publishing | Active |
+
+The Heroku trial was abandoned in June 2023, but its `f13ldman-main` app kept
+auto-deploying from `main` until it was deleted in December 2026, after its
+stack-deprecation build warnings were mistaken for a Node upgrade (#209). Do not
+re-add an `engines` pin, a `Procfile` or a Heroku deploy: GitHub Pages is the
+only hosted copy.
 
 *Key issues: #30, #164; Key PR: #33*
