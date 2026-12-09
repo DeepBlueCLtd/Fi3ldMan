@@ -5,7 +5,7 @@
   document.head.appendChild(style);
 
   "use strict";
-  const VERSION = "0.3.2";
+  const VERSION = "0.4.0";
   function getVersion() {
     return VERSION;
   }
@@ -489,7 +489,7 @@
     const percentage = x / width * 100;
     indicator.style.left = `${Math.max(0, Math.min(100, percentage))}%`;
   }
-  const SVG_NS$6 = "http://www.w3.org/2000/svg";
+  const SVG_NS$7 = "http://www.w3.org/2000/svg";
   const DEFAULT_SYMBOL = "cross";
   const SYMBOL_CATALOG = ["cross", "circle", "square", "diamond", "triangle", "triangle-down", "star"];
   const SYMBOL_DISPLAY_NAMES = {
@@ -541,7 +541,7 @@
     let el;
     switch (resolved) {
       case "square": {
-        el = document.createElementNS(SVG_NS$6, "rect");
+        el = document.createElementNS(SVG_NS$7, "rect");
         el.setAttribute("x", String(cx - r));
         el.setAttribute("y", String(cy - r));
         el.setAttribute("width", String(2 * r));
@@ -549,7 +549,7 @@
         break;
       }
       case "diamond": {
-        el = document.createElementNS(SVG_NS$6, "polygon");
+        el = document.createElementNS(SVG_NS$7, "polygon");
         el.setAttribute("points", toPoints([
           [cx, cy - r],
           [cx + r, cy],
@@ -559,7 +559,7 @@
         break;
       }
       case "triangle": {
-        el = document.createElementNS(SVG_NS$6, "polygon");
+        el = document.createElementNS(SVG_NS$7, "polygon");
         el.setAttribute("points", toPoints([
           [cx, cy - r],
           [cx + r, cy + r],
@@ -568,7 +568,7 @@
         break;
       }
       case "triangle-down": {
-        el = document.createElementNS(SVG_NS$6, "polygon");
+        el = document.createElementNS(SVG_NS$7, "polygon");
         el.setAttribute("points", toPoints([
           [cx, cy + r],
           [cx + r, cy - r],
@@ -577,13 +577,13 @@
         break;
       }
       case "star": {
-        el = document.createElementNS(SVG_NS$6, "polygon");
+        el = document.createElementNS(SVG_NS$7, "polygon");
         el.setAttribute("points", toPoints(starPoints(cx, cy, r, r * 0.5)));
         break;
       }
       case "circle":
       default: {
-        el = document.createElementNS(SVG_NS$6, "circle");
+        el = document.createElementNS(SVG_NS$7, "circle");
         el.setAttribute("cx", String(cx));
         el.setAttribute("cy", String(cy));
         el.setAttribute("r", String(r));
@@ -598,7 +598,7 @@
   function createColorIndicator(symbol, color, size = 16) {
     const mark = createSymbolMark(symbol, size / 2, size / 2, size * 0.75, color);
     if (mark) {
-      const svg = document.createElementNS(SVG_NS$6, "svg");
+      const svg = document.createElementNS(SVG_NS$7, "svg");
       svg.setAttribute("class", "gram-frame-symbol-swatch");
       svg.setAttribute("width", String(size));
       svg.setAttribute("height", String(size));
@@ -1129,7 +1129,7 @@
     const secondsText = remainingSeconds.toFixed(decimals).padStart(decimals + 3, "0");
     return `${sign}${paddedMinutes}:${secondsText}`;
   }
-  const SVG_NS$5 = "http://www.w3.org/2000/svg";
+  const SVG_NS$6 = "http://www.w3.org/2000/svg";
   const LABEL_PLATE_CLASS = "gram-frame-label-plate";
   const LABEL_PLATE_GROUP_CLASS = "gram-frame-label-plated";
   const LABEL_PLATE_FILL = "#fff";
@@ -1205,7 +1205,7 @@
     text.removeAttribute("stroke");
     text.removeAttribute("stroke-width");
     text.removeAttribute("paint-order");
-    const plate = document.createElementNS(SVG_NS$5, "rect");
+    const plate = document.createElementNS(SVG_NS$6, "rect");
     plate.setAttribute("class", LABEL_PLATE_CLASS);
     plate.setAttribute("x", String(box.x));
     plate.setAttribute("y", String(box.y));
@@ -1216,7 +1216,7 @@
     plate.setAttribute("fill", fill);
     const group = (
       /** @type {SVGGElement} */
-      document.createElementNS(SVG_NS$5, "g")
+      document.createElementNS(SVG_NS$6, "g")
     );
     group.setAttribute("class", LABEL_PLATE_GROUP_CLASS);
     group.appendChild(plate);
@@ -3748,6 +3748,80 @@
       instance.ui.spectrogramImage
     ).data;
   }
+  const SVG_NS$5 = "http://www.w3.org/2000/svg";
+  const CURSOR_LABEL_CLASS = "gram-frame-cursor-label";
+  const CURSOR_LABEL_FONT_SIZE = 12;
+  const POINTER_GAP = 12;
+  const labels = /* @__PURE__ */ new WeakMap();
+  function formatCursorFrequency(freq) {
+    return `${freq.toFixed(1)} Hz`;
+  }
+  function cursorLabelPlacement(pointer, area, textWidth, fontSize = CURSOR_LABEL_FONT_SIZE) {
+    const { above, below } = labelPlateExtents(fontSize);
+    const plateWidth = textWidth + LABEL_PLATE_PADDING_X * 2;
+    const right = area.left + area.width;
+    const bottom = area.top + area.height;
+    let textAnchor = (
+      /** @type {'start'|'end'} */
+      "start"
+    );
+    let x = pointer.x + POINTER_GAP + LABEL_PLATE_PADDING_X;
+    if (x - LABEL_PLATE_PADDING_X + plateWidth > right) {
+      textAnchor = "end";
+      x = pointer.x - POINTER_GAP - LABEL_PLATE_PADDING_X;
+      if (x + LABEL_PLATE_PADDING_X - plateWidth < area.left) {
+        textAnchor = "start";
+        x = area.left + LABEL_PLATE_PADDING_X;
+      }
+    }
+    let y = pointer.y - POINTER_GAP - below;
+    if (y - above < area.top) {
+      y = pointer.y + POINTER_GAP + above;
+      if (y + below > bottom) {
+        y = Math.max(area.top + above, bottom - below);
+      }
+    }
+    return { x, y, textAnchor };
+  }
+  function axesArea(viewport) {
+    const { left, top } = getImageBounds(viewport);
+    const { renderWidth, renderHeight } = getRenderDimensions(viewport);
+    return { left, top, width: renderWidth, height: renderHeight };
+  }
+  function showCursorLabel(svg, viewport, cursor) {
+    const content = formatCursorFrequency(cursor.freq);
+    const width = measureLabelWidth(content, CURSOR_LABEL_FONT_SIZE);
+    const { x, y, textAnchor } = cursorLabelPlacement(
+      { x: cursor.svgX, y: cursor.svgY },
+      axesArea(viewport),
+      width
+    );
+    const text = document.createElementNS(SVG_NS$5, "text");
+    text.setAttribute("x", String(x));
+    text.setAttribute("y", String(y));
+    text.setAttribute("text-anchor", textAnchor);
+    text.setAttribute("font-size", String(CURSOR_LABEL_FONT_SIZE));
+    text.setAttribute("font-family", "Arial, sans-serif");
+    text.setAttribute("font-weight", "bold");
+    text.textContent = content;
+    let group = labels.get(svg);
+    if (!group || group.parentNode !== svg) {
+      group = /** @type {SVGGElement} */
+      document.createElementNS(SVG_NS$5, "g");
+      group.setAttribute("class", CURSOR_LABEL_CLASS);
+      group.setAttribute("aria-hidden", "true");
+      group.setAttribute("pointer-events", "none");
+      labels.set(svg, group);
+    }
+    svg.appendChild(group);
+    group.replaceChildren(plateLabel(text));
+  }
+  function hideCursorLabel(svg) {
+    const group = labels.get(svg);
+    if (group) {
+      group.remove();
+    }
+  }
   const SVG_NS$4 = "http://www.w3.org/2000/svg";
   const ICON_BOX = 24;
   const LINE_BOX = 16;
@@ -4784,11 +4858,13 @@
         time: dataCoords.time
       };
       updateUniversalCursorReadouts(instance, dataCoords);
+      showCursorLabel(instance.ui.svg, state, state.cursorPosition);
       if (instance.currentMode && typeof instance.currentMode.handleMouseMove === "function") {
         instance.currentMode.handleMouseMove(event, dataCoords);
       }
     } else {
       state.cursorPosition = null;
+      hideCursorLabel(instance.ui.svg);
       if (acceptsOffImageDrag(instance) && instance.currentMode && typeof instance.currentMode.handleMouseMove === "function") {
         instance.currentMode.handleMouseMove(event, unboundedDataCoords(instance, event));
       }
@@ -4857,6 +4933,7 @@
   function handleMouseLeave(instance) {
     cancelActiveDrag(instance);
     instance.state.cursorPosition = null;
+    hideCursorLabel(instance.ui.svg);
     if (instance.currentMode && typeof instance.currentMode.handleMouseLeave === "function") {
       instance.currentMode.handleMouseLeave();
     }
