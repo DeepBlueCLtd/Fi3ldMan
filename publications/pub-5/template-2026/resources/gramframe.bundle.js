@@ -5,7 +5,7 @@
   document.head.appendChild(style);
 
   "use strict";
-  const VERSION = "0.5.0";
+  const VERSION = "0.6.0";
   function getVersion() {
     return VERSION;
   }
@@ -4971,9 +4971,9 @@
   const SELECTED_LABEL_CLASS = "gram-frame-selected-label";
   const HALO_COLOR = "rgba(255, 255, 255, 0.6)";
   const HALO_GROWTH = 2;
-  const BRIGHTENED_CLASS = "gram-frame-selected-pin";
-  const BRIGHTEN_TOWARD_WHITE = 0.5;
-  const BRIGHTENED_TYPES = /* @__PURE__ */ new Set(["harmonicSet", "sidebandSet"]);
+  const DEEPENED_CLASS = "gram-frame-selected-pin";
+  const DEEPEN_TOWARD_BLACK = 0.4;
+  const DEEPENED_TYPES = /* @__PURE__ */ new Set(["harmonicSet", "sidebandSet"]);
   const ID_ATTRIBUTES = {
     marker: "data-marker-id",
     harmonicSet: "data-harmonic-set-id",
@@ -4997,8 +4997,8 @@
         targets.add(target);
       }
     });
-    const brighten = BRIGHTENED_TYPES.has(selection.selectedType || "");
-    targets.forEach((target) => decorate(group, target, brighten));
+    const deepenSet = DEEPENED_TYPES.has(selection.selectedType || "");
+    targets.forEach((target) => decorate(group, target, deepenSet));
   }
   function topLevel(group, element) {
     let node = element;
@@ -5012,13 +5012,13 @@
     group.querySelectorAll(`.${SELECTED_LABEL_CLASS}`).forEach((label) => {
       label.classList.remove(SELECTED_LABEL_CLASS);
     });
-    group.querySelectorAll(`.${BRIGHTENED_CLASS}`).forEach(restoreInk);
+    group.querySelectorAll(`.${DEEPENED_CLASS}`).forEach(restoreInk);
   }
-  function decorate(group, target, brighten) {
+  function decorate(group, target, deepenSet) {
     plates(target).forEach((plate) => plate.classList.add(SELECTED_LABEL_CLASS));
-    if (brighten) {
+    if (deepenSet) {
       if (!target.classList.contains("gram-frame-label-plated")) {
-        [target, ...Array.from(target.querySelectorAll("*"))].filter((element) => !element.closest(".gram-frame-label-plated")).forEach(brightenInk);
+        [target, ...Array.from(target.querySelectorAll("*"))].filter((element) => !element.closest(".gram-frame-label-plated")).forEach(deepenInk);
       }
       return;
     }
@@ -5067,17 +5067,17 @@
     }
     element.setAttribute("opacity", "1");
   }
-  function brightenInk(element) {
+  function deepenInk(element) {
     let changed = false;
     for (const name of ["stroke", "fill"]) {
-      const lighter = lighten(element.getAttribute(name));
-      if (lighter) {
+      const deeper = deepen(element.getAttribute(name));
+      if (deeper) {
         element.setAttribute(
           `data-gf-${name}`,
           /** @type {string} */
           element.getAttribute(name)
         );
-        element.setAttribute(name, lighter);
+        element.setAttribute(name, deeper);
         changed = true;
       }
     }
@@ -5089,7 +5089,7 @@
       element.setAttribute("data-gf-opacity", opacity);
     }
     element.setAttribute("opacity", "1");
-    element.classList.add(BRIGHTENED_CLASS);
+    element.classList.add(DEEPENED_CLASS);
   }
   function restoreInk(element) {
     for (const name of ["stroke", "fill", "opacity"]) {
@@ -5101,9 +5101,9 @@
         element.removeAttribute("opacity");
       }
     }
-    element.classList.remove(BRIGHTENED_CLASS);
+    element.classList.remove(DEEPENED_CLASS);
   }
-  function lighten(colour) {
+  function deepen(colour) {
     const match = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(colour || "");
     if (!match) {
       return null;
@@ -5111,7 +5111,7 @@
     const hex = match[1].length === 3 ? match[1].split("").map((digit) => digit + digit).join("") : match[1];
     return "#" + [0, 2, 4].map((at) => {
       const channel = parseInt(hex.slice(at, at + 2), 16);
-      const mixed = Math.round(channel + (255 - channel) * BRIGHTEN_TOWARD_WHITE);
+      const mixed = Math.round(channel * (1 - DEEPEN_TOWARD_BLACK));
       return mixed.toString(16).padStart(2, "0");
     }).join("");
   }
