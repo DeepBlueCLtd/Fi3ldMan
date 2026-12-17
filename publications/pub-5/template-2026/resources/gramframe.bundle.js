@@ -5,7 +5,7 @@
   document.head.appendChild(style);
 
   "use strict";
-  const VERSION = "0.4.0";
+  const VERSION = "0.5.0";
   function getVersion() {
     return VERSION;
   }
@@ -4971,6 +4971,9 @@
   const SELECTED_LABEL_CLASS = "gram-frame-selected-label";
   const HALO_COLOR = "rgba(255, 255, 255, 0.6)";
   const HALO_GROWTH = 2;
+  const BRIGHTENED_CLASS = "gram-frame-selected-pin";
+  const BRIGHTEN_TOWARD_WHITE = 0.5;
+  const BRIGHTENED_TYPES = /* @__PURE__ */ new Set(["harmonicSet", "sidebandSet"]);
   const ID_ATTRIBUTES = {
     marker: "data-marker-id",
     harmonicSet: "data-harmonic-set-id",
@@ -4994,7 +4997,8 @@
         targets.add(target);
       }
     });
-    targets.forEach((target) => decorate(group, target));
+    const brighten = BRIGHTENED_TYPES.has(selection.selectedType || "");
+    targets.forEach((target) => decorate(group, target, brighten));
   }
   function topLevel(group, element) {
     let node = element;
@@ -5008,9 +5012,16 @@
     group.querySelectorAll(`.${SELECTED_LABEL_CLASS}`).forEach((label) => {
       label.classList.remove(SELECTED_LABEL_CLASS);
     });
+    group.querySelectorAll(`.${BRIGHTENED_CLASS}`).forEach(restoreInk);
   }
-  function decorate(group, target) {
+  function decorate(group, target, brighten) {
     plates(target).forEach((plate) => plate.classList.add(SELECTED_LABEL_CLASS));
+    if (brighten) {
+      if (!target.classList.contains("gram-frame-label-plated")) {
+        [target, ...Array.from(target.querySelectorAll("*"))].filter((element) => !element.closest(".gram-frame-label-plated")).forEach(brightenInk);
+      }
+      return;
+    }
     const halo = buildHalo(target);
     if (halo) {
       group.insertBefore(halo, target);
@@ -5055,6 +5066,54 @@
       element.setAttribute("stroke-width", String(width + HALO_GROWTH));
     }
     element.setAttribute("opacity", "1");
+  }
+  function brightenInk(element) {
+    let changed = false;
+    for (const name of ["stroke", "fill"]) {
+      const lighter = lighten(element.getAttribute(name));
+      if (lighter) {
+        element.setAttribute(
+          `data-gf-${name}`,
+          /** @type {string} */
+          element.getAttribute(name)
+        );
+        element.setAttribute(name, lighter);
+        changed = true;
+      }
+    }
+    if (!changed) {
+      return;
+    }
+    const opacity = element.getAttribute("opacity");
+    if (opacity !== null) {
+      element.setAttribute("data-gf-opacity", opacity);
+    }
+    element.setAttribute("opacity", "1");
+    element.classList.add(BRIGHTENED_CLASS);
+  }
+  function restoreInk(element) {
+    for (const name of ["stroke", "fill", "opacity"]) {
+      const original = element.getAttribute(`data-gf-${name}`);
+      if (original !== null) {
+        element.setAttribute(name, original);
+        element.removeAttribute(`data-gf-${name}`);
+      } else if (name === "opacity") {
+        element.removeAttribute("opacity");
+      }
+    }
+    element.classList.remove(BRIGHTENED_CLASS);
+  }
+  function lighten(colour) {
+    const match = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(colour || "");
+    if (!match) {
+      return null;
+    }
+    const hex = match[1].length === 3 ? match[1].split("").map((digit) => digit + digit).join("") : match[1];
+    return "#" + [0, 2, 4].map((at) => {
+      const channel = parseInt(hex.slice(at, at + 2), 16);
+      const mixed = Math.round(channel + (255 - channel) * BRIGHTEN_TOWARD_WHITE);
+      return mixed.toString(16).padStart(2, "0");
+    }).join("");
   }
   function setSelection(instance, type, id, index) {
     setFocusedInstance(instance);
