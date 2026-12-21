@@ -136,14 +136,11 @@ The separator lives **inside** the `<ph>`, with the name. That is the one place 
 ### Purpose
 Pub-9 is the redacted edition of Pub-10, not a separate publication. It is built from the same `publications/pub-10/dita/` source and the same publishing template, through one transformation-scenario filter that excludes `audience="-trainee"` — stripping the vessel identifications from the gram titles and the links to the worked analysis. The map title carries both edition names on the same axis, `audience="-trainee"` for "Pub-10" and `audience="trainee"` for "Pub-9", and the Pub-10 scenario excludes `audience="trainee"`, which is how one map publishes under either name. Published to `site/pub-9/current/` (10 pages, against Pub-10's 12). See `15-shared-publishing-template.md`.
 
-### Current State
-- **Mockup location**: `site/mockups/p9-10/p9/`
-- **No DITA source**: There is no `publications/pub-9/` directory yet
-- **Structure**: Mirrors Pub-10's structure (Grams, Introduction, gram-index)
-- **Content differences**: Subtle content variations from Pub-10 (~50 byte differences in key files)
+### Publishing
+Both editions are published from `DITA_project_pub10.xpr`, whose two scenarios write straight into `site/pub-10/current/` and `site/pub-9/current/` with `clean.output=yes`. There is no copy step: publish on a branch, review with `git status`, commit, and the PR preview shows the result. See "Publishing a change" in the root `README.md`.
 
-### Pub-9/10 Mockup Navigation
-The mockup hub at `site/mockups/p9-10/index.html` links to both P9 and P10 previews. Both mockups include the full Oxygen WebHelp framework with search, sorting, and harmonic analysis JavaScript.
+### Mockups
+The pre-DITA mockups are still at `site/mockups/p9-10/` (hub `index.html`, editions in `p9/` and `p10/`). They are no longer the source of either edition.
 
 ---
 

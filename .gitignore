@@ -131,12 +131,10 @@ node_modules
 /publications/pub-10/out/
 publications/pub-10/dita/out/
 publications/pub-5/dita/temp/
-# Oxygen writes pub-5 output here. It is scratch: the verified publish is
-# copied into site/pub-5/current/, and the frozen per-version snapshots it is
-# diffed against live in site/pub-5/oxygen-NN/.
+# Former Oxygen output folders. Every WebHelp scenario now writes straight
+# into site/<pub>/current/ (see README "Publishing a change"); these stay
+# ignored so an old local copy is not committed by accident.
 publications/pub-5/dita/out/
-# ...and here, since the scenario's output directory was moved alongside
-# pub-10's. Same status: scratch, never committed.
 /publications/pub-5/out/
 
 # Per-transfer integrity manifest for the publishing template (see

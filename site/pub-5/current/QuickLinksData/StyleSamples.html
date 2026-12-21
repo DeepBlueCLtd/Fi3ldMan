@@ -5,11 +5,11 @@
     <link rel="stylesheet" type="text/css" href="../oxygen-webhelp/app/jquery-ui.css?buildId=2026061900"/>
         
     <link rel="stylesheet" type="text/css" href="../oxygen-webhelp/app/topic.css?buildId=2026061900"/>
-<link rel="stylesheet" type="text/css" href="../oxygen-webhelp/template/oxygen-theme.css?buildId=20260911130918"/><link rel="stylesheet" type="text/css" href="../oxygen-webhelp/template/oxygen.css?buildId=20260911130918"/><link rel="stylesheet" type="text/css" href="../oxygen-webhelp/template/notes.css?buildId=20260911130918"/><link rel="stylesheet" type="text/css" href="../oxygen-webhelp/template/f13ldman.css?buildId=20260911130918"/>
-    <script src="../oxygen-webhelp/app/options/properties.js?buildId=20260911130918"></script>
-    <script src="../oxygen-webhelp/app/themes.js?buildId=20260911130918"></script>
+<link rel="stylesheet" type="text/css" href="../oxygen-webhelp/template/oxygen-theme.css?buildId=20261221122911"/><link rel="stylesheet" type="text/css" href="../oxygen-webhelp/template/oxygen.css?buildId=20261221122911"/><link rel="stylesheet" type="text/css" href="../oxygen-webhelp/template/notes.css?buildId=20261221122911"/><link rel="stylesheet" type="text/css" href="../oxygen-webhelp/template/f13ldman.css?buildId=20261221122911"/>
+    <script src="../oxygen-webhelp/app/options/properties.js?buildId=20261221122911"></script>
+    <script src="../oxygen-webhelp/app/themes.js?buildId=20261221122911"></script>
     <script src="../oxygen-webhelp/app/localization/strings.js?buildId=2026061900"></script>
-    <script src="../oxygen-webhelp/app/search/index/keywords.js?buildId=20260911130918"></script>
+    <script src="../oxygen-webhelp/app/search/index/keywords.js?buildId=20261221122911"></script>
     
     <script defer="defer" src="../oxygen-webhelp/app/jquery.js?buildId=2026061900"></script>
     <script defer="defer" src="../oxygen-webhelp/app/jquery-ui.js?buildId=2026061900"></script>
@@ -28,6 +28,7 @@
     <script defer="defer" src="../oxygen-webhelp/template/resources/sorttable.js?buildId=2026061900"></script>
     <script defer="defer" src="../oxygen-webhelp/template/resources/harmonics.js?buildId=2026061900"></script>
     <script defer="defer" src="../oxygen-webhelp/template/resources/gramframe.bundle.js?buildId=2026061900"></script>
+    <script defer="defer" src="../oxygen-webhelp/template/resources/gram-expand.js?buildId=2026061900"></script>
 </head>
 
     <body id="StyleSamples" class="wh_topic_page frmBody">
@@ -47,7 +48,7 @@
                 <div class="wh_logo_and_publication_title_container">
                     <div class="wh_logo_and_publication_title">
                         
-                        <a href="../index.html" class=" wh_logo d-none d-sm-block "><img src="../oxygen-webhelp/template/resources/corp_logo.png?buildId=20260911130918" alt="Field Manual v5 Mar 2025"/></a>
+                        <a href="../index.html" class=" wh_logo d-none d-sm-block "><img src="../oxygen-webhelp/template/resources/corp_logo.png?buildId=20261221122911" alt="Field Manual v5 Mar 2025"/></a>
                         <div class=" wh_publication_title "><a href="../index.html"><span class="title">Field Manual v5 Mar 2025</span></a></div>
                         
                     </div>
@@ -267,11 +268,15 @@
 			
 			<p class="- topic/p p h1">Item list</p>
 			<p class="- topic/p p">item-list wraps its links into a row of rounded buttons rather than
-				stacking them.</p>
+				stacking them. The links carry enterBtn too, because that is how pub-10's
+				gram index authors them, and an enterBtn inside an item-list is sized
+				down to three-quarters of the search box (issue #199) — the rule is
+				`.item-list .enterBtn`, and without this pairing no page in the sample
+				content would give tests/publish a button to measure.</p>
 			<p class="- topic/p p item-list">
-				<a class="- topic/xref xref" href="Abbreviations.html" title="Useful abbreviations">First item</a>
-				<a class="- topic/xref xref" href="VanesandCranes.html" title="Summaries of vanes and cranes in Northern and Southern Hemispheres">Second item</a>
-				<a class="- topic/xref xref" href="../Welcome.html" title="Cover Page for document set">Third item</a>
+				<a class="- topic/xref xref enterBtn" href="Abbreviations.html" title="Useful abbreviations">First item</a>
+				<a class="- topic/xref xref enterBtn" href="VanesandCranes.html" title="Summaries of vanes and cranes in Northern and Southern Hemispheres">Second item</a>
+				<a class="- topic/xref xref enterBtn" href="../Welcome.html" title="Cover Page for document set">Third item</a>
 			</p>
 
 			<p class="- topic/p p h1">Sortable table</p>
@@ -405,6 +410,16 @@
 					<img class="- topic/image image" height="177" src="../Britain.Legacy/Content/Images/leyland_2.jpg" width="133"/>
 				</a>
 			</div>
+
+			
+			<p class="- topic/p p h1">Authored image height</p>
+			<p class="- topic/p p">Two unlinked images, both authored 177px high. They should be the same
+				height. A portrait twice the height of its neighbour means the authored
+				height is being ignored.</p>
+			<p class="- topic/p p">
+				<img class="- topic/image image" height="177" src="../Britain.Legacy/Content/Images/daf_1.jpeg" width="266"/>
+				<img class="- topic/image image" height="177" src="../Britain.Legacy/Content/Images/leyland_1.jpg" width="259"/>
+			</p>
 		</section>
 	</div>
 	

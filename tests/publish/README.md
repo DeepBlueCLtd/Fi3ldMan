@@ -153,10 +153,10 @@ test asserts what it marks rather than only that it registered.
 
 ## Which output is tested
 
-In order: `PUBLISH_DIR` if set, else `publications/pub-5/out`
-(where the `Fieldman Webhelp 2026` scenario writes), else
-`site/pub-5/oxygen-28`. That last is the frozen 28.1 publish; the fallback keeps
-the suite runnable on a fresh clone, where the output directory is gitignored.
+`PUBLISH_DIR` if set, else `site/pub-5/current`, where the
+`Fieldman Webhelp 2026` scenario writes. It is committed, so a fresh clone tests
+the last committed publish. To test a frozen snapshot, name it:
+`PUBLISH_DIR=site/pub-5/oxygen-28 npm test`.
 
 The run prints the directory it chose. Check it — passing against last week's
 build is the one failure mode this suite cannot detect for you.

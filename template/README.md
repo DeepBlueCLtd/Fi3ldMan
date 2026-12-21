@@ -371,8 +371,9 @@ changed until it is normalised.
 For **pub-9 and pub-10**, the same steps against
 `publications/pub-10/dita/index.ditamap`, picking the same **f13ldMan 2026**
 template at step 3. `DITA_project_pub10.xpr` already carries both scenarios —
-**Pub-10 WebHelp Responsive (full)** writing to `out/pub-10`, and **Pub-9
-WebHelp Responsive (redacted)** writing to `out/pub-9`. They are identical but
+**Pub-10 WebHelp Responsive (full)** writing to `site/pub-10/current`, and **Pub-9
+WebHelp Responsive (redacted)** writing to `site/pub-9/current`, both with
+`clean.output=yes` (see the root README's "Publishing a change"). They are identical but
 for one filter on the Filters tab, `audience` excluding `-trainee`, which drops
 the vessel identifications and the worked-analysis links. Its reference
 build is `site/pub-10/current/`, published from the old forked template — so
