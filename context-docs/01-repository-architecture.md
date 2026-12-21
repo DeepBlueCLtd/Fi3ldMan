@@ -29,7 +29,8 @@ Fi3ldMan/
 │   └── pages.yml          # Deploys site/ to GitHub Pages
 ├── context-docs/          # Claude Project enrichment documents (this folder)
 │
-├── publications/          # All DITA source and publishing templates
+├── template/              # Shared publishing template (Oxygen 28.1), pub-5/9/10
+├── publications/          # All DITA source
 │   ├── pub-5/
 │   ├── pub-10/
 │   └── legacy-regions/
@@ -95,17 +96,16 @@ pub-5/
 │   ├── QuickLinksData/          # Abbreviations, contents, reference data
 │   ├── Introduction/            # Cover page, admin, what's new
 │   └── Content/                 # Shared images and resources
-├── template-2026/               # Current template, on the Oxygen 28.1 base
-├── template-2024/               # Superseded template, on the 25.1 base
 ├── check-publish.py             # Verifies a publish: pages, refs, scripts
 ├── project.ditaval              # DITA conditional filtering (audience/country)
 ├── author_layout.layout         # Oxygen XML author layout
 └── clear_yellow_icons.txt       # Icon audit regex
 ```
 
-`template-2024/` is kept because it is what `site/pub-5/oxygen-26/` was built
+pub-5 publishes from the shared `template/` at the repository root. Its
+superseded 25.1-base template is in `archive/pub-5-template-2024/`, kept because it is what `site/pub-5/oxygen-26/` was built
 with — the last known-good publish before the move to 28.1. See
-`publications/pub-5/template-2024/README.md` for why that copy, and not the
+`archive/pub-5-template-2024/README.md` for why that copy, and not the
 near-duplicate that used to sit beside it, is the one that survived.
 
 ### Pub-10 (`publications/pub-10/`)
@@ -128,7 +128,7 @@ pub-10/
     └── Content/                 # Shared images
 ```
 
-No `template/` here: pub-10 publishes from `publications/pub-5/template-2026/`,
+No template here either: pub-10 publishes from the shared `template/`,
 through two scenarios in `DITA_project_pub10.xpr` that differ only by the
 `audience` filter — the full edition and the redacted Pub-9 one. Its fork of the
 2024 template was deleted once both had been published and verified. See

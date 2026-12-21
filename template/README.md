@@ -1,11 +1,13 @@
 # Fi3ldMan WebHelp publishing template (Oxygen 2026 / 28.1 base)
 
 This is the Fi3ldMan publishing template rebuilt on the Oxygen 28.1 WebHelp
-Responsive base. It replaces `../template`, which was built in 2024 on the
+Responsive base. It replaces `archive/pub-5-template-2024/`, which was built in 2024 on the
 Oxygen 25.1 base and produces broken output under Oxygen 2026.
 
-**It serves both pub-5 and pub-10.** It lives under `pub-5/` for historical
-reasons only; pub-10's own template was a fork of the 2024 one and has been
+**It serves both pub-5 and pub-10** (and pub-9, pub-10's redacted edition), so
+it lives at the repository root rather than under either publication. Until
+December 2026 it lived at `publications/pub-5/template-2026/`; the release tags
+and the zip's `template-2026/` root keep that name. Pub-10's own template was a fork of the 2024 one and has been
 retired in its favour. See "Two publications, one template" below, and
 `context-docs/15-shared-publishing-template.md` for the evidence that this
 template already styled every class pub-10 uses.
@@ -141,7 +143,7 @@ JavaScript hook that wants no CSS rule. Re-check that with:
 python publications/compare-classes.py pub-5 pub-10
 ```
 
-`check-publish.py` reports coverage for all four scripts. Expect **(N-4)/N on
+`check-publish.py` reports coverage for all five scripts. Expect **(N-4)/N on
 every publication**: the fragment fills `webhelp.fragment.head.topic.page`, so
 it reaches topic pages only, and `index.html`, `search.html`, `indexTerms.html`
 and `cshelp.html` never carry these scripts — they do not need them. Measured:
@@ -164,7 +166,7 @@ tree produces an unstamped bundle nobody can later identify.
 ```bash
 gh release download vX.Y.Z --repo DeepBlueCLtd/GramFrame --pattern 'gramframe-*.zip'
 unzip -o gramframe-X.Y.Z.zip -d gf && cp gf/gramframe.bundle.js \
-  publications/pub-5/template-2026/resources/gramframe.bundle.js
+  template/resources/gramframe.bundle.js
 ```
 
 Three things to check before committing, because nothing in CI checks them:
@@ -338,7 +340,7 @@ first 28.1 build rather than assuming.
 ## How to build it
 
 This is already set up in `DITA_project_pub5.xpr`: the project registers
-`${pd}/../template-2026` as a publishing template gallery directory, and the
+`${pd}/../../../template` as a publishing template gallery directory, and the
 `Fieldman Webhelp 2026` scenario is associated with `index.ditamap`. Open the
 map and run that scenario.
 
@@ -346,7 +348,7 @@ To recreate it from scratch, or to set up a second scenario:
 
 1. **Register the template folder** — `Options > Preferences > DITA >
    Publishing Templates`, or the project's own settings. Point it at
-   `${pd}/../template-2026`. Alternatively skip the gallery and browse straight
+   `${pd}/../../../template`. Alternatively skip the gallery and browse straight
    to `f13ldMan.opt` in step 3.
 2. Open `publications/pub-5/dita/index.ditamap`.
 3. `Configure Transformation Scenario` → duplicate the existing

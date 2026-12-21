@@ -23,11 +23,15 @@
 set -euo pipefail
 
 # --- The template being released ------------------------------------------
-# Change these three together when the template year rolls over (e.g. to
+# Change these together when the template year rolls over (e.g. to
 # template-2028). A new TAG_PREFIX starts a fresh v1.0.0 series without
 # disturbing the old one; the two series coexist. The push path filter in
 # .github/workflows/template-release.yml has to move at the same time.
-TEMPLATE_DIR="publications/pub-5/template-2026"
+TEMPLATE_DIR="template"
+# The zip's root folder. Pinned rather than taken from TEMPLATE_DIR: the source
+# moved from publications/pub-5/template-2026/ to the repo root, but the
+# air-gapped package (context-docs/12) must still unpack to template-2026/.
+TEMPLATE_NAME="template-2026"
 TAG_PREFIX="pub-5-template-2026-v"
 ASSET_STEM="fi3ldman-pub5-template-2026"
 # Template-relative. Must stay under resources/, the only part of the template
@@ -58,9 +62,6 @@ cd "$REPO_ROOT"
   echo "missing $TEMPLATE_DIR/$VERSION_FILE — it must be committed, see context-docs/14-template-releases.md" >&2
   exit 1
 }
-
-TEMPLATE_PARENT="$(dirname "$TEMPLATE_DIR")"
-TEMPLATE_NAME="$(basename "$TEMPLATE_DIR")"
 
 # --- Work out the next version --------------------------------------------
 # sort -V orders 1.9.0 before 1.10.0, which plain sort does not.
@@ -131,8 +132,8 @@ rm -f "$STAGE/$TEMPLATE_NAME"/MANIFEST*
 # file is committed with an "(unreleased)" placeholder so a working-tree build
 # says so rather than saying nothing; this overwrites it for the release.
 cat > "$STAGE/$TEMPLATE_NAME/$VERSION_FILE" <<EOF
-Fi3ldMan publishing template — pub-5 / template-2026
-====================================================
+Fi3ldMan publishing template — template-2026 (pub-5, pub-9, pub-10)
+===================================================================
 
 Version:        ${VERSION}
 Tag:            ${TAG}
@@ -172,7 +173,7 @@ NOTES="${OUT_ABS}/release-notes.md"
   if [ -n "$PREV_TAG" ]; then
     echo "### Template changes since \`${PREV_TAG}\`"
     echo
-    git log --format='- %s' "${PREV_TAG}..HEAD" -- "$TEMPLATE_DIR" || true
+    git log --format='- %s' "${PREV_TAG}..HEAD" -- "$TEMPLATE_DIR" publications/pub-5/template-2026 || true
     echo
   fi
 

@@ -215,7 +215,7 @@ analysis licenses deleting them.
 
 ## 5. Pub-10's template is a stale copy of `template-2024`
 
-File by file against `publications/pub-5/template-2024/`:
+File by file against `archive/pub-5-template-2024/`:
 
 | | |
 | --- | --- |

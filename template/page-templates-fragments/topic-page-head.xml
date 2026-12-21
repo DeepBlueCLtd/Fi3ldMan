@@ -7,7 +7,7 @@
     Oxygen 2024 -> 2026 upgrade when those bundles were renamed and re-split.
 
     Oxygen now emits its own assets via <whc:page_css> and <whc:page_libraries>
-    in the page layouts; this fragment only adds the four Fi3ldMan scripts on
+    in the page layouts; this fragment only adds the five Fi3ldMan scripts on
     top, so it does not need touching when Oxygen changes its bundling.
 
     gramframe.bundle.js is only used by pub-10, which publishes from this same
@@ -17,6 +17,9 @@
     stops. Loading it unconditionally is deliberate: a second .opt and a second
     fragment existed briefly to keep it off pub-5, and cost 63 lines of
     hand-synchronised duplication to save a script tag that does nothing.
+
+    gram-expand.js opens each GramFrame with its image expanded to fill the
+    frame. It must come after gramframe.bundle.js: it uses window.GramFrame.
 
     Injected via the `webhelp.fragment.head.topic.page` placeholder - see the
     <html-fragments> section of f13ldMan.opt.
@@ -29,4 +32,5 @@
     <script defer="defer" src="${oxygen-webhelp-assets-dir}/template/resources/sorttable.js?buildId=${oxygen-webhelp-build-number}"></script>
     <script defer="defer" src="${oxygen-webhelp-assets-dir}/template/resources/harmonics.js?buildId=${oxygen-webhelp-build-number}"></script>
     <script defer="defer" src="${oxygen-webhelp-assets-dir}/template/resources/gramframe.bundle.js?buildId=${oxygen-webhelp-build-number}"></script>
+    <script defer="defer" src="${oxygen-webhelp-assets-dir}/template/resources/gram-expand.js?buildId=${oxygen-webhelp-build-number}"></script>
 </head>

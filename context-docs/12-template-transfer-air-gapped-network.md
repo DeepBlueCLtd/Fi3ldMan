@@ -12,7 +12,7 @@ installation on that network.
 This document covers that transfer and the target-side setup. For how the
 template itself works, see `11-publishing-template-2026.md`.
 
-**What moves:** `publications/pub-5/template-2026/` — 41 files, about 1.4 MB, or
+**What moves:** `template/` — 41 files, about 1.4 MB, or
 40 files where `verify-integrity.ps1` is excluded because the target network
 does not permit PowerShell scripts. See Phase D.
 **What does not move:** DITA source, build output, `.git`, `node_modules`, the
@@ -125,7 +125,7 @@ Either way it must not be the placeholder in the published output.
 Run from the repository root, in git bash:
 
 ```bash
-cd publications/pub-5/template-2026
+cd template
 
 # Generate the integrity manifest (excludes itself)
 # The -b is required: verify-integrity.ps1 parses the binary-mode
@@ -216,7 +216,7 @@ confirm they arrived and load.
 over the real file names, then rename:
 
 ```bash
-# From publications/pub-5/template-2026/, after generating the manifest
+# From template/, after generating the manifest
 cd resources
 for f in current-handler harmonics sorttable; do mv "$f.js" "$f.js.txt"; done
 ```

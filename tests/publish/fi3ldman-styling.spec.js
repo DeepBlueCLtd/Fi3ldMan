@@ -79,6 +79,22 @@ test.describe('layout overrides', () => {
     ).toBe('1600px')
   })
 
+  test('a page with a GramFrame drops the width cap', async ({ page }) => {
+    // The cap stays for prose (above), but on a gram page the margins only
+    // take width from the GramFrame. Pub-5 has no gram, so one is added here
+    // as the author writes it: a table with outputclass gram-config.
+    await visit(page, PAGES.topic)
+    await page.evaluate(() => {
+      const table = document.createElement('table')
+      table.className = 'gram-config'
+      document.querySelector('.wh_topic_content').append(table)
+    })
+    expect(
+      await computed(page, '#wh_topic_container', 'max-width'),
+      'a gram page is still capped at 1600px',
+    ).toBe('none')
+  })
+
   test('the nav bar is not width-capped', async ({ page }) => {
     await visit(page, PAGES.topic)
     // f13ldman.css says `.c-full-width { max-width: unset }`, which computes
@@ -203,6 +219,76 @@ test.describe('related links', () => {
   test('related links are padded', async ({ page }) => {
     await visit(page, PAGES.relatedLinks)
     expect(await computed(page, '.related-links', 'padding-top')).toBe('2px')
+  })
+
+  /*
+   * The floating panel is 200px wide, so the content is padded by 200px to
+   * clear it. Oxygen 28 puts `body` on .wh_topic_content and also on the DITA
+   * topic body inside it, so a bare `.body` rule padded both and took 400px.
+   * That squeezed the GramFrame panel on pub-9/10 until its columns
+   * overlapped. The outer one is padded, and the inner one is not.
+   */
+  test('the content clears the floating panel once, not twice', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 900 })
+    await visit(page, PAGES.relatedLinks)
+    expect(
+      await computed(page, '.wh_topic_content.body', 'padding-right'),
+    ).toBe('200px')
+    expect(
+      await computed(page, '.wh_topic_content .body', 'padding-right'),
+      'the topic body is padded as well as its wrapper',
+    ).toBe('0px')
+  })
+
+  /*
+   * A topic with sections gets Oxygen's "On this page" nav (#wh_topic_toc) in
+   * a col-lg-2 beside a col-lg-10 content column. From 992px up the nav takes
+   * no width and its list joins the right-hand strip, so the content gets the
+   * whole row, padded by 200px, exactly as on a page without the nav. Gram 2
+   * on pub-9/10 was narrower than gram 1 until this. Pub-5 has no such page,
+   * so the row is rebuilt here with Oxygen's ids and classes.
+   */
+  test('an "On this page" nav does not narrow the content', async ({
+    page,
+  }) => {
+    await visit(page, PAGES.relatedLinks)
+    await page.evaluate(() => {
+      const col = document.querySelector('.wh_topic_content').parentElement
+      col.id = 'wh_topic_body'
+      col.className = 'col-xxl-10 col-lg-10 col-md-10 col-sm-10 col-xs-12'
+      const nav = document.createElement('nav')
+      nav.id = 'wh_topic_toc'
+      nav.className = 'col-xxl-2 col-lg-2 d-none d-lg-block navbar d-print-none'
+      nav.innerHTML = '<div id="wh_topic_toc_content">On this page</div>'
+      col.after(nav)
+    })
+    await page.setViewportSize({ width: 1470, height: 900 })
+    const widths = await page.evaluate(() => ({
+      row: document.querySelector('#wh_topic_body').parentElement
+        .getBoundingClientRect().width,
+      body: document.querySelector('#wh_topic_body').getBoundingClientRect()
+        .width,
+      nav: document.querySelector('#wh_topic_toc').getBoundingClientRect()
+        .width,
+    }))
+    expect(widths.nav, 'the nav still takes a column').toBe(0)
+    expect(widths.body, 'the content does not get the whole row').toBe(
+      widths.row,
+    )
+    expect(
+      await computed(page, '.wh_topic_content.body', 'padding-right'),
+    ).toBe('200px')
+    expect(await computed(page, '#wh_topic_toc_content', 'width')).toBe(
+      '200px',
+    )
+    // Below 992px Oxygen hides the nav, and the col-10 remains. A sixth of
+    // the window does not clear the panel there: 200 - 960/6 = 40.
+    await page.setViewportSize({ width: 960, height: 900 })
+    expect(
+      await computed(page, '.wh_topic_content.body', 'padding-right'),
+    ).toBe('40px')
   })
 
   /*

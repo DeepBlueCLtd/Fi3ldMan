@@ -7222,7 +7222,7 @@ The current selection is kept unchanged if this parameter is not set.&lt;/li>&lt
                                             <cssFile-array>
                                                 <cssFile>
                                                     <field name="href">
-                                                        <String>${pdu}/../../pub-5/template-2026/f13ldman_author_mode.css</String>
+                                                        <String>${pdu}/../../../template/f13ldman_author_mode.css</String>
                                                     </field>
                                                     <field name="title">
                                                         <String></String>
@@ -16711,7 +16711,7 @@ self::image[empty(parent::imagemap)] or oxy:current-selected-element()[self::ima
                     <entry>
                         <String>publishing.templates.gallery.directories</String>
                         <String-array>
-                            <String>${pd}/../../pub-5/template-2026</String>
+                            <String>${pd}/../../../template</String>
                         </String-array>
                     </entry>
                     <entry>
@@ -16807,7 +16807,7 @@ self::image[empty(parent::imagemap)] or oxy:current-selected-element()[self::ima
                                 <field name="publishingTemplateDataPO">
                                     <publishingTemplate>
                                         <field name="templateRoot">
-                                            <String>${pd}/../../pub-5/template-2026/</String>
+                                            <String>${pd}/../../../template/</String>
                                         </field>
                                         <field name="descriptorRelativePath">
                                             <String>f13ldMan.opt</String>
@@ -17092,7 +17092,7 @@ self::image[empty(parent::imagemap)] or oxy:current-selected-element()[self::ima
                                 <field name="publishingTemplateDataPO">
                                     <publishingTemplate>
                                         <field name="templateRoot">
-                                            <String>${pd}/../../pub-5/template-2026/</String>
+                                            <String>${pd}/../../../template/</String>
                                         </field>
                                         <field name="descriptorRelativePath">
                                             <String>f13ldMan.opt</String>
@@ -17336,6 +17336,6 @@ self::image[empty(parent::imagemap)] or oxy:current-selected-element()[self::ima
         <folder path="../../../../../Downloads/dev-mock-p9-html/"/>
         <folder path="."/>
         <folder path="../out/"/>
-        <folder path="../template/"/>
+        <folder path="../../../template/"/>
     </projectTree>
 </project>

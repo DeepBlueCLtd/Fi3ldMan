@@ -2,7 +2,7 @@
 
 > **Note on scope.** This document describes the 2024 template generation, built
 > on the Oxygen 25.1 base. For Pub-5 that template has been superseded by
-> `publications/pub-5/template-2026/`, which is built on the Oxygen 28.1 (2026)
+> `template/`, which is built on the Oxygen 28.1 (2026)
 > base and is the one to use — see `11-publishing-template-2026.md`, and
 > `12-template-transfer-air-gapped-network.md` for deploying it to the target
 > network. The material below remains current for the Pub-10 and legacy
@@ -14,21 +14,22 @@
 Fi3ldMan uses the Oxygen WebHelp Responsive publishing engine with custom templates. The template system has a layered architecture:
 
 ```
-Pub-5 template (publications/pub-5/template-2024/)
+Pub-5 2024 template, archived (archive/pub-5-template-2024/)
 ├── XSLT transformations
 ├── CSS and JavaScript resources
 ├── HTML page templates and fragments
 └── f13ldMan.opt
 
-Pub-10: no template of its own — it publishes from pub-5/template-2026/
+Shared template (template/, Oxygen 28.1 base) — used by Pub-5, Pub-9 and Pub-10
 ```
 
 This used to be described as a layered architecture, with a "root" template at
 the repository root and a Pub-5 template beside the Pub-5 source. In practice
 the two were independent near-duplicates that had drifted apart, and Pub-5
 published from the root one. The reorganisation deleted the duplicate and moved
-the survivor to `publications/pub-5/template-2024/`; each publication now has
-exactly one template per generation, and shares nothing with the others.
+the survivor to `publications/pub-5/template-2024/` (archived in December 2026
+to `archive/pub-5-template-2024/`). The 2026 template is now shared by every
+active publication and lives at the repository root, in `template/`.
 
 ## Template Configuration Files (.opt)
 
@@ -55,8 +56,8 @@ The `.opt` files are Oxygen publishing template descriptors. They define the pub
 
 | File | Template |
 |------|----------|
-| `publications/pub-5/template-2024/f13ldMan.opt` | Pub-5, 2024 generation |
-| `publications/pub-5/template-2026/f13ldMan.opt` | Pub-5, Pub-9 and Pub-10 — the shared template. See docs 11 and 15 |
+| `archive/pub-5-template-2024/f13ldMan.opt` | Pub-5, 2024 generation |
+| `template/f13ldMan.opt` | Pub-5, Pub-9 and Pub-10 — the shared template. See docs 11 and 15 |
 
 ### Legacy Templates
 | File | Format |
@@ -217,9 +218,9 @@ npm start                                                 # serves site/ locally
 
 ## Template Summary
 
-Each publication owns its template outright; they share concepts, not files.
-- **Pub-5**: `template-2026/` (current) and `template-2024/` (what the
-  `site/pub-5/oxygen-26/` publish was built with)
+- **Shared**: `template/` (the 2026 template, Oxygen 28.1 base) serves Pub-5, Pub-9 and Pub-10
+- **Pub-5 (archived)**: `archive/pub-5-template-2024/` is what the
+  `site/pub-5/oxygen-26/` publish was built with
 - **Pub-10**: adds `gramframe.bundle.js` for gram visualization; has its own
   page-templates with structure matching Pub-5's
 - **Pub-9**: will get a template of its own when promoted from mockup to DITA

@@ -17,14 +17,15 @@ from it.
 | `site/` | Everything GitHub Pages serves, and nothing else |
 | `tests/publish/` | Browser tests that assert a published output is correctly styled |
 | `context-docs/` | Project knowledge: architecture, content model, templates, workflows |
+| `template/` | The Fi3ldMan publishing template (Oxygen 28.1 base, "template-2026"), **shared by pub-5, pub-9 and pub-10**. Released as a versioned zip — see `context-docs/14-template-releases.md` |
 | `archive/` | Kept but unused — see `archive/README.md` |
 
 ### `publications/`
 
 | | |
 | --- | --- |
-| `pub-5/` | The main publication. `dita/` source, `template-2026/` (current, Oxygen 28.1, and now **shared with pub-10**), `template-2024/` (what the oxygen-26 publish was built with), `check-publish.py`, `audit-classes.py`, and pub-5's ditaval / author layout / icon-audit config |
-| `pub-10/` | Spectral analysis ("Grams"). `dita/` source only — it has no template of its own. Published twice from `pub-5/template-2026/`: the full edition to `site/pub-10/current/`, and the redacted one to `site/pub-9/current/` via an `audience` filter. The map title carries both edition names on the same `audience` axis, so it publishes as "Pub-10" or "Pub-9" without editing |
+| `pub-5/` | The main publication. `dita/` source, `check-publish.py`, `audit-classes.py`, and pub-5's ditaval / author layout / icon-audit config |
+| `pub-10/` | Spectral analysis ("Grams"). `dita/` source only — it has no template of its own. Published twice from `template/`: the full edition to `site/pub-10/current/`, and the redacted one to `site/pub-9/current/` via an `audience` filter. The map title carries both edition names on the same `audience` axis, so it publishes as "Pub-10" or "Pub-9" without editing |
 | `legacy-regions/` | Archived DITA specialization with a custom DTD. Kept for reference, not developed |
 
 Oxygen writes each publish to a gitignored `out/` inside the publication.
@@ -53,7 +54,7 @@ which is what Pages serves. It also gives every pull request that changes
 | | |
 | --- | --- |
 | `pages.yml` | Publishes `site/` to GitHub Pages on a push to `main`, and a per-PR preview at `/pr/<number>/` for any PR that changes `site/`. Deletes the preview when the PR closes. See `context-docs/16-pr-previews.md` |
-| `template-release.yml` | Versions and publishes `publications/pub-5/template-2026/` as a release zip when a push to `main` changes it. See `context-docs/14-template-releases.md` |
+| `template-release.yml` | Versions and publishes `template/` as a release zip when a push to `main` changes it. See `context-docs/14-template-releases.md` |
 
 ## Publishing a change
 

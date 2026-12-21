@@ -1,6 +1,6 @@
 # Publishing template releases
 
-The publishing template under `publications/pub-5/template-2026/` is the thing
+The publishing template under `template/` is the thing
 that actually travels to the air-gapped network. Until now it had no version
 identity: no version field in `f13ldMan.opt`, no tags in the repository, no
 changelog. The only way to say which template was installed on a target was to
@@ -16,7 +16,7 @@ This document describes the release mechanism that gives it a version number.
 ## What happens on a push to `main`
 
 `.github/workflows/template-release.yml` runs when a push to `main` touches
-anything under `publications/pub-5/template-2026/`. It:
+anything under `template/`. It:
 
 1. works out the next version number (below);
 2. zips the template folder;

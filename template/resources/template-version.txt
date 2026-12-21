@@ -1,5 +1,5 @@
-Fi3ldMan publishing template — pub-5 / template-2026
-====================================================
+Fi3ldMan publishing template — template-2026 (pub-5, pub-9, pub-10)
+===================================================================
 
 Version:        (unreleased)
 Source commit:  (working tree)
