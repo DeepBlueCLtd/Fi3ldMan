@@ -2,15 +2,15 @@
 
 ## Overview
 
-`publications/pub-5/template-2026/` is the Fi3ldMan WebHelp Responsive publishing
+`template/` is the Fi3ldMan WebHelp Responsive publishing
 template, rebuilt on the **Oxygen 28.1 (2026)** base. It replaces
-`publications/pub-5/template-2024/`, which was built in 2024 on the Oxygen 25.1
+`archive/pub-5-template-2024/`, which was built in 2024 on the Oxygen 25.1
 base and produces broken, unstyled output under Oxygen 2026.
 
 This document explains how the template works as a system: what it is, how
 Oxygen consumes it, which parts are ours, and how to change it safely. For the
 change-by-change rationale and the archaeology of the 25.1 → 28.1 breakage, see
-`publications/pub-5/template-2026/README.md`, which travels with the template
+`template/README.md`, which travels with the template
 itself. For moving the template to the air-gapped network, see
 `12-template-transfer-air-gapped-network.md`.
 
@@ -331,12 +331,12 @@ filename. Renaming that source file breaks the rule silently.
 ## Building it in this repo
 
 Already configured in `publications/pub-5/dita/DITA_project_pub5.xpr`: the
-project registers `${pd}/../template-2026` as a publishing template gallery
+project registers `${pd}/../../../template` as a publishing template gallery
 directory, and the **`Fieldman Webhelp 2026`** scenario is associated with
 `index.ditamap`. Open the map and run that scenario.
 
 The older `FieldMan DITA Map WebHelp Responsive` scenario remains alongside it,
-pointing at `template-2024/`, so the two can be built and compared. The
+pointing at the 2024 template (now `archive/pub-5-template-2024/`), so the two can be built and compared. The
 reference build to compare against is `site/pub-5/oxygen-26/` — the last
 known-good output before this template, published on Oxygen 26 and verified at
 zero broken references. `site/pub-5/README.md` covers how to diff against it;
@@ -348,7 +348,7 @@ To set up a scenario from scratch:
 
 1. **Register the template folder** — `Options > Preferences > DITA > Publishing
    Templates`, or the project's own settings, pointing at
-   `${pd}/../template-2026`. Alternatively skip the gallery and browse straight
+   `${pd}/../../../template`. Alternatively skip the gallery and browse straight
    to `f13ldMan.opt` in step 3.
 2. Open `publications/pub-5/dita/index.ditamap`.
 3. `Configure Transformation Scenario` → duplicate the existing

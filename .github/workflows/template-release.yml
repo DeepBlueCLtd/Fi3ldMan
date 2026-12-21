@@ -1,6 +1,6 @@
 name: Publish template release
 
-# Versions the pub-5 publishing template and publishes it as a release zip.
+# Versions the shared publishing template and publishes it as a release zip.
 # See context-docs/14-template-releases.md.
 #
 # The workflow and its script are deliberately absent from the path filter:
@@ -11,7 +11,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'publications/pub-5/template-2026/**'
+      - 'template/**'
   workflow_dispatch:
     inputs:
       dry_run:

@@ -13,7 +13,7 @@ logo_forms, build_ids = set(), set()
 # gramframe.bundle.js is a no-op where there is no gram-config table, so pub-5
 # loading it is expected, not a fault.
 SCRIPTS = ("current-handler.js", "sorttable.js", "harmonics.js",
-           "gramframe.bundle.js")
+           "gramframe.bundle.js", "gram-expand.js")
 
 for dp, _, fn in os.walk(root):
     for f in fn:

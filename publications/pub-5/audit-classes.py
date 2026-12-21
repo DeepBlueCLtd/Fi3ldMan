@@ -150,9 +150,9 @@ def main():
     ap.add_argument('source', nargs='+', type=Path,
                     help='DITA source file or directory (repeatable)')
     ap.add_argument('--template', type=Path,
-                    default=HERE / 'template-2026',
+                    default=HERE.parent.parent / 'template',
                     help='publishing template holding the CSS, JS and page '
-                         'templates (default: pub-5 template-2026)')
+                         'templates (default: repo-root template/)')
     ap.add_argument('--output', type=Path,
                     help='a published build, for the html evidence column')
     args = ap.parse_args()

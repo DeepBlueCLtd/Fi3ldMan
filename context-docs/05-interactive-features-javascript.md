@@ -89,11 +89,13 @@ The last one is the awkward one. Oxygen's own `app/topic.js` intercepts a click 
 
 ### 4. Gram Frame Viewer (`gramframe.bundle.js`)
 
-**Location**: `publications/pub-5/template-2026/resources/gramframe.bundle.js` — the shared template, loaded by every publication and a no-op where there is no `gram-config` table.
+**Location**: `template/resources/gramframe.bundle.js` — the shared template, loaded by every publication and a no-op where there is no `gram-config` table.
 
 **Purpose**: Specialized visualization component for spectral analysis "Grams" in Pub-10. This is a bundled JavaScript module (likely Webpack output) that provides interactive gram/spectrogram display capabilities.
 
 **Used by**: Pub-10 gram topics only. Not included in Pub-5.
+
+**Opened expanded**: `template/resources/gram-expand.js`, loaded after the bundle, calls `GramFrame.setExpandState(true)` once every gram on the page has its image. GramFrame never draws an image wider than its own pixels, so without this a 902px gram sat in the left half of a full-width frame. The reader can still collapse it with the frame's ⤢ button. On a gram page the 1600px page cap is also lifted (`f13ldman.css`), so the frame is as wide as the window.
 
 **Features**: Renders gram images with configurable time and frequency parameters as defined in the gram DITA topic structure.
 

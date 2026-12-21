@@ -14,7 +14,7 @@ const { sweep, coverageNote } = require('./helpers')
  * XSLT that drives the protection bars, the parameters it reads, and worked
  * example markup for restoring the stock footer. Every one of the 98 pages
  * shipped ~2 KB of it — 193 KB across the build. The prose now lives in
- * template-2026/README.md and the layouts keep a one-line pointer.
+ * template/README.md and the layouts keep a one-line pointer.
  *
  * Nothing about this is visible from inside the template, which is why it is a
  * test rather than a note.
@@ -64,7 +64,7 @@ test.describe('page hygiene', () => {
       'pages carry more than ' +
         `${MAX_COMMENT_BYTES_PER_PAGE} B of HTML comments. Comments in ` +
         'page-templates/ are copied into every published page — put the ' +
-        'prose in template-2026/README.md and leave a one-line pointer.' +
+        'prose in template/README.md and leave a one-line pointer.' +
         coverageNote(skipped),
     ).toEqual([])
   })

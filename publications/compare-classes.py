@@ -13,7 +13,7 @@ pub-5's `template-2026` — the template the Oxygen 28 upgrade produced, and the
 proposed common one. Name publications explicitly to narrow it:
 
     python publications/compare-classes.py pub-5 pub-10
-    python publications/compare-classes.py --template publications/pub-5/template-2024
+    python publications/compare-classes.py --template archive/pub-5-template-2024
 
 Three sections come out:
 
@@ -54,7 +54,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 AUDIT = HERE / 'pub-5' / 'audit-classes.py'
-DEFAULT_TEMPLATE = HERE / 'pub-5' / 'template-2026'
+DEFAULT_TEMPLATE = HERE.parent / 'template'
 
 
 def load_audit():
@@ -98,7 +98,7 @@ def main():
                     help='publication folder name or path (default: all of them)')
     ap.add_argument('--template', type=Path, default=DEFAULT_TEMPLATE,
                     help='the candidate shared template holding the CSS '
-                         '(default: pub-5/template-2026)')
+                         '(default: template/)')
     args = ap.parse_args()
 
     audit = load_audit()

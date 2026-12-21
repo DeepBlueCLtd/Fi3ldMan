@@ -6,6 +6,12 @@ repository looked like before — the inventory in §1 is the state as of August
 2026, not the state today. For the current layout see
 `01-repository-architecture.md` and the root `README.md`.
 
+> **Later change (December 2026).** Once pub-10 began publishing from
+> `template-2026` (doc 15), "one self-contained folder per publication" no
+> longer held for the template. It moved to `template/` at the repository root,
+> and `template-2024` to `archive/pub-5-template-2024/`. Paths below are as
+> they were.
+
 Two things were decided while implementing it, against the defaults in §6:
 
 - `archive/oxygen-webhelp-mockup/` was kept for one cycle, with a README
