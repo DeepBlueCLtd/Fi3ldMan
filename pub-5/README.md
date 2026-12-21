@@ -73,8 +73,15 @@ build is diffed against.
 
 ## Refreshing `current/`
 
-Publish from Oxygen to the gitignored `publications/pub-5/dita/out/`, verify it
-(below), then copy it over `current/`.
+The **Fieldman Webhelp 2026** scenario in `DITA_project_pub5.xpr` writes
+straight into `current/`, with `clean.output=yes` so each publish replaces the
+folder outright. Publish on a branch, verify (below, and `npm test`, which
+reads `current/` by default), and commit. `git checkout -- site/pub-5/current`
+throws a publish away.
+
+The scenario's output directory must stay exactly `site/pub-5/current`.
+`clean.output` empties whatever folder it names before writing, and the frozen
+`oxygen-NN/` snapshots are its siblings.
 
 ## Diffing a new publish against a snapshot
 

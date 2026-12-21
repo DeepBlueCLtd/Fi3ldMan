@@ -1,8 +1,10 @@
 /* user-defined CSS */
 
-.container-fluid {
-  max-width: 100% !important;
-}
+/* No override of `.container-fluid` here, deliberately. Oxygen caps the page
+   body at `max-width: 1600px` and centres it, which gives the wide left and
+   right margins on a large screen. An earlier `max-width: 100% !important`
+   stripped that cap and pushed content to within ~20px of the left edge
+   (issue #206). The header stays full width via `.c-full-width` below. */
 
 /* Icons in the related-links panel.
 
@@ -454,6 +456,19 @@ padding: 0 10px;
   .body {
       padding-right: 200px;
   }
+  /* Oxygen 28 puts `body` on both .wh_topic_content and the DITA topic body
+     inside it, so the rule above applied twice and took 400px. That squeezed
+     the GramFrame panel until its columns overlapped. Pad the outer one only. */
+  .body .body {
+      padding-right: 0;
+  }
+  /* A topic with sections gets Oxygen's "On this page" column, and the content
+     sits in a col-10 beside it. The floating panel then lies over that column,
+     not over the content, so the 200px is wasted. It is still needed below
+     ~1200px, where a sixth of the window is narrower than the panel. */
+  .col-lg-10 > .wh_topic_content.body {
+      padding-right: max(0px, calc(200px - 100vw / 6));
+  }
 
   /* make the right-hand notes block float */
   .rh_notes {
@@ -497,10 +512,80 @@ padding: 0 10px;
   }
 }
 
+/* A page with a GramFrame uses the whole window.
+   Oxygen caps the page at 1600px and centres it, and pub-5 keeps that cap on
+   purpose (issue #206, see the note at the top of this file). On a gram page
+   the margins it leaves are wasted: the analyst needs the GramFrame as wide as
+   it can go. The config table is matched as well as the frame, because
+   GramFrame replaces the table at run time and the width should not jump. */
+#wh_topic_container:has(.gram-frame-container, table.gram-config) {
+    max-width: none;
+}
+
+/* The "On this page" panel joins the right-hand strip.
+   Oxygen gives a topic with sections a col-10 for the content and a col-2 nav
+   (#wh_topic_toc) for its section list. It shows from 992px up. The col-2 took
+   ~266px inside the 1600px page cap, so gram 2's GramFrame was narrower than
+   gram 1's. Here the nav takes no width, and its list (which topic.js already
+   pins with position: fixed and an inline top/width) moves to the window's
+   right edge, 200px wide, above Related information (.relinfo, fixed at 300px).
+   The content then gets the full row, padded by 200px like a page without the
+   panel. A long list scrolls in its box rather than running into
+   Related information. :has() limits this to pages that have the panel. */
+@media screen and (min-width: 992px) {
+  .row:has(> #wh_topic_toc) > #wh_topic_body {
+      flex: 0 0 100%;
+      max-width: 100%;
+  }
+  .row:has(> #wh_topic_toc) > #wh_topic_body > .wh_topic_content.body {
+      padding-right: 200px;
+  }
+  #wh_topic_toc {
+      flex: 0 0 0;
+      min-width: 0;
+      max-width: 0;
+      /* Oxygen pads the column 14px each side, with a more specific rule. */
+      padding: 0 !important;
+      border: 0;
+  }
+  #wh_topic_toc_content {
+      left: auto !important;
+      right: 0;
+      width: 200px !important;
+      max-height: calc(300px - 149px - 8px);
+      overflow-y: auto;
+      z-index: 1000;
+      background-color: #EFEFFA;
+  }
+}
+
 /* text label for category image links */
 .ImageLinksTable .xref .b {
   display:block;
   text-align: center;
+}
+
+/*
+ * Honour the authored image height (issue #208).
+ *
+ * Oxygen 25's topic.css had `.image:not(img[height]) { height: auto }`, which
+ * left an image that carried a height attribute alone. From Oxygen 26 the rule
+ * is `.image, .image:not(img[height]) { height: auto }`, and the bare `.image`
+ * catches every image. So `<image width="274" height="177">` renders 274 wide
+ * at the image's own aspect ratio: a portrait photo comes out taller than a
+ * landscape one, though both are authored at the same size.
+ *
+ * `revert-layer` discards Oxygen's declaration and falls back to the
+ * presentational hint, i.e. the HTML height attribute. That is what Oxygen 25
+ * did. Images with no height attribute are not matched and keep `height: auto`.
+ * The equal-height rules below are more specific and still win where they
+ * apply.
+ *
+ * With both attributes honoured, an image whose real aspect ratio differs from
+ * the authored box is stretched to fit, as it was under Oxygen 25.
+ */
+img.image[height] {
+  height: revert-layer;
 }
 
 /*
@@ -522,12 +607,11 @@ padding: 0 10px;
  *                              tiles form an even grid. An image whose real
  *                              aspect ratio differs is stretched to fit.
  *
- * The table case has to restate the authored size rather than defer to the
- * `<image width= height=>` attributes, because it cannot defer to them: HTML
- * presentational attributes lose to *any* author declaration, and Oxygen's
- * `.image { height: auto }` is one. The attribute can never win on its own, so
- * the only way to honour the authored size is for the CSS to carry the same
- * numbers.
+ * The table case restates the authored size rather than deferring to the
+ * `<image width= height=>` attributes. It was written when the attributes
+ * always lost to Oxygen's `.image { height: auto }`. The `revert-layer` rule
+ * above now lets them through, but the explicit numbers also guarantee an even
+ * grid when a topic's attributes are missing or wrong, so they stay.
  *
  * That makes these two variables and the content a matched pair. If you change
  * the tile size here, change `<image width= height=>` in the ImageLinksTable
