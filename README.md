@@ -58,12 +58,21 @@ which is what Pages serves. It also gives every pull request that changes
 
 ## Publishing a change
 
-1. Author DITA in Oxygen and run the publication's WebHelp scenario. Output
-   lands in the gitignored `publications/<pub>/out/`.
+Work on a branch, not `main`: for pub-9 and pub-10 the publish itself changes
+tracked files.
+
+1. Author DITA in Oxygen and run the publication's WebHelp scenario.
+   - **Pub-5:** output lands in the gitignored `publications/pub-5/out/`.
+   - **Pub-10 and pub-9:** the two scenarios in `DITA_project_pub10.xpr` write
+     straight into `site/pub-10/current/` and `site/pub-9/current/`, with
+     `clean.output=yes` so each publish replaces its folder outright and a
+     dropped page stops being served. `git status` is the review; `git checkout
+     -- site/pub-10 site/pub-9` throws a publish away. Every page shows as
+     changed, because Oxygen stamps a fresh `buildId` into every asset link.
 2. Verify it:
    ```bash
    python publications/pub-5/check-publish.py <output-dir>   # pages, refs, scripts
-   PUBLISH_DIR=<output-dir> npm test                         # styling suite
+   PUBLISH_DIR=<output-dir> npm test                         # styling suite (pub-5 only)
    ```
    First time on a machine, install the suite — see
    `tests/publish/README.md`. In short: `yarn install --frozen-lockfile`
@@ -73,9 +82,10 @@ which is what Pages serves. It also gives every pull request that changes
 3. Diff it against the frozen publish for the Oxygen version you built with —
    `site/pub-5/README.md` explains how, and why `buildId` must be normalised
    first or every page looks changed.
-4. Copy the verified output over the publication's `site/` folder and commit —
-   `site/pub-5/current/`, `site/pub-10/current/` for the full Grams edition, or
-   `site/pub-9/current/` for the redacted one. Merging to `main` deploys it.
+4. Pub-5 only: copy the verified output over `site/pub-5/current/`. Pub-9 and
+   pub-10 are already there.
+5. Commit and open a PR. Its preview shows the published pages at
+   `/pr/<number>/`, and merging to `main` deploys them.
 
 `npm start` serves `site/` locally — the same folder Pages serves.
 
