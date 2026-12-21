@@ -40,6 +40,10 @@ if (!publishDir) {
 }
 
 const PORT = Number(process.env.PUBLISH_PORT || 5099)
+// The grams project serves the whole site/ tree (tests/grams/editions.js
+// reads the same SITE_DIR from the file system).
+const { SITE_DIR: siteDir } = require('./tests/grams/editions')
+const SITE_PORT = Number(process.env.SITE_PORT || 5100)
 
 /*
  * Served over HTTP rather than opened as file:// on purpose. We need real
@@ -59,7 +63,6 @@ const PORT = Number(process.env.PUBLISH_PORT || 5099)
  * of it reports on the dev server rather than on the publish.
  */
 module.exports = defineConfig({
-  testDir: './tests/publish',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: 0,
@@ -75,15 +78,30 @@ module.exports = defineConfig({
 
   projects: [
     {
-      name: 'chromium',
+      // The styling suite: one publish, pub-5 unless PUBLISH_DIR says
+      // otherwise, served at the root.
+      name: 'pub-5',
+      testDir: './tests/publish',
       // Playwright's pinned Chromium, not system Edge/Chrome. Computed styles
       // are the assertion here, so the browser version is part of the fixture:
       // a Windows Update to Edge must not be able to move a value under us.
       use: { ...devices['Desktop Chrome'], channel: undefined },
     },
+    {
+      // Pub-10 and pub-9: their gram pages in a browser, and pub-9's
+      // redaction. Serves the whole site/ tree, so pages are at the paths
+      // GitHub Pages uses (/pub-10/current/...). See tests/grams/README.md.
+      name: 'grams',
+      testDir: './tests/grams',
+      use: {
+        ...devices['Desktop Chrome'],
+        channel: undefined,
+        baseURL: `http://127.0.0.1:${SITE_PORT}`,
+      },
+    },
   ],
 
-  webServer: {
+  webServer: [{
     command:
       `npx serve "${publishDir}" -l ${PORT} --no-clipboard ` +
       `--no-port-switching -c "${resolve(__dirname, 'tests/publish/serve.json')}"`,
@@ -95,7 +113,17 @@ module.exports = defineConfig({
     reuseExistingServer: false,
     stdout: 'ignore',
     timeout: 60_000,
-  },
+  }, {
+    // site/ as a whole, for the grams project. Same rules as above: no -s,
+    // cleanUrls off, never reused.
+    command:
+      `npx serve "${siteDir}" -l ${SITE_PORT} --no-clipboard ` +
+      `--no-port-switching -c "${resolve(__dirname, 'tests/publish/serve.json')}"`,
+    url: `http://127.0.0.1:${SITE_PORT}/index.html`,
+    reuseExistingServer: false,
+    stdout: 'ignore',
+    timeout: 60_000,
+  }],
 })
 
 module.exports.publishDir = publishDir

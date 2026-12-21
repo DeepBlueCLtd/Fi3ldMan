@@ -71,7 +71,7 @@ Work on a branch, not `main`: the publish itself changes tracked files.
 2. Verify it:
    ```bash
    python publications/pub-5/check-publish.py site/<pub>/current   # pages, refs, scripts
-   npm test                                                  # styling suite, site/pub-5/current (pub-5 only)
+   npm test                                                  # pub-5 styling, plus pub-9/10 grams and redaction
    ```
    First time on a machine, install the suite — see
    `tests/publish/README.md`. In short: `yarn install --frozen-lockfile`
