@@ -15,20 +15,16 @@ const { resolve } = require('node:path')
  *
  * Which output is tested:
  *   PUBLISH_DIR=<path>   explicit, wins over everything
- *   otherwise            the live publish, publications/pub-5/out
- *   otherwise            site/pub-5/oxygen-28
+ *   otherwise            site/pub-5/current, where Oxygen publishes
  *
- * The frozen-snapshot fallback keeps the suite runnable on a fresh clone,
- * where the output directory is gitignored and therefore absent.
+ * current/ is committed, so a fresh clone tests the last committed publish,
+ * and a working tree tests whatever Oxygen last wrote there.
  */
 
 const CANDIDATES = [
   process.env.PUBLISH_DIR,
-  // Where the `Fieldman Webhelp 2026` scenario writes (`${pd}/../out/`).
-  'publications/pub-5/out',
-  // Fresh clone: the output directory is gitignored, so fall back to the
-  // newest committed frozen publish under site/.
-  'site/pub-5/oxygen-28',
+  // Where the `Fieldman Webhelp 2026` scenario writes.
+  'site/pub-5/current',
 ].filter(Boolean)
 
 const publishDir = CANDIDATES.map((c) => resolve(__dirname, c)).find((c) =>
