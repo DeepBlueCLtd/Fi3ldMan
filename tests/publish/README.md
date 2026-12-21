@@ -153,6 +153,10 @@ test asserts what it marks rather than only that it registered.
 
 ## Which output is tested
 
+This suite is the `pub-5` Playwright project. `npm test` also runs the `grams`
+project, which checks pub-10 and pub-9 instead: see `tests/grams/README.md`.
+
+
 `PUBLISH_DIR` if set, else `site/pub-5/current`, where the
 `Fieldman Webhelp 2026` scenario writes. It is committed, so a fresh clone tests
 the last committed publish. To test a frozen snapshot, name it:
