@@ -40,7 +40,7 @@ Two things leave this repository:
 | --- | --- |
 | A stakeholder who wants to understand the approach | [The publications](publications.md), then [Strategies](strategies.md) |
 | New to DITA or Oxygen | [Technologies](technologies.md), with the [Glossary](glossary.md) to hand |
-| Writing or editing content | [Authoring content](authoring.md) |
+| Writing, editing or publishing content | The [user guide](guide/README.md) for step-by-step instructions, then [Authoring content](authoring.md) for the conventions |
 | Changing how pages look or behave | [The publishing template](publishing-template.md) and [Interactive features](interactive-features.md) |
 | Publishing, or releasing the template | [Publishing and release](publishing-and-release.md) |
 | Maintaining the repository, as a person or an AI assistant | [Maintenance guide](maintenance.md) first |

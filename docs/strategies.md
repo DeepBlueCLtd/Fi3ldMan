@@ -82,5 +82,5 @@ The marking's text and colour are publishing parameters. Changing them on the ai
 
 - **No automated checks on the air-gapped network.** The tests run only on the development side. The far side uses a [manual checklist](publishing-and-release.md#air-gapped-network).
 - **Tests run on request.** They aren't part of the GitHub workflows, so they protect a release only if someone runs them.
-- **Filtering by country is not in use.** Pub-5 has the mechanism, but only one table row is marked, and the names in the source and the filter file don't match. It needs work before a filtered export could be relied on.
+- **Filtering by country is barely used in the sample.** Pub-5 can [leave tagged content out of an export](guide/publish/leave-content-out.md), but only one table row here is tagged, and no test covers it. A filtered export needs careful checking by hand. The filter file `project.ditaval` isn't used by this method.
 - **Search is basic.** Frequency-range and faceted search have been discussed but not built.

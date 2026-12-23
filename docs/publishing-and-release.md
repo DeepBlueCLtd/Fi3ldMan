@@ -24,7 +24,7 @@ flowchart LR
 ```
 
 1. **Work on a branch.** Publishing overwrites tracked files.
-2. **Run the scenario** in Oxygen:
+2. **Run the scenario** in Oxygen ([step by step](guide/publish/publish.md)):
 
    | Publication | Project | Scenario |
    | --- | --- | --- |

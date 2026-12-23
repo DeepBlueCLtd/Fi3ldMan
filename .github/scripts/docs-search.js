@@ -12,6 +12,8 @@
   const article = document.getElementById('article')
   const results = document.getElementById('results')
   const LIMIT = 30
+  // Pages sit in folders, and the index names them from the top of the documentation.
+  const root = document.currentScript.dataset.root
 
   // Straight quotes, so a query typed on a phone still matches.
   const fold = (s) => s.toLowerCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"')
@@ -23,7 +25,7 @@
   // find "pin" before "keeping", but "class" should still find "outputclass".
   function locate(text, word) {
     for (let i = text.indexOf(word); i !== -1; i = text.indexOf(word, i + 1)) {
-      if (i === 0 || !/[\p{L}\p{N}]/u.test(text[i - 1])) return { at: i, weight: 3 }
+      if (i === 0 || !/[\p{L}\p{N}]/u.test(text[i - 1])) return { at: i, weight: 5 }
     }
     return { at: text.indexOf(word), weight: text.includes(word) ? 1 : 0 }
   }
@@ -35,7 +37,7 @@
       let score = 0
       let inSection = false
       const matched = words.every((w) => {
-        const here = 5 * locate(e.foldedHeading, w).weight + locate(e.foldedText, w).weight
+        const here = 3 * locate(e.foldedHeading, w).weight + locate(e.foldedText, w).weight
         score += here
         inSection = inSection || here > 0
         return here || e.foldedPage.includes(w)
@@ -104,7 +106,7 @@
     for (const e of found.slice(0, LIMIT)) {
       const item = document.createElement('li')
       const link = document.createElement('a')
-      link.href = e.url
+      link.href = root + e.url
       // A result on this page only moves the reader, so the page has to come back first.
       link.addEventListener('click', () => { article.hidden = false; results.hidden = true })
       highlight(link, e.heading, words)

@@ -10,7 +10,7 @@ Three publications share one template, one publishing tool and one deployment ro
 | Size in this repository | 96 topics, 99 published pages | Pub-10 has 12 published pages, Pub-9 has 10 |
 | Organised by | Country, then equipment class | Gram number |
 | Interactive tool | Harmonic calculator, sortable tables | GramFrame spectrogram viewer |
-| Editions | One. A country filter is available but not in use | Two, produced by a filter on `audience` |
+| Editions | One. Tagged content can be [left out of an export](guide/publish/leave-content-out.md) | Two, produced by a filter on `audience` |
 | Oxygen project | `DITA_project_pub5.xpr` | `DITA_project_pub10.xpr` |
 | Publishing scenarios | `Fieldman Webhelp 2026` | `Pub-10 WebHelp Responsive (full)` and `Pub-9 WebHelp Responsive (redacted)` |
 | Published to | `site/pub-5/current/` | `site/pub-10/current/` and `site/pub-9/current/` |

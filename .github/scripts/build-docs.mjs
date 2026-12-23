@@ -13,7 +13,7 @@
  * images that pages use from docs/images/.
  *
  * It fails on a link to a file or heading that does not exist, on an image that
- * is missing or has no alt text, and on a page missing from PAGES. Documentation goes wrong quietly; a renamed script
+ * is missing or has no alt text, and on a page missing from NAVIGATION. Documentation goes wrong quietly; a renamed script
  * should not leave a dead link behind.
  *
  * DOCS_PREVIEW, when set, is shown in a banner on every page.
@@ -29,19 +29,60 @@ const SEARCH = join(dirname(fileURLToPath(import.meta.url)), 'docs-search.js')
 const OUT = resolve(process.argv[2] || join(REPO, 'dist/docs'))
 const GITHUB = 'https://github.com/DeepBlueCLtd/Fi3ldMan'
 
-// Reading order, and the labels in the navigation. README.md becomes index.html.
-const PAGES = [
+// The navigation tree, in reading order. A page is [file, label], and a branch
+// is { label, items }. Each README.md becomes the index.html of its folder.
+const NAVIGATION = [
   ['README.md', 'Overview'],
-  ['publications.md', 'The publications'],
-  ['technologies.md', 'Technologies'],
-  ['strategies.md', 'Strategies'],
-  ['authoring.md', 'Authoring content'],
-  ['publishing-template.md', 'The publishing template'],
-  ['interactive-features.md', 'Interactive features'],
-  ['publishing-and-release.md', 'Publishing and release'],
-  ['maintenance.md', 'Maintenance guide'],
-  ['glossary.md', 'Glossary'],
+  { label: 'About the system', items: [
+    ['publications.md', 'The publications'],
+    ['technologies.md', 'Technologies'],
+    ['strategies.md', 'Strategies'],
+  ] },
+  { label: 'User guide', items: [
+    ['guide/README.md', 'All tasks'],
+    { label: 'Getting started', items: [
+      ['guide/start/open-project.md', 'Open the project'],
+      ['guide/start/oxygen-window.md', 'The Oxygen window'],
+      ['guide/start/open-page.md', 'Open a page'],
+      ['guide/start/add-page.md', 'Add a page'],
+      ['guide/start/find-and-replace.md', 'Find and replace'],
+      ['guide/start/settings-and-help.md', 'Settings and help'],
+    ] },
+    { label: 'Editing pages', items: [
+      ['guide/edit/change-text.md', 'Change text'],
+      ['guide/edit/colour-text.md', 'Colour text'],
+      ['guide/edit/tables.md', 'Tables'],
+      ['guide/edit/pictures.md', 'Pictures'],
+      ['guide/edit/sound-and-video.md', 'Sound and video'],
+      ['guide/edit/whats-new-markers.md', '"What\'s New" markers'],
+    ] },
+    { label: 'Working with links', items: [
+      ['guide/links/link-to-page.md', 'Link to a page or file'],
+      ['guide/links/link-to-picture.md', 'Link to a picture'],
+      ['guide/links/change-link.md', 'Change a link'],
+      ['guide/links/colour-link.md', 'Colour a link'],
+      ['guide/links/unlink-picture.md', 'Remove a picture\'s link'],
+      ['guide/links/related-link.md', 'Related links'],
+      ['guide/links/gram-index-button.md', 'Gram index buttons'],
+    ] },
+    { label: 'Publishing', items: [
+      ['guide/publish/edition-title.md', 'Edition title'],
+      ['guide/publish/publish.md', 'Publish'],
+      ['guide/publish/protective-marking.md', 'Protective marking'],
+      ['guide/publish/leave-content-out.md', 'Leave content out'],
+    ] },
+  ] },
+  { label: 'Reference', items: [
+    ['authoring.md', 'Authoring content'],
+    ['publishing-template.md', 'The publishing template'],
+    ['interactive-features.md', 'Interactive features'],
+    ['publishing-and-release.md', 'Publishing and release'],
+    ['maintenance.md', 'Maintenance guide'],
+    ['glossary.md', 'Glossary'],
+  ] },
 ]
+const flatten = (items) => items.flatMap((i) => (Array.isArray(i) ? [i] : flatten(i.items)))
+const PAGES = flatten(NAVIGATION)
 
 // Diagrams: GitHub draws ```mermaid blocks itself, the site needs the library.
 // Pinned, with its hash. If it cannot load, the diagram's source is shown.
@@ -51,7 +92,10 @@ const MERMAID_SRI = 'sha384-EOXBFmc3gx5mb+vn0vPvvGqACToJD24hhacX5Yx+8NUUQrHIle/Q
 const errors = []
 const images = new Set()
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
-const htmlName = (md) => (md === 'README.md' ? 'index.html' : md.replace(/\.md$/, '.html'))
+const htmlName = (md) => md.replace(/README\.md$/, 'index.html').replace(/\.md$/, '.html')
+const slashes = (path) => path.replaceAll('\\', '/')
+// The link from one page to another file, both named relative to docs/.
+const linkFrom = (from, to) => slashes(relative(dirname(from), to))
 
 // The id GitHub gives a heading, so one #anchor works in both places.
 const slug = (text) =>
@@ -67,29 +111,30 @@ for (const [file] of PAGES) {
   const headings = lexer.lexer(text).filter((t) => t.type === 'heading')
   sources.set(file, { text, ids: new Set(headings.map((h) => slug(plain(h.tokens)))), title: plain(headings[0].tokens) })
 }
-for (const file of readdirSync(DOCS).filter((f) => f.endsWith('.md'))) {
-  if (!sources.has(file)) errors.push(`docs/${file} is not listed in PAGES in build-docs.mjs`)
+for (const file of readdirSync(DOCS, { recursive: true }).map(slashes).filter((f) => f.endsWith('.md'))) {
+  if (!sources.has(file)) errors.push(`docs/${file} is not listed in NAVIGATION in build-docs.mjs`)
 }
 
 function rewrite(href, from) {
   if (/^[a-z]+:/i.test(href)) return href
   const [path, anchor] = href.split('#')
-  const file = path ? resolve(DOCS, decodeURIComponent(path)) : join(DOCS, from)
+  const file = path ? resolve(DOCS, dirname(from), decodeURIComponent(path)) : join(DOCS, from)
   const suffix = anchor ? `#${anchor}` : ''
   if (!existsSync(file)) {
     errors.push(`docs/${from}: no such file: ${href}`)
     return href
   }
-  if (dirname(file) === DOCS && sources.has(basename(file))) {
-    if (anchor && !sources.get(basename(file)).ids.has(anchor)) errors.push(`docs/${from}: no such heading: ${href}`)
-    return path ? htmlName(basename(file)) + suffix : suffix
+  const page = slashes(relative(DOCS, file))
+  if (sources.has(page)) {
+    if (anchor && !sources.get(page).ids.has(anchor)) errors.push(`docs/${from}: no such heading: ${href}`)
+    return path ? linkFrom(from, htmlName(page)) + suffix : suffix
   }
   const kind = statSync(file).isDirectory() ? 'tree' : 'blob'
-  return `${GITHUB}/${kind}/main/${encodeURI(relative(REPO, file).replaceAll('\\', '/'))}${suffix}`
+  return `${GITHUB}/${kind}/main/${encodeURI(slashes(relative(REPO, file)))}${suffix}`
 }
 
 function image(href, alt, from) {
-  const file = resolve(DOCS, href)
+  const file = resolve(DOCS, dirname(from), href)
   if (dirname(file) !== join(DOCS, 'images') || !existsSync(file)) errors.push(`docs/${from}: not a file in docs/images: ${href}`)
   else images.add(basename(file))
   if (!alt) errors.push(`docs/${from}: no alt text: ${href}`)
@@ -146,15 +191,24 @@ const CSS = `
 body{margin:0;color:var(--ink);background:#fff;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 a{color:var(--link)}
 .banner{background:#fff3cd;border-bottom:1px solid #e0c97f;padding:10px 16px;font-size:14px;color:#5c4500}
-.layout{display:grid;grid-template-columns:15rem minmax(0,1fr);max-width:76rem;margin:0 auto}
+.layout{display:grid;grid-template-columns:18rem minmax(0,1fr);max-width:76rem;margin:0 auto}
 nav{padding:2rem 1.25rem;border-right:1px solid var(--rule)}
 nav .home{font-weight:600;text-decoration:none}
-nav ul{list-style:none;margin:1rem 0;padding:0}
-nav li a{display:block;padding:.3rem .6rem;border-radius:5px;text-decoration:none;color:var(--ink)}
-nav li a:hover{background:var(--panel)}
+nav ul{list-style:none;margin:0;padding:0}
+nav #contents{margin-top:1rem}
+nav #contents>summary{display:none}
+nav li a,nav summary{display:block;padding:.3rem .6rem;border-radius:5px;text-decoration:none;color:var(--ink)}
+nav li a:hover,nav summary:hover{background:var(--panel)}
+nav summary{cursor:pointer;font-weight:600;list-style:none;position:relative}
+nav summary::-webkit-details-marker{display:none}
+nav li summary::after{content:"";position:absolute;right:.7rem;top:.8rem;width:.4rem;height:.4rem;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(-45deg)}
+nav li details[open]>summary::after{transform:rotate(45deg)}
+nav li ul{margin:0 0 .4rem .6rem;padding-left:.4rem;border-left:1px solid var(--rule)}
+nav li li summary{font-weight:400}
 nav li a[aria-current]{background:#e3ecf6;color:#24557f;font-weight:600}
 main{padding:2rem 2.5rem 4rem;min-width:0}
 main img{max-width:100%;height:auto;border:1px solid var(--rule);border-radius:4px}
+.trail{margin:0 0 .4rem;color:var(--muted);font-size:.875rem}
 #search{margin-top:1rem}
 #search input{width:100%;font:inherit;font-size:.94rem;padding:.4rem .6rem;border:1px solid #8a95a3;border-radius:5px;color:inherit;background:#fff}
 #results ol{list-style:none;padding:0}
@@ -177,13 +231,27 @@ table{border-collapse:collapse;font-size:.94rem}
 th,td{border:1px solid var(--rule);padding:.45rem .7rem;text-align:left;vertical-align:top}
 th{background:var(--panel)}
 footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule);color:var(--muted);font-size:.875rem}
-@media(max-width:800px){.layout{display:block}nav{border-right:0;border-bottom:1px solid var(--rule);padding:1rem 1.25rem}nav ul{columns:2}main{padding:1.5rem 1.25rem 3rem}}
-@media print{nav,.banner{display:none}.layout{display:block}}
+@media(max-width:800px){.layout{display:block}nav{border-right:0;border-bottom:1px solid var(--rule);padding:1rem 1.25rem}nav #contents>summary{display:block;border:1px solid var(--rule)}main{padding:1.5rem 1.25rem 3rem}}
 `
 
 function shell(file, body) {
-  const nav = PAGES.map(([f, label]) =>
-    `<li><a href="${htmlName(f)}"${f === file ? ' aria-current="page"' : ''}>${escape(label)}</a></li>`).join('\n')
+  const root = linkFrom(file, '.') || '.'
+  const holds = (item) => (Array.isArray(item) ? item[0] === file : item.items.some(holds))
+  // Branches are <details>, so the tree works without the script. Only the
+  // branches that lead to this page start open.
+  const tree = (items) => `<ul>\n${items.map((item) => {
+    if (!Array.isArray(item)) {
+      return `<li><details${holds(item) ? ' open' : ''}><summary>${escape(item.label)}</summary>\n${tree(item.items)}</details></li>`
+    }
+    const [to, label] = item
+    return `<li><a href="${linkFrom(file, htmlName(to))}"${to === file ? ' aria-current="page"' : ''}>${escape(label)}</a></li>`
+  }).join('\n')}\n</ul>\n`
+  const trail = (items) => {
+    const branch = items.find((item) => !Array.isArray(item) && holds(item))
+    return branch ? [branch.label, ...trail(branch.items)] : []
+  }
+  const path = trail(NAVIGATION)
+  const trailHtml = path.length ? `<p class="trail">${path.map(escape).join(' &rsaquo; ')}</p>\n` : ''
   const banner = process.env.DOCS_PREVIEW
     ? `<div class="banner"><strong>${escape(process.env.DOCS_PREVIEW)}</strong> &middot; not the live site.</div>\n` : ''
   const mermaid = body.includes('class="mermaid"')
@@ -195,29 +263,29 @@ function shell(file, body) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escape(sources.get(file).title)} | Fi3ldMan documentation</title>
-<link rel="stylesheet" href="docs.css">
+<link rel="stylesheet" href="${root}/docs.css">
 </head>
 <body>
 ${banner}<div class="layout">
 <nav aria-label="Documentation">
-<a class="home" href="../index.html">&larr; Fi3ldMan site</a>
+<a class="home" href="${root}/../index.html">&larr; Fi3ldMan site</a>
 <form id="search" role="search" hidden>
 <input type="search" name="q" placeholder="Search" aria-label="Search the documentation" autocomplete="off">
 </form>
-<ul>
-${nav}
-</ul>
+<details id="contents" open><summary>Contents</summary>
+${tree(NAVIGATION)}</details>
+<script>if (matchMedia('(max-width: 800px)').matches) document.getElementById('contents').open = false</script>
 </nav>
 <main>
 <div id="results" hidden></div>
 <div id="article">
-${body}
+${trailHtml}${body}
 </div>
 <footer>Rendered from <a href="${GITHUB}/blob/main/docs/${file}">docs/${file}</a>. Edit it there.</footer>
 </main>
 </div>
-<script src="search-index.js"></script>
-<script src="docs-search.js"></script>
+<script src="${root}/search-index.js"></script>
+<script src="${root}/docs-search.js" data-root="${root}/"></script>
 ${mermaid}</body>
 </html>
 `
@@ -237,5 +305,8 @@ const index = bodies.flatMap(([file, body]) => searchEntries(file, body))
 writeFileSync(join(OUT, 'search-index.js'), `window.DOCS_INDEX = ${JSON.stringify(index)}\n`)
 if (images.size) mkdirSync(join(OUT, 'images'))
 for (const name of images) copyFileSync(join(DOCS, 'images', name), join(OUT, 'images', name))
-for (const [name, html] of pages) writeFileSync(join(OUT, name), html)
+for (const [name, html] of pages) {
+  mkdirSync(dirname(join(OUT, name)), { recursive: true })
+  writeFileSync(join(OUT, name), html)
+}
 console.log(`${pages.length} pages written to ${OUT}`)

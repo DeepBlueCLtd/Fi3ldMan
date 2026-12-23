@@ -1,6 +1,6 @@
 # Authoring content
 
-How content is structured, and the conventions the template and tools rely on. For the editor and DITA themselves, start with [Technologies](technologies.md).
+How content is structured, and the conventions the template and tools rely on. For step-by-step instructions, see the [user guide](guide/README.md). For background on DITA, see [Technologies](technologies.md).
 
 ## Getting started
 
@@ -88,7 +88,7 @@ Use `audience="-trainee"` for anything trainees must not see. In a title, put th
 1. Copy an existing gram topic, and replace the image and the four settings.
 2. Mark the vessel name as shown above.
 3. Mark the link to the analysis page with `audience="-trainee"`, and keep its text as exactly `ANALYSIS`. GramFrame [relies on that word](interactive-features.md#what-gramframe-remembers).
-4. Add a button to `gram-index.dita`. Without a link, the page isn't published. Leave the button text empty; the title is filled in for each edition.
+4. [Add a button](guide/links/gram-index-button.md) to `gram-index.dita`. Without a link, the page isn't published. Leave the button text empty; the title is filled in for each edition.
 5. Publish **both** editions, then run the tests.
 
 Mark **every** link to an analysis page. A single unmarked link is enough to publish that page in Pub-9.
