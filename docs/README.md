@@ -44,6 +44,7 @@ Two things leave this repository:
 | Changing how pages look or behave | [The publishing template](publishing-template.md) and [Interactive features](interactive-features.md) |
 | Publishing, or releasing the template | [Publishing and release](publishing-and-release.md) |
 | Maintaining the repository, as a person or an AI assistant | [Maintenance guide](maintenance.md) first |
+| Correcting or adding to these pages | [Keeping these pages up to date](updating-docs.md) |
 
 ## Repository map
 

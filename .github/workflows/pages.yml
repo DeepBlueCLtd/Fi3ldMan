@@ -93,8 +93,17 @@ jobs:
           changed() { ! git diff --quiet "$base...$head" -- "$@"; }
           site=false docs=false preview=false
           if changed site/; then site=true preview=true; fi
-          if changed docs/ .github/scripts/build-docs.mjs; then docs=true preview=true; fi
-          printf '%s\n' "site=$site" "docs=$docs" "preview=$preview" >> "$GITHUB_OUTPUT"
+          if changed docs/ .github/scripts/build-docs.mjs .github/scripts/docs-search.js; then docs=true preview=true; fi
+          # Things the documentation describes. If one changed and docs/ did not,
+          # the comment asks whether it should have. See docs/updating-docs.md.
+          describes=
+          if ! changed docs/; then
+            if changed template/; then describes+='the template, '; fi
+            if changed ':(glob)publications/**/*.xpr'; then describes+='an Oxygen project, '; fi
+            if changed .github/ package.json tests/; then describes+='the workflows or tests, '; fi
+          fi
+          printf '%s\n' "site=$site" "docs=$docs" "preview=$preview" \
+            "describes=${describes%, }" >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-node@v4
         if: steps.scope.outputs.preview == 'true'
@@ -121,6 +130,7 @@ jobs:
           HAS_PREVIEW: ${{ steps.scope.outputs.preview }}
           SITE_CHANGED: ${{ steps.scope.outputs.site }}
           DOCS_CHANGED: ${{ steps.scope.outputs.docs }}
+          DESCRIBES: ${{ steps.scope.outputs.describes }}
         with:
           script: |
             const previewUrl =
@@ -156,6 +166,13 @@ jobs:
                   'that this PR has changed.',
                 ].join('\n')
 
+            const reminder = process.env.DESCRIBES
+              ? '\n\n### Does the documentation need updating?\n\n' +
+                `This PR changes ${process.env.DESCRIBES}, but nothing in \`docs/\`. ` +
+                `[Which pages to check](https://github.com/${context.repo.owner}/${context.repo.repo}/blob/main/docs/updating-docs.md#when-to-update). ` +
+                'If none needs changing, carry on.'
+              : ''
+
             const marker = '<!-- pr-preview-comment -->'
             const { data: comments } = await github.rest.issues.listComments({
               owner: context.repo.owner,
@@ -164,7 +181,7 @@ jobs:
               per_page: 100,
             })
             const existing = comments.find((c) => c.body.includes(marker))
-            const payload = `${marker}\n${body}\n\n_Updated ${new Date().toISOString()}_`
+            const payload = `${marker}\n${body}${reminder}\n\n_Updated ${new Date().toISOString()}_`
 
             if (existing) {
               await github.rest.issues.updateComment({

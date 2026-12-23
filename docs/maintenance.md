@@ -25,20 +25,13 @@ For anyone changing the repository, whether a person or an AI assistant. It list
 | Default marking | `template/f13ldMan.opt` | Republish all three; `[minor]` |
 | Edition filters or output folders | The `.xpr` project file, using Oxygen | Republish, and check the title |
 | The site's front page | `site/index.html` | Nothing |
-| These pages | `docs/` | Run `npm run docs` |
+| These pages | `docs/` | [Preview them](updating-docs.md#how-to-update-a-page) |
 
 ## Common tasks
 
 ### Edit this documentation
 
-Edit the Markdown in `docs/`, then build and view it:
-
-```bash
-npm run docs
-npx serve dist/docs
-```
-
-The build fails if a link points to a missing file or heading. Screenshots go in `docs/images/`, and need alt text. Check each one for names, file paths and markings first, because the site is public. To add a page, also add it to the navigation tree, `NAVIGATION`, in [`build-docs.mjs`](../.github/scripts/build-docs.mjs). The search box works from an index built at the same time, one entry for each heading, so descriptive headings make pages easier to find. GitHub renders the pages for the site when `docs/` changes on `main`. The output in `dist/` isn't committed.
+See [Keeping these pages up to date](updating-docs.md).
 
 ### Update GramFrame
 
@@ -88,6 +81,6 @@ These pages are the starting point. The numbered files in `context-docs/` hold t
 | Requirements for interactive features | [`09`](../context-docs/09-interactive-features-requirements.md) |
 | Earlier overview and 2024 template | [`01`](../context-docs/01-repository-architecture.md) to [`05`](../context-docs/05-interactive-features-javascript.md); parts are out of date |
 
-## Keeping these pages true
+## Keeping the documentation up to date
 
-Update `docs/` in the same pull request as the change it describes. The details most likely to go stale are page counts, version numbers, scenario names and the table of settings. When a decision changes, update [Strategies](strategies.md) with the new reason, not only the new fact.
+Update `docs/` in the same pull request as the change it describes. [Keeping these pages up to date](updating-docs.md) lists which pages to check for each kind of change, and when to review them all.

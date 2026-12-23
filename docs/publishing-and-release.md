@@ -41,7 +41,7 @@ flowchart LR
    ```
 
    Repeat the first command for `site/pub-9/current` and `site/pub-10/current`. It prints the publication title, which confirms the right edition.
-4. **Commit and open a pull request.** Every page will show as changed, because Oxygen puts a new build number in each one. The preview is easier to review than the diff.
+4. **Commit and open a pull request.** Include any [documentation changes](updating-docs.md#when-to-update). Every page will show as changed, because Oxygen puts a new build number in each one. The preview is easier to review than the diff.
 5. **Merge.** The site updates.
 
 To discard a publish, run `git checkout -- site/<publication>/current`.

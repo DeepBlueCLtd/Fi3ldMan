@@ -78,6 +78,7 @@ const NAVIGATION = [
     ['interactive-features.md', 'Interactive features'],
     ['publishing-and-release.md', 'Publishing and release'],
     ['maintenance.md', 'Maintenance guide'],
+    ['updating-docs.md', 'Updating these pages'],
     ['glossary.md', 'Glossary'],
   ] },
 ]
