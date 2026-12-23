@@ -7,11 +7,13 @@
   },
   "scripts": {
     "start": "serve site",
+    "docs": "node .github/scripts/build-docs.mjs",
     "test": "playwright test",
     "test:styling": "playwright test",
     "test:report": "playwright show-report"
   },
   "devDependencies": {
-    "@playwright/test": "^1.62.1"
+    "@playwright/test": "^1.62.1",
+    "marked": "^18.4.4"
   }
 }

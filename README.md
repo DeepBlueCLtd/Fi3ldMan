@@ -9,14 +9,20 @@ from it.
 
 **Published site:** <https://deepbluecltd.github.io/Fi3ldMan/>
 
+**System documentation:** [`docs/`](docs/README.md), also published at
+<https://deepbluecltd.github.io/Fi3ldMan/docs/>. Start there, whether you are a
+person or an AI assistant. Maintainers: read
+[`docs/maintenance.md`](docs/maintenance.md) before changing anything.
+
 ## Map of the repository
 
 | Folder | What it holds |
 | --- | --- |
 | `publications/` | All DITA source and publishing templates — one self-contained folder per publication, plus `compare-classes.py` |
-| `site/` | Everything GitHub Pages serves, and nothing else |
+| `docs/` | The system documentation, in Markdown. Rendered into the Pages site by `pages.yml` (`npm run docs` locally) |
+| `site/` | The published output and hub page that GitHub Pages serves |
 | `tests/publish/` | Browser tests that assert a published output is correctly styled |
-| `context-docs/` | Project knowledge: architecture, content model, templates, workflows |
+| `context-docs/` | Detailed working notes and decision records behind `docs/` |
 | `template/` | The Fi3ldMan publishing template (Oxygen 28.1 base, "template-2026"), **shared by pub-5, pub-9 and pub-10**. Released as a versioned zip — see `context-docs/14-template-releases.md` |
 | `archive/` | Kept but unused — see `archive/README.md` |
 
@@ -43,17 +49,17 @@ Nothing under `publications/` is served.
 | `legacy-regions/` | The legacy publication's output |
 | `mockups/` | Dynamic-table prototypes, and the original hand-built pub-9 / pub-10 previews |
 
-`.github/workflows/pages.yml` deploys `site/` and nothing else. There is no
-build step in CI — the workflow copies the folder onto the `gh-pages` branch,
-which is what Pages serves. It also gives every pull request that changes
-`site/` a browsable preview at `/pr/<number>/`; see
+`.github/workflows/pages.yml` deploys `site/`, plus `docs/` rendered to HTML.
+Nothing under `site/` is built in CI — the workflow copies the folder onto the
+`gh-pages` branch, which is what Pages serves. It also gives every pull request
+that changes `site/` or `docs/` a browsable preview at `/pr/<number>/`; see
 `context-docs/16-pr-previews.md`.
 
 ### Workflows
 
 | | |
 | --- | --- |
-| `pages.yml` | Publishes `site/` to GitHub Pages on a push to `main`, and a per-PR preview at `/pr/<number>/` for any PR that changes `site/`. Deletes the preview when the PR closes. See `context-docs/16-pr-previews.md` |
+| `pages.yml` | Publishes `site/` and the rendered `docs/` to GitHub Pages on a push to `main`, and a per-PR preview at `/pr/<number>/` for any PR that changes either. Deletes the preview when the PR closes. See `context-docs/16-pr-previews.md` |
 | `template-release.yml` | Versions and publishes `template/` as a release zip when a push to `main` changes it. See `context-docs/14-template-releases.md` |
 
 ## Publishing a change

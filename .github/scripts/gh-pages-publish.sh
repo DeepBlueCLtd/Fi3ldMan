@@ -16,6 +16,10 @@
 # good, and neither `check-publish.py` nor the styling suite would notice,
 # because both read the repository rather than the deployment.
 #
+# The system documentation in docs/ is published beside the site, at docs/. It
+# is Markdown, so it has to be rendered first: build-docs.mjs does that, into
+# DOCS_DIR, and this script only copies the result.
+#
 # So each mode replaces the tree it owns and does not touch the trees it does
 # not: `site` rebuilds the branch root but leaves `pr/` alone, `preview`
 # rebuilds one `pr/<n>/`, `remove` deletes one. Coreutils only — no rsync, so
@@ -31,6 +35,8 @@ MODE=${1:?usage: gh-pages-publish.sh site|preview|remove [pr-number]}
 PR_NUMBER=${2:-}
 
 REPO_ROOT=$(git rev-parse --show-toplevel)
+# Where `npm run docs` writes the rendered documentation.
+DOCS_DIR=${DOCS_DIR:-$REPO_ROOT/dist/docs}
 LIVE_SITE="https://deepbluecltd.github.io/Fi3ldMan"
 BRANCH=gh-pages
 ATTEMPTS=5
@@ -99,12 +105,24 @@ discard_worktree() {
   fi
 }
 
+# Refuses rather than skips: `site` rebuilds the branch root from scratch, so
+# publishing without the documentation would take it off the live site.
+copy_docs() {
+  if [[ ! -f "$DOCS_DIR/index.html" ]]; then
+    echo "no rendered documentation in $DOCS_DIR - run 'npm run docs' first" >&2
+    exit 1
+  fi
+  mkdir -p "$1/docs"
+  cp -a "$DOCS_DIR/." "$1/docs/"
+}
+
 # The branch root, less `pr/` and the bookkeeping files that are not ours.
 apply_site() {
   find "$WORKTREE" -mindepth 1 -maxdepth 1 \
     ! -name .git ! -name pr ! -name .nojekyll \
     -exec rm -rf {} +
   cp -a "$REPO_ROOT/site/." "$WORKTREE/"
+  copy_docs "$WORKTREE"
 
   # Branch-served Pages runs the content through Jekyll unless told not to.
   # Nothing here is a Jekyll site and the publication is 2,000 files.
@@ -116,6 +134,7 @@ apply_preview() {
   rm -rf "$target"
   mkdir -p "$target"
   cp -a "$REPO_ROOT/site/." "$target/"
+  copy_docs "$target"
 
   # Frozen snapshots and the archived legacy publication: 72MB of the site's
   # 113MB, and neither can change in a pull request — a `pub-5/oxygen-NN/`

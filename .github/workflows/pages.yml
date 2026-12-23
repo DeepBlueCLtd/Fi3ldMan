@@ -2,9 +2,10 @@
 # preview at /pr/<number>/.
 #
 # Fi3ldMan publishes committed HTML: Oxygen runs on an author's machine and the
-# verified output is committed under site/. There is nothing to build here —
-# the work is entirely in deciding what to copy where, which
-# .github/scripts/gh-pages-publish.sh does.
+# verified output is committed under site/. Nothing under site/ is built here —
+# the work is in deciding what to copy where, which
+# .github/scripts/gh-pages-publish.sh does. The one thing rendered in CI is the
+# system documentation: docs/*.md, by .github/scripts/build-docs.mjs.
 #
 # Requires the repository's Pages source to be set to "Deploy from a branch",
 # branch gh-pages, folder / (root)  —  Settings -> Pages. It used to be
@@ -19,8 +20,11 @@ on:
     branches: [main]
     paths:
       - 'site/**'
+      - 'docs/**'
       - '.github/workflows/pages.yml'
       - '.github/scripts/gh-pages-publish.sh'
+      - '.github/scripts/build-docs.mjs'
+      - '.github/scripts/docs-search.js'
   pull_request:
     types: [opened, synchronize, reopened, closed]
   workflow_dispatch:
@@ -46,7 +50,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Publish site/ to gh-pages
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: yarn
+      - name: Render the documentation
+        run: |
+          yarn install --frozen-lockfile
+          yarn docs
+      - name: Publish site/ and the documentation to gh-pages
         env:
           GITHUB_SHA: ${{ github.sha }}
         run: .github/scripts/gh-pages-publish.sh site
@@ -78,14 +90,36 @@ jobs:
           base=${{ github.event.pull_request.base.sha }}
           head=${{ github.event.pull_request.head.sha }}
           # Three dots: what this branch did, not what main did meanwhile.
-          if git diff --quiet "$base...$head" -- site/; then
-            echo 'site=false' >> "$GITHUB_OUTPUT"
-          else
-            echo 'site=true' >> "$GITHUB_OUTPUT"
+          changed() { ! git diff --quiet "$base...$head" -- "$@"; }
+          site=false docs=false preview=false
+          if changed site/; then site=true preview=true; fi
+          if changed docs/ .github/scripts/build-docs.mjs .github/scripts/docs-search.js; then docs=true preview=true; fi
+          # Things the documentation describes. If one changed and docs/ did not,
+          # the comment asks whether it should have. See docs/updating-docs.md.
+          describes=
+          if ! changed docs/; then
+            if changed template/; then describes+='the template, '; fi
+            if changed ':(glob)publications/**/*.xpr'; then describes+='an Oxygen project, '; fi
+            if changed .github/ package.json tests/; then describes+='the workflows or tests, '; fi
           fi
+          printf '%s\n' "site=$site" "docs=$docs" "preview=$preview" \
+            "describes=${describes%, }" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@v4
+        if: steps.scope.outputs.preview == 'true'
+        with:
+          node-version: 22
+          cache: yarn
+      - name: Render the documentation
+        if: steps.scope.outputs.preview == 'true'
+        env:
+          DOCS_PREVIEW: "Preview of pull request #${{ github.event.pull_request.number }}"
+        run: |
+          yarn install --frozen-lockfile
+          yarn docs
 
       - name: Publish the preview
-        if: steps.scope.outputs.site == 'true'
+        if: steps.scope.outputs.preview == 'true'
         env:
           PREVIEW_SHA: ${{ github.event.pull_request.head.sha }}
         run: .github/scripts/gh-pages-publish.sh preview ${{ github.event.pull_request.number }}
@@ -93,7 +127,10 @@ jobs:
       - name: Comment on the PR
         uses: actions/github-script@v7
         env:
-          HAS_PREVIEW: ${{ steps.scope.outputs.site }}
+          HAS_PREVIEW: ${{ steps.scope.outputs.preview }}
+          SITE_CHANGED: ${{ steps.scope.outputs.site }}
+          DOCS_CHANGED: ${{ steps.scope.outputs.docs }}
+          DESCRIBES: ${{ steps.scope.outputs.describes }}
         with:
           script: |
             const previewUrl =
@@ -104,7 +141,12 @@ jobs:
               ? [
                   '### Preview',
                   '',
-                  `**[Browse this PR's published output](${previewUrl})** — built from \`${sha}\`.`,
+                  ...(process.env.SITE_CHANGED === 'true'
+                    ? [`**[Browse this PR's published output](${previewUrl})** — built from \`${sha}\`.`]
+                    : []),
+                  ...(process.env.DOCS_CHANGED === 'true'
+                    ? [`**[Read this PR's documentation](${previewUrl}docs/)** — rendered from \`${sha}\`.`]
+                    : []),
                   '',
                   'Frozen `oxygen-NN` snapshots and `legacy-regions` are not copied into a',
                   'preview: they are 72MB of the 113MB site and neither can change in a PR.',
@@ -115,7 +157,7 @@ jobs:
               : [
                   '### No preview for this PR',
                   '',
-                  `Nothing under \`site/\` changed as of \`${sha}\`, so a preview would be`,
+                  `Nothing under \`site/\` or \`docs/\` changed as of \`${sha}\`, so a preview would be`,
                   'byte-identical to the live site.',
                   '',
                   'A change to `publications/` — template, stylesheet, script or DITA source —',
@@ -123,6 +165,13 @@ jobs:
                   'commits the result. Until that lands in this PR there is nothing to look at',
                   'that this PR has changed.',
                 ].join('\n')
+
+            const reminder = process.env.DESCRIBES
+              ? '\n\n### Does the documentation need updating?\n\n' +
+                `This PR changes ${process.env.DESCRIBES}, but nothing in \`docs/\`. ` +
+                `[Which pages to check](https://github.com/${context.repo.owner}/${context.repo.repo}/blob/main/docs/updating-docs.md#when-to-update). ` +
+                'If none needs changing, carry on.'
+              : ''
 
             const marker = '<!-- pr-preview-comment -->'
             const { data: comments } = await github.rest.issues.listComments({
@@ -132,7 +181,7 @@ jobs:
               per_page: 100,
             })
             const existing = comments.find((c) => c.body.includes(marker))
-            const payload = `${marker}\n${body}\n\n_Updated ${new Date().toISOString()}_`
+            const payload = `${marker}\n${body}${reminder}\n\n_Updated ${new Date().toISOString()}_`
 
             if (existing) {
               await github.rest.issues.updateComment({
