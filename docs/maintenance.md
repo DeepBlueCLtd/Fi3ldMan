@@ -38,7 +38,7 @@ npm run docs
 npx serve dist/docs
 ```
 
-The build fails if a link points to a missing file or heading. To add a page, also add it to `PAGES` in [`build-docs.mjs`](../.github/scripts/build-docs.mjs). GitHub renders the pages for the site when `docs/` changes on `main`. The output in `dist/` isn't committed.
+The build fails if a link points to a missing file or heading. To add a page, also add it to `PAGES` in [`build-docs.mjs`](../.github/scripts/build-docs.mjs). The search box works from an index built at the same time, one entry for each heading, so descriptive headings make pages easier to find. GitHub renders the pages for the site when `docs/` changes on `main`. The output in `dist/` isn't committed.
 
 ### Update GramFrame
 

@@ -9,19 +9,23 @@
  * and a path elsewhere in the repository to that file on GitHub, because only
  * site/ and docs/ are published.
  *
- * It fails on a link to a file or heading that does not exist, and on a page
- * missing from PAGES. Documentation goes wrong quietly; a renamed script
+ * It also writes the search index that docs-search.js reads, and copies the
+ * images that pages use from docs/images/.
+ *
+ * It fails on a link to a file or heading that does not exist, on an image that
+ * is missing or has no alt text, and on a page missing from PAGES. Documentation goes wrong quietly; a renamed script
  * should not leave a dead link behind.
  *
  * DOCS_PREVIEW, when set, is shown in a banner on every page.
  */
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { basename, dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { Marked } from 'marked'
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const DOCS = join(REPO, 'docs')
+const SEARCH = join(dirname(fileURLToPath(import.meta.url)), 'docs-search.js')
 const OUT = resolve(process.argv[2] || join(REPO, 'dist/docs'))
 const GITHUB = 'https://github.com/DeepBlueCLtd/Fi3ldMan'
 
@@ -45,6 +49,7 @@ const MERMAID_URL = 'https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.m
 const MERMAID_SRI = 'sha384-EOXBFmc3gx5mb+vn0vPvvGqACToJD24hhacX5Yx+8NUUQrHIle/Qi5Bg9o3zKwW2'
 
 const errors = []
+const images = new Set()
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const htmlName = (md) => (md === 'README.md' ? 'index.html' : md.replace(/\.md$/, '.html'))
 
@@ -83,6 +88,14 @@ function rewrite(href, from) {
   return `${GITHUB}/${kind}/main/${encodeURI(relative(REPO, file).replaceAll('\\', '/'))}${suffix}`
 }
 
+function image(href, alt, from) {
+  const file = resolve(DOCS, href)
+  if (dirname(file) !== join(DOCS, 'images') || !existsSync(file)) errors.push(`docs/${from}: not a file in docs/images: ${href}`)
+  else images.add(basename(file))
+  if (!alt) errors.push(`docs/${from}: no alt text: ${href}`)
+  return `<img src="${escape(href)}" alt="${escape(alt)}" loading="lazy">`
+}
+
 function render(file) {
   const marked = new Marked({
     gfm: true,
@@ -92,6 +105,9 @@ function render(file) {
       },
       link({ href, tokens }) {
         return `<a href="${escape(rewrite(href, file))}">${this.parser.parseInline(tokens)}</a>`
+      },
+      image({ href, text }) {
+        return image(href, text, file)
       },
       table(token) {
         const row = (cells, tag) =>
@@ -108,6 +124,22 @@ function render(file) {
   return marked.parse(sources.get(file).text)
 }
 
+// One search entry per heading, taken from the rendered page so that it holds
+// exactly what the reader sees. A diagram's source is left out.
+const unescape = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&')
+const text = (html) =>
+  unescape(html.replace(/<\/(?:li|td|th)>/g, ' · ').replace(/<\/(?:p|pre|h\d)>|<br>/g, ' ').replace(/<[^>]*>/g, ''))
+    .replace(/\s+/g, ' ').replace(/(?: ·)+$/, '').trim()
+
+function searchEntries(file, body) {
+  const page = sources.get(file).title
+  return body.replace(/<pre class="mermaid">[\s\S]*?<\/pre>/g, '').split(/(?=<h[1-6] id=")/).filter((s) => s.trim())
+    .map((section) => {
+      const [, id, heading, rest] = section.match(/^<h\d id="([^"]*)">([\s\S]*?)<\/h\d>([\s\S]*)$/)
+      return { page, url: `${htmlName(file)}#${id}`, heading: text(heading), text: text(rest) }
+    })
+}
+
 const CSS = `
 :root{--ink:#1c2430;--muted:#5b6675;--rule:#dde2e8;--link:#1a4f8b;--panel:#f6f8fa}
 *{box-sizing:border-box}
@@ -122,6 +154,15 @@ nav li a{display:block;padding:.3rem .6rem;border-radius:5px;text-decoration:non
 nav li a:hover{background:var(--panel)}
 nav li a[aria-current]{background:#e3ecf6;color:#24557f;font-weight:600}
 main{padding:2rem 2.5rem 4rem;min-width:0}
+main img{max-width:100%;height:auto;border:1px solid var(--rule);border-radius:4px}
+#search{margin-top:1rem}
+#search input{width:100%;font:inherit;font-size:.94rem;padding:.4rem .6rem;border:1px solid #8a95a3;border-radius:5px;color:inherit;background:#fff}
+#results ol{list-style:none;padding:0}
+#results li{padding:.9rem 0;border-top:1px solid var(--rule)}
+#results li a{font-weight:600}
+#results li span{color:var(--muted);font-size:.875rem;margin-left:.6rem}
+#results li p{margin:.25rem 0 0;font-size:.94rem;overflow-wrap:anywhere}
+mark{background:#ffe9a8;color:inherit}
 h1{font-size:1.9rem;line-height:1.25;margin:0 0 1rem}
 h2{font-size:1.35rem;margin:2.5rem 0 .75rem;padding-bottom:.3rem;border-bottom:1px solid var(--rule)}
 h3{font-size:1.08rem;margin:1.75rem 0 .5rem}
@@ -160,21 +201,30 @@ function shell(file, body) {
 ${banner}<div class="layout">
 <nav aria-label="Documentation">
 <a class="home" href="../index.html">&larr; Fi3ldMan site</a>
+<form id="search" role="search" hidden>
+<input type="search" name="q" placeholder="Search" aria-label="Search the documentation" autocomplete="off">
+</form>
 <ul>
 ${nav}
 </ul>
 </nav>
 <main>
+<div id="results" hidden></div>
+<div id="article">
 ${body}
+</div>
 <footer>Rendered from <a href="${GITHUB}/blob/main/docs/${file}">docs/${file}</a>. Edit it there.</footer>
 </main>
 </div>
+<script src="search-index.js"></script>
+<script src="docs-search.js"></script>
 ${mermaid}</body>
 </html>
 `
 }
 
-const pages = PAGES.map(([file]) => [htmlName(file), shell(file, render(file))])
+const bodies = PAGES.map(([file]) => [file, render(file)])
+const pages = bodies.map(([file, body]) => [htmlName(file), shell(file, body)])
 if (errors.length) {
   console.error(errors.join('\n'))
   process.exit(1)
@@ -182,5 +232,10 @@ if (errors.length) {
 rmSync(OUT, { recursive: true, force: true })
 mkdirSync(OUT, { recursive: true })
 writeFileSync(join(OUT, 'docs.css'), CSS.trimStart())
+copyFileSync(SEARCH, join(OUT, 'docs-search.js'))
+const index = bodies.flatMap(([file, body]) => searchEntries(file, body))
+writeFileSync(join(OUT, 'search-index.js'), `window.DOCS_INDEX = ${JSON.stringify(index)}\n`)
+if (images.size) mkdirSync(join(OUT, 'images'))
+for (const name of images) copyFileSync(join(DOCS, 'images', name), join(OUT, 'images', name))
 for (const [name, html] of pages) writeFileSync(join(OUT, name), html)
 console.log(`${pages.length} pages written to ${OUT}`)

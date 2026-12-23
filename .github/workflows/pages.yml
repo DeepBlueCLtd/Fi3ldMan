@@ -24,6 +24,7 @@ on:
       - '.github/workflows/pages.yml'
       - '.github/scripts/gh-pages-publish.sh'
       - '.github/scripts/build-docs.mjs'
+      - '.github/scripts/docs-search.js'
   pull_request:
     types: [opened, synchronize, reopened, closed]
   workflow_dispatch:
