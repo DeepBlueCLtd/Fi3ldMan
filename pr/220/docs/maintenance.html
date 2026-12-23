@@ -75,6 +75,7 @@
 <li><a href="interactive-features.html">Interactive features</a></li>
 <li><a href="publishing-and-release.html">Publishing and release</a></li>
 <li><a href="maintenance.html" aria-current="page">Maintenance guide</a></li>
+<li><a href="updating-docs.html">Updating these pages</a></li>
 <li><a href="glossary.html">Glossary</a></li>
 </ul>
 </details></li>
@@ -108,13 +109,10 @@
 <tr><td>Default marking</td><td><code>template/f13ldMan.opt</code></td><td>Republish all three; <code>[minor]</code></td></tr>
 <tr><td>Edition filters or output folders</td><td>The <code>.xpr</code> project file, using Oxygen</td><td>Republish, and check the title</td></tr>
 <tr><td>The site&#39;s front page</td><td><code>site/index.html</code></td><td>Nothing</td></tr>
-<tr><td>These pages</td><td><code>docs/</code></td><td>Run <code>npm run docs</code></td></tr></tbody></table></div>
+<tr><td>These pages</td><td><code>docs/</code></td><td><a href="updating-docs.html#how-to-update-a-page">Preview them</a></td></tr></tbody></table></div>
 <h2 id="common-tasks">Common tasks</h2>
 <h3 id="edit-this-documentation">Edit this documentation</h3>
-<p>Edit the Markdown in <code>docs/</code>, then build and view it:</p>
-<pre><code>npm run docs
-npx serve dist/docs</code></pre>
-<p>The build fails if a link points to a missing file or heading. Screenshots go in <code>docs/images/</code>, and need alt text. Check each one for names, file paths and markings first, because the site is public. To add a page, also add it to the navigation tree, <code>NAVIGATION</code>, in <a href="https://github.com/DeepBlueCLtd/Fi3ldMan/blob/main/.github/scripts/build-docs.mjs"><code>build-docs.mjs</code></a>. The search box works from an index built at the same time, one entry for each heading, so descriptive headings make pages easier to find. GitHub renders the pages for the site when <code>docs/</code> changes on <code>main</code>. The output in <code>dist/</code> isn&#39;t committed.</p>
+<p>See <a href="updating-docs.html">Keeping these pages up to date</a>.</p>
 <h3 id="update-gramframe">Update GramFrame</h3>
 <ol>
 <li>Download a release of <a href="https://github.com/DeepBlueCLtd/GramFrame/releases">GramFrame</a>. Don&#39;t build it yourself, because only releases carry a version number.</li>
@@ -149,8 +147,8 @@ npx serve dist/docs</code></pre>
 <tr><td>Previews and hosting</td><td><a href="https://github.com/DeepBlueCLtd/Fi3ldMan/blob/main/context-docs/16-pr-previews.md"><code>16</code></a></td></tr>
 <tr><td>Requirements for interactive features</td><td><a href="https://github.com/DeepBlueCLtd/Fi3ldMan/blob/main/context-docs/09-interactive-features-requirements.md"><code>09</code></a></td></tr>
 <tr><td>Earlier overview and 2024 template</td><td><a href="https://github.com/DeepBlueCLtd/Fi3ldMan/blob/main/context-docs/01-repository-architecture.md"><code>01</code></a> to <a href="https://github.com/DeepBlueCLtd/Fi3ldMan/blob/main/context-docs/05-interactive-features-javascript.md"><code>05</code></a>; parts are out of date</td></tr></tbody></table></div>
-<h2 id="keeping-these-pages-true">Keeping these pages true</h2>
-<p>Update <code>docs/</code> in the same pull request as the change it describes. The details most likely to go stale are page counts, version numbers, scenario names and the table of settings. When a decision changes, update <a href="strategies.html">Strategies</a> with the new reason, not only the new fact.</p>
+<h2 id="keeping-the-documentation-up-to-date">Keeping the documentation up to date</h2>
+<p>Update <code>docs/</code> in the same pull request as the change it describes. <a href="updating-docs.html">Keeping these pages up to date</a> lists which pages to check for each kind of change, and when to review them all.</p>
 
 </div>
 <footer>Rendered from <a href="https://github.com/DeepBlueCLtd/Fi3ldMan/blob/main/docs/maintenance.md">docs/maintenance.md</a>. Edit it there.</footer>
