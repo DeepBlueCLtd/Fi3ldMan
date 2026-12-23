@@ -4,21 +4,72 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maintenance guide | Fi3ldMan documentation</title>
-<link rel="stylesheet" href="docs.css">
+<link rel="stylesheet" href="./docs.css">
 </head>
 <body>
 <div class="banner"><strong>Preview of pull request #220</strong> &middot; not the live site.</div>
 <div class="layout">
 <nav aria-label="Documentation">
-<a class="home" href="../index.html">&larr; Fi3ldMan site</a>
+<a class="home" href="./../index.html">&larr; Fi3ldMan site</a>
 <form id="search" role="search" hidden>
 <input type="search" name="q" placeholder="Search" aria-label="Search the documentation" autocomplete="off">
 </form>
+<details id="contents" open><summary>Contents</summary>
 <ul>
 <li><a href="index.html">Overview</a></li>
+<li><details><summary>About the system</summary>
+<ul>
 <li><a href="publications.html">The publications</a></li>
 <li><a href="technologies.html">Technologies</a></li>
 <li><a href="strategies.html">Strategies</a></li>
+</ul>
+</details></li>
+<li><details><summary>User guide</summary>
+<ul>
+<li><a href="guide/index.html">All tasks</a></li>
+<li><details><summary>Getting started</summary>
+<ul>
+<li><a href="guide/start/open-project.html">Open the project</a></li>
+<li><a href="guide/start/oxygen-window.html">The Oxygen window</a></li>
+<li><a href="guide/start/open-page.html">Open a page</a></li>
+<li><a href="guide/start/add-page.html">Add a page</a></li>
+<li><a href="guide/start/find-and-replace.html">Find and replace</a></li>
+<li><a href="guide/start/settings-and-help.html">Settings and help</a></li>
+</ul>
+</details></li>
+<li><details><summary>Editing pages</summary>
+<ul>
+<li><a href="guide/edit/change-text.html">Change text</a></li>
+<li><a href="guide/edit/colour-text.html">Colour text</a></li>
+<li><a href="guide/edit/tables.html">Tables</a></li>
+<li><a href="guide/edit/pictures.html">Pictures</a></li>
+<li><a href="guide/edit/sound-and-video.html">Sound and video</a></li>
+<li><a href="guide/edit/whats-new-markers.html">&quot;What's New&quot; markers</a></li>
+</ul>
+</details></li>
+<li><details><summary>Working with links</summary>
+<ul>
+<li><a href="guide/links/link-to-page.html">Link to a page or file</a></li>
+<li><a href="guide/links/link-to-picture.html">Link to a picture</a></li>
+<li><a href="guide/links/change-link.html">Change a link</a></li>
+<li><a href="guide/links/colour-link.html">Colour a link</a></li>
+<li><a href="guide/links/unlink-picture.html">Remove a picture's link</a></li>
+<li><a href="guide/links/related-link.html">Related links</a></li>
+<li><a href="guide/links/gram-index-button.html">Gram index buttons</a></li>
+</ul>
+</details></li>
+<li><details><summary>Publishing</summary>
+<ul>
+<li><a href="guide/publish/edition-title.html">Edition title</a></li>
+<li><a href="guide/publish/publish.html">Publish</a></li>
+<li><a href="guide/publish/protective-marking.html">Protective marking</a></li>
+<li><a href="guide/publish/leave-content-out.html">Leave content out</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li><details open><summary>Reference</summary>
+<ul>
 <li><a href="authoring.html">Authoring content</a></li>
 <li><a href="publishing-template.html">The publishing template</a></li>
 <li><a href="interactive-features.html">Interactive features</a></li>
@@ -26,10 +77,15 @@
 <li><a href="maintenance.html" aria-current="page">Maintenance guide</a></li>
 <li><a href="glossary.html">Glossary</a></li>
 </ul>
+</details></li>
+</ul>
+</details>
+<script>if (matchMedia('(max-width: 800px)').matches) document.getElementById('contents').open = false</script>
 </nav>
 <main>
 <div id="results" hidden></div>
 <div id="article">
+<p class="trail">Reference</p>
 <h1 id="maintenance-guide">Maintenance guide</h1>
 <p>For anyone changing the repository, whether a person or an AI assistant. It lists the rules that aren&#39;t obvious from the files, common tasks, and faults that have caught people out.</p>
 <h2 id="before-you-change-anything">Before you change anything</h2>
@@ -58,7 +114,7 @@
 <p>Edit the Markdown in <code>docs/</code>, then build and view it:</p>
 <pre><code>npm run docs
 npx serve dist/docs</code></pre>
-<p>The build fails if a link points to a missing file or heading. To add a page, also add it to <code>PAGES</code> in <a href="https://github.com/DeepBlueCLtd/Fi3ldMan/blob/main/.github/scripts/build-docs.mjs"><code>build-docs.mjs</code></a>. The search box works from an index built at the same time, one entry for each heading, so descriptive headings make pages easier to find. GitHub renders the pages for the site when <code>docs/</code> changes on <code>main</code>. The output in <code>dist/</code> isn&#39;t committed.</p>
+<p>The build fails if a link points to a missing file or heading. Screenshots go in <code>docs/images/</code>, and need alt text. Check each one for names, file paths and markings first, because the site is public. To add a page, also add it to the navigation tree, <code>NAVIGATION</code>, in <a href="https://github.com/DeepBlueCLtd/Fi3ldMan/blob/main/.github/scripts/build-docs.mjs"><code>build-docs.mjs</code></a>. The search box works from an index built at the same time, one entry for each heading, so descriptive headings make pages easier to find. GitHub renders the pages for the site when <code>docs/</code> changes on <code>main</code>. The output in <code>dist/</code> isn&#39;t committed.</p>
 <h3 id="update-gramframe">Update GramFrame</h3>
 <ol>
 <li>Download a release of <a href="https://github.com/DeepBlueCLtd/GramFrame/releases">GramFrame</a>. Don&#39;t build it yourself, because only releases carry a version number.</li>
@@ -100,7 +156,7 @@ npx serve dist/docs</code></pre>
 <footer>Rendered from <a href="https://github.com/DeepBlueCLtd/Fi3ldMan/blob/main/docs/maintenance.md">docs/maintenance.md</a>. Edit it there.</footer>
 </main>
 </div>
-<script src="search-index.js"></script>
-<script src="docs-search.js"></script>
+<script src="./search-index.js"></script>
+<script src="./docs-search.js" data-root="./"></script>
 </body>
 </html>

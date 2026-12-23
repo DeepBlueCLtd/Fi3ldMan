@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publish | Fi3ldMan documentation</title>
+<link rel="stylesheet" href="../../docs.css">
+</head>
+<body>
+<div class="banner"><strong>Preview of pull request #220</strong> &middot; not the live site.</div>
+<div class="layout">
+<nav aria-label="Documentation">
+<a class="home" href="../../../index.html">&larr; Fi3ldMan site</a>
+<form id="search" role="search" hidden>
+<input type="search" name="q" placeholder="Search" aria-label="Search the documentation" autocomplete="off">
+</form>
+<details id="contents" open><summary>Contents</summary>
+<ul>
+<li><a href="../../index.html">Overview</a></li>
+<li><details><summary>About the system</summary>
+<ul>
+<li><a href="../../publications.html">The publications</a></li>
+<li><a href="../../technologies.html">Technologies</a></li>
+<li><a href="../../strategies.html">Strategies</a></li>
+</ul>
+</details></li>
+<li><details open><summary>User guide</summary>
+<ul>
+<li><a href="../index.html">All tasks</a></li>
+<li><details><summary>Getting started</summary>
+<ul>
+<li><a href="../start/open-project.html">Open the project</a></li>
+<li><a href="../start/oxygen-window.html">The Oxygen window</a></li>
+<li><a href="../start/open-page.html">Open a page</a></li>
+<li><a href="../start/add-page.html">Add a page</a></li>
+<li><a href="../start/find-and-replace.html">Find and replace</a></li>
+<li><a href="../start/settings-and-help.html">Settings and help</a></li>
+</ul>
+</details></li>
+<li><details><summary>Editing pages</summary>
+<ul>
+<li><a href="../edit/change-text.html">Change text</a></li>
+<li><a href="../edit/colour-text.html">Colour text</a></li>
+<li><a href="../edit/tables.html">Tables</a></li>
+<li><a href="../edit/pictures.html">Pictures</a></li>
+<li><a href="../edit/sound-and-video.html">Sound and video</a></li>
+<li><a href="../edit/whats-new-markers.html">&quot;What's New&quot; markers</a></li>
+</ul>
+</details></li>
+<li><details><summary>Working with links</summary>
+<ul>
+<li><a href="../links/link-to-page.html">Link to a page or file</a></li>
+<li><a href="../links/link-to-picture.html">Link to a picture</a></li>
+<li><a href="../links/change-link.html">Change a link</a></li>
+<li><a href="../links/colour-link.html">Colour a link</a></li>
+<li><a href="../links/unlink-picture.html">Remove a picture's link</a></li>
+<li><a href="../links/related-link.html">Related links</a></li>
+<li><a href="../links/gram-index-button.html">Gram index buttons</a></li>
+</ul>
+</details></li>
+<li><details open><summary>Publishing</summary>
+<ul>
+<li><a href="edition-title.html">Edition title</a></li>
+<li><a href="publish.html" aria-current="page">Publish</a></li>
+<li><a href="protective-marking.html">Protective marking</a></li>
+<li><a href="leave-content-out.html">Leave content out</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li><details><summary>Reference</summary>
+<ul>
+<li><a href="../../authoring.html">Authoring content</a></li>
+<li><a href="../../publishing-template.html">The publishing template</a></li>
+<li><a href="../../interactive-features.html">Interactive features</a></li>
+<li><a href="../../publishing-and-release.html">Publishing and release</a></li>
+<li><a href="../../maintenance.html">Maintenance guide</a></li>
+<li><a href="../../glossary.html">Glossary</a></li>
+</ul>
+</details></li>
+</ul>
+</details>
+<script>if (matchMedia('(max-width: 800px)').matches) document.getElementById('contents').open = false</script>
+</nav>
+<main>
+<div id="results" hidden></div>
+<div id="article">
+<p class="trail">User guide &rsaquo; Publishing</p>
+<h1 id="publish">Publish</h1>
+<ol>
+<li><p>Save every open page.</p>
+</li>
+<li><p>In the DITA Maps Manager, click the spanner icon, <strong>Configure Transformation Scenario(s)</strong>.</p>
+</li>
+<li><p>Tick the scenario for the publication, and no others:</p>
+<div class="table"><table><thead><tr><th>Publication</th><th>Scenario</th></tr></thead><tbody><tr><td>Pub-5</td><td><code>Fieldman Webhelp 2026</code></td></tr>
+<tr><td>Pub-10</td><td><code>Pub-10 WebHelp Responsive (full)</code></td></tr>
+<tr><td>Pub-9</td><td><code>Pub-9 WebHelp Responsive (redacted)</code></td></tr></tbody></table></div>
+</li>
+<li><p>Check the <a href="protective-marking.html">protective marking</a>.</p>
+</li>
+<li><p>Click <strong>Apply associated</strong>, and wait for it to finish.</p>
+</li>
+<li><p>Open <code>index.html</code> in <code>site/&lt;publication&gt;/current/</code>, and check the title, the marking and the pages you changed.</p>
+</li>
+</ol>
+<p><img src="../../images/configure-scenario.png" alt="The DITA Maps Manager toolbar, with the Configure Transformation Scenario button" loading="lazy"></p>
+<p>Next time, the red arrow beside the spanner publishes with the same scenario.</p>
+<p>After changing Pub-9/10 content, publish <strong>both</strong> editions. There is no need to edit the title or change a filter between them.</p>
+<p>For what happens next, including the checks and the website, see <a href="../../publishing-and-release.html#publish-a-change">Publishing and release</a>.</p>
+
+</div>
+<footer>Rendered from <a href="https://github.com/DeepBlueCLtd/Fi3ldMan/blob/main/docs/guide/publish/publish.md">docs/guide/publish/publish.md</a>. Edit it there.</footer>
+</main>
+</div>
+<script src="../../search-index.js"></script>
+<script src="../../docs-search.js" data-root="../../"></script>
+</body>
+</html>

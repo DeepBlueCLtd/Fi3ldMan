@@ -4,21 +4,72 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Publishing and release | Fi3ldMan documentation</title>
-<link rel="stylesheet" href="docs.css">
+<link rel="stylesheet" href="./docs.css">
 </head>
 <body>
 <div class="banner"><strong>Preview of pull request #220</strong> &middot; not the live site.</div>
 <div class="layout">
 <nav aria-label="Documentation">
-<a class="home" href="../index.html">&larr; Fi3ldMan site</a>
+<a class="home" href="./../index.html">&larr; Fi3ldMan site</a>
 <form id="search" role="search" hidden>
 <input type="search" name="q" placeholder="Search" aria-label="Search the documentation" autocomplete="off">
 </form>
+<details id="contents" open><summary>Contents</summary>
 <ul>
 <li><a href="index.html">Overview</a></li>
+<li><details><summary>About the system</summary>
+<ul>
 <li><a href="publications.html">The publications</a></li>
 <li><a href="technologies.html">Technologies</a></li>
 <li><a href="strategies.html">Strategies</a></li>
+</ul>
+</details></li>
+<li><details><summary>User guide</summary>
+<ul>
+<li><a href="guide/index.html">All tasks</a></li>
+<li><details><summary>Getting started</summary>
+<ul>
+<li><a href="guide/start/open-project.html">Open the project</a></li>
+<li><a href="guide/start/oxygen-window.html">The Oxygen window</a></li>
+<li><a href="guide/start/open-page.html">Open a page</a></li>
+<li><a href="guide/start/add-page.html">Add a page</a></li>
+<li><a href="guide/start/find-and-replace.html">Find and replace</a></li>
+<li><a href="guide/start/settings-and-help.html">Settings and help</a></li>
+</ul>
+</details></li>
+<li><details><summary>Editing pages</summary>
+<ul>
+<li><a href="guide/edit/change-text.html">Change text</a></li>
+<li><a href="guide/edit/colour-text.html">Colour text</a></li>
+<li><a href="guide/edit/tables.html">Tables</a></li>
+<li><a href="guide/edit/pictures.html">Pictures</a></li>
+<li><a href="guide/edit/sound-and-video.html">Sound and video</a></li>
+<li><a href="guide/edit/whats-new-markers.html">&quot;What's New&quot; markers</a></li>
+</ul>
+</details></li>
+<li><details><summary>Working with links</summary>
+<ul>
+<li><a href="guide/links/link-to-page.html">Link to a page or file</a></li>
+<li><a href="guide/links/link-to-picture.html">Link to a picture</a></li>
+<li><a href="guide/links/change-link.html">Change a link</a></li>
+<li><a href="guide/links/colour-link.html">Colour a link</a></li>
+<li><a href="guide/links/unlink-picture.html">Remove a picture's link</a></li>
+<li><a href="guide/links/related-link.html">Related links</a></li>
+<li><a href="guide/links/gram-index-button.html">Gram index buttons</a></li>
+</ul>
+</details></li>
+<li><details><summary>Publishing</summary>
+<ul>
+<li><a href="guide/publish/edition-title.html">Edition title</a></li>
+<li><a href="guide/publish/publish.html">Publish</a></li>
+<li><a href="guide/publish/protective-marking.html">Protective marking</a></li>
+<li><a href="guide/publish/leave-content-out.html">Leave content out</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li><details open><summary>Reference</summary>
+<ul>
 <li><a href="authoring.html">Authoring content</a></li>
 <li><a href="publishing-template.html">The publishing template</a></li>
 <li><a href="interactive-features.html">Interactive features</a></li>
@@ -26,10 +77,15 @@
 <li><a href="maintenance.html">Maintenance guide</a></li>
 <li><a href="glossary.html">Glossary</a></li>
 </ul>
+</details></li>
+</ul>
+</details>
+<script>if (matchMedia('(max-width: 800px)').matches) document.getElementById('contents').open = false</script>
 </nav>
 <main>
 <div id="results" hidden></div>
 <div id="article">
+<p class="trail">Reference</p>
 <h1 id="publishing-and-release">Publishing and release</h1>
 <p>There are two separate routes. <strong>Publishing</strong> updates the website from the sample content. <strong>Releasing</strong> packages the template for the air-gapped network.</p>
 <div class="table"><table><thead><tr><th></th><th>Publishing the site</th><th>Releasing the template</th></tr></thead><tbody><tr><td>Starts with</td><td>A change to content or template</td><td>A change to <code>template/</code></td></tr>
@@ -48,7 +104,7 @@
 <ol>
 <li><p><strong>Work on a branch.</strong> Publishing overwrites tracked files.</p>
 </li>
-<li><p><strong>Run the scenario</strong> in Oxygen:</p>
+<li><p><strong>Run the scenario</strong> in Oxygen (<a href="guide/publish/publish.html">step by step</a>):</p>
 <div class="table"><table><thead><tr><th>Publication</th><th>Project</th><th>Scenario</th></tr></thead><tbody><tr><td>Pub-5</td><td><code>DITA_project_pub5.xpr</code></td><td><code>Fieldman Webhelp 2026</code></td></tr>
 <tr><td>Pub-10</td><td><code>DITA_project_pub10.xpr</code></td><td><code>Pub-10 WebHelp Responsive (full)</code></td></tr>
 <tr><td>Pub-9</td><td><code>DITA_project_pub10.xpr</code></td><td><code>Pub-9 WebHelp Responsive (redacted)</code></td></tr></tbody></table></div>
@@ -106,8 +162,8 @@ npx playwright install chromium</code></pre>
 <footer>Rendered from <a href="https://github.com/DeepBlueCLtd/Fi3ldMan/blob/main/docs/publishing-and-release.md">docs/publishing-and-release.md</a>. Edit it there.</footer>
 </main>
 </div>
-<script src="search-index.js"></script>
-<script src="docs-search.js"></script>
+<script src="./search-index.js"></script>
+<script src="./docs-search.js" data-root="./"></script>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.min.js" integrity="sha384-EOXBFmc3gx5mb+vn0vPvvGqACToJD24hhacX5Yx+8NUUQrHIle/Qi5Bg9o3zKwW2" crossorigin="anonymous"></script>
 <script>window.mermaid && mermaid.initialize({ startOnLoad: true, theme: 'neutral' })</script>
 </body>

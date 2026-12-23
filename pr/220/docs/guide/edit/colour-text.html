@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colour text | Fi3ldMan documentation</title>
+<link rel="stylesheet" href="../../docs.css">
+</head>
+<body>
+<div class="banner"><strong>Preview of pull request #220</strong> &middot; not the live site.</div>
+<div class="layout">
+<nav aria-label="Documentation">
+<a class="home" href="../../../index.html">&larr; Fi3ldMan site</a>
+<form id="search" role="search" hidden>
+<input type="search" name="q" placeholder="Search" aria-label="Search the documentation" autocomplete="off">
+</form>
+<details id="contents" open><summary>Contents</summary>
+<ul>
+<li><a href="../../index.html">Overview</a></li>
+<li><details><summary>About the system</summary>
+<ul>
+<li><a href="../../publications.html">The publications</a></li>
+<li><a href="../../technologies.html">Technologies</a></li>
+<li><a href="../../strategies.html">Strategies</a></li>
+</ul>
+</details></li>
+<li><details open><summary>User guide</summary>
+<ul>
+<li><a href="../index.html">All tasks</a></li>
+<li><details><summary>Getting started</summary>
+<ul>
+<li><a href="../start/open-project.html">Open the project</a></li>
+<li><a href="../start/oxygen-window.html">The Oxygen window</a></li>
+<li><a href="../start/open-page.html">Open a page</a></li>
+<li><a href="../start/add-page.html">Add a page</a></li>
+<li><a href="../start/find-and-replace.html">Find and replace</a></li>
+<li><a href="../start/settings-and-help.html">Settings and help</a></li>
+</ul>
+</details></li>
+<li><details open><summary>Editing pages</summary>
+<ul>
+<li><a href="change-text.html">Change text</a></li>
+<li><a href="colour-text.html" aria-current="page">Colour text</a></li>
+<li><a href="tables.html">Tables</a></li>
+<li><a href="pictures.html">Pictures</a></li>
+<li><a href="sound-and-video.html">Sound and video</a></li>
+<li><a href="whats-new-markers.html">&quot;What's New&quot; markers</a></li>
+</ul>
+</details></li>
+<li><details><summary>Working with links</summary>
+<ul>
+<li><a href="../links/link-to-page.html">Link to a page or file</a></li>
+<li><a href="../links/link-to-picture.html">Link to a picture</a></li>
+<li><a href="../links/change-link.html">Change a link</a></li>
+<li><a href="../links/colour-link.html">Colour a link</a></li>
+<li><a href="../links/unlink-picture.html">Remove a picture's link</a></li>
+<li><a href="../links/related-link.html">Related links</a></li>
+<li><a href="../links/gram-index-button.html">Gram index buttons</a></li>
+</ul>
+</details></li>
+<li><details><summary>Publishing</summary>
+<ul>
+<li><a href="../publish/edition-title.html">Edition title</a></li>
+<li><a href="../publish/publish.html">Publish</a></li>
+<li><a href="../publish/protective-marking.html">Protective marking</a></li>
+<li><a href="../publish/leave-content-out.html">Leave content out</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li><details><summary>Reference</summary>
+<ul>
+<li><a href="../../authoring.html">Authoring content</a></li>
+<li><a href="../../publishing-template.html">The publishing template</a></li>
+<li><a href="../../interactive-features.html">Interactive features</a></li>
+<li><a href="../../publishing-and-release.html">Publishing and release</a></li>
+<li><a href="../../maintenance.html">Maintenance guide</a></li>
+<li><a href="../../glossary.html">Glossary</a></li>
+</ul>
+</details></li>
+</ul>
+</details>
+<script>if (matchMedia('(max-width: 800px)').matches) document.getElementById('contents').open = false</script>
+</nav>
+<main>
+<div id="results" hidden></div>
+<div id="article">
+<p class="trail">User guide &rsaquo; Editing pages</p>
+<h1 id="colour-text">Colour text</h1>
+<p>Colour comes from a named style in the <code>outputclass</code> attribute, not from a font setting.</p>
+<h2 id="a-whole-element">A whole element</h2>
+<p>Use this for a list item, a table cell or a row.</p>
+<ol>
+<li>Click in the element.</li>
+<li>In the Outline, right-click the element and choose <strong>Edit Attributes</strong> (<code>Alt+Enter</code>).</li>
+<li>Set <strong>Name</strong> to <code>outputclass</code>, and <strong>Value</strong> to a colour from the table below.</li>
+<li>Click <strong>OK</strong>.</li>
+</ol>
+<p><img src="../../images/edit-outputclass.png" alt="The Edit Attributes window, setting outputclass to colorRed on a list item" loading="lazy"></p>
+<h2 id="a-few-words">A few words</h2>
+<p>The words first need an element of their own, to hold the colour.</p>
+<ol>
+<li>Select the words.</li>
+<li>Choose <strong>Document &gt; Markup &gt; Surround with Tags</strong> (<code>Ctrl+E</code>).</li>
+<li>Choose <code>ph</code>, short for phrase. After the first time, the menu offers <strong>Surround with &#39;ph&#39;</strong> directly.</li>
+<li>Set <code>outputclass</code> on the new <code>ph</code>, as above.</li>
+</ol>
+<p><img src="../../images/surround-with-ph.png" alt="The Document menu, with Markup and Surround with 'ph' selected" loading="lazy"></p>
+<p>If the words are already bold, set <code>outputclass</code> on the <code>b</code> element instead. To colour a link, see <a href="../links/colour-link.html">Colour a link</a>.</p>
+<h2 id="colours">Colours</h2>
+<div class="table"><table><thead><tr><th>For</th><th>Styles</th></tr></thead><tbody><tr><td>Text</td><td><code>colorBlue</code>, <code>colorDarkBlue</code>, <code>colorLightBlue</code>, <code>colorDarkBrown</code>, <code>colorGray</code>, <code>colorOrange</code>, <code>colorPink</code>, <code>colorRed</code></td></tr>
+<tr><td>Background of a cell or row</td><td><code>bkBlue</code>, <code>bkDarkGray</code>, <code>bkLightGray</code>, <code>bkGreen</code>, <code>bkRed</code>, <code>bkYellow</code></td></tr></tbody></table></div>
+<p>Type them exactly, including the capitals and the American spelling of &quot;Gray&quot;. A misspelt name isn&#39;t reported, and has no effect. Other styles are listed in <a href="../../authoring.html#named-styles">Named styles</a>.</p>
+
+</div>
+<footer>Rendered from <a href="https://github.com/DeepBlueCLtd/Fi3ldMan/blob/main/docs/guide/edit/colour-text.md">docs/guide/edit/colour-text.md</a>. Edit it there.</footer>
+</main>
+</div>
+<script src="../../search-index.js"></script>
+<script src="../../docs-search.js" data-root="../../"></script>
+</body>
+</html>
