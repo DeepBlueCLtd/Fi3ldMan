@@ -57,6 +57,18 @@ Search uses an index built with the pages. It has one entry for each heading, so
 
 Put it in `docs/images/`, and describe it in the alt text. **Check it first for names, file paths, markings and real content, because the site is public.** Crop these out. Don't cover them with a shape, because the original may still be underneath.
 
+## Pull requests: show the change
+
+A new pull request starts from a [template](../.github/pull_request_template.md). It asks for **images that let the reviewer check the change without running it**:
+
+- **A visible change:** before and after, taken at the same size. Say what to look at.
+- **A new feature:** each main state, and a phone-sized view if the layout changes.
+- **Nothing to see:** test output, a diagram or a sample of the result.
+
+Take the images from the real output. If it hasn't been republished from Oxygen yet, say so, and don't present a mock-up as the result. Check every image for names, file paths and real content, because the repository is public.
+
+**Adding an image.** On GitHub, drag it into the description. An AI assistant can't do that, so it commits the image to the pull request's branch, deletes it in the next commit, and links to the first commit: `https://raw.githubusercontent.com/DeepBlueCLtd/Fi3ldMan/<commit>/<path>`. The link keeps working and the image doesn't stay in the project.
+
 ## What is checked for you
 
 | Check | When | Finds |
