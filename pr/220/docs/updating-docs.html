@@ -129,6 +129,15 @@ npx serve dist/docs</code></pre>
 <p>Search uses an index built with the pages. It has one entry for each heading, so use headings that say what the section is about.</p>
 <h3 id="add-or-replace-a-screenshot">Add or replace a screenshot</h3>
 <p>Put it in <code>docs/images/</code>, and describe it in the alt text. <strong>Check it first for names, file paths, markings and real content, because the site is public.</strong> Crop these out. Don&#39;t cover them with a shape, because the original may still be underneath.</p>
+<h2 id="pull-requests-show-the-change">Pull requests: show the change</h2>
+<p>A new pull request starts from a <a href="https://github.com/DeepBlueCLtd/Fi3ldMan/blob/main/.github/pull_request_template.md">template</a>. It asks for <strong>images that let the reviewer check the change without running it</strong>:</p>
+<ul>
+<li><strong>A visible change:</strong> before and after, taken at the same size. Say what to look at.</li>
+<li><strong>A new feature:</strong> each main state, and a phone-sized view if the layout changes.</li>
+<li><strong>Nothing to see:</strong> test output, a diagram or a sample of the result.</li>
+</ul>
+<p>Take the images from the real output. If it hasn&#39;t been republished from Oxygen yet, say so, and don&#39;t present a mock-up as the result. Check every image for names, file paths and real content, because the repository is public.</p>
+<p><strong>Adding an image.</strong> On GitHub, drag it into the description. An AI assistant can&#39;t do that, so it commits the image to the pull request&#39;s branch, deletes it in the next commit, and links to the first commit: <code>https://raw.githubusercontent.com/DeepBlueCLtd/Fi3ldMan/&lt;commit&gt;/&lt;path&gt;</code>. The link keeps working and the image doesn&#39;t stay in the project.</p>
 <h2 id="what-is-checked-for-you">What is checked for you</h2>
 <div class="table"><table><thead><tr><th>Check</th><th>When</th><th>Finds</th></tr></thead><tbody><tr><td>The build (<code>npm run docs</code>)</td><td>Every pull request that changes <code>docs/</code>, and every update of the site</td><td>Links to missing files or headings, missing images or alt text, pages left out of the tree</td></tr>
 <tr><td>A reminder comment</td><td>A pull request that changes the template, an Oxygen project or a workflow, but not <code>docs/</code></td><td>Documentation that may have been forgotten</td></tr></tbody></table></div>
