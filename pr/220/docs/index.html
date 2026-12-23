@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fi3ldMan system documentation | Fi3ldMan documentation</title>
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="banner"><strong>Preview of pull request #220</strong> &middot; not the live site.</div>
+<div class="layout">
+<nav aria-label="Documentation">
+<a class="home" href="../index.html">&larr; Fi3ldMan site</a>
+<ul>
+<li><a href="index.html" aria-current="page">Overview</a></li>
+<li><a href="publications.html">The publications</a></li>
+<li><a href="technologies.html">Technologies</a></li>
+<li><a href="strategies.html">Strategies</a></li>
+<li><a href="authoring.html">Authoring content</a></li>
+<li><a href="publishing-template.html">The publishing template</a></li>
+<li><a href="interactive-features.html">Interactive features</a></li>
+<li><a href="publishing-and-release.html">Publishing and release</a></li>
+<li><a href="maintenance.html">Maintenance guide</a></li>
+<li><a href="glossary.html">Glossary</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="fi3ldman-system-documentation">Fi3ldMan system documentation</h1>
+<p>Fi3ldMan turns structured technical content into interactive web manuals. Authors write in DITA, an XML standard for technical documentation. Oxygen XML Editor converts it to a static website. A shared publishing template adds the Fi3ldMan look, protective markings and interactive analysis tools.</p>
+<p>These pages explain how the system works, which technologies it uses, and why it is built this way. They cover all three publications, and say so where they differ.</p>
+<h2 id="the-publications">The publications</h2>
+<div class="table"><table><thead><tr><th>Publication</th><th>What it is</th><th>Source</th></tr></thead><tbody><tr><td><a href="https://deepbluecltd.github.io/Fi3ldMan/pub-5/current/index.html">Pub-5</a></td><td>A reference manual of equipment and its signatures, organised by country</td><td><code>publications/pub-5/dita/</code></td></tr>
+<tr><td><a href="https://deepbluecltd.github.io/Fi3ldMan/pub-10/current/index.html">Pub-10</a></td><td>Spectral analysis training (&quot;Grams&quot;), full edition for instructors</td><td><code>publications/pub-10/dita/</code></td></tr>
+<tr><td><a href="https://deepbluecltd.github.io/Fi3ldMan/pub-9/current/index.html">Pub-9</a></td><td>The same training with the answers removed, for trainees</td><td>The Pub-10 source, filtered</td></tr></tbody></table></div>
+<p>Pub-9 and Pub-10 are therefore two editions of one publication, and these pages often call them &quot;Pub-9/10&quot;. See <a href="publications.html">The publications</a>.</p>
+<blockquote>
+<p>The content in this repository is representative sample data. The real publications are held on a separate network with no internet connection. What the repository delivers to that network is the publishing template.</p>
+</blockquote>
+<h2 id="how-it-fits-together">How it fits together</h2>
+<pre class="mermaid">flowchart LR
+  A[&quot;DITA source&lt;br/&gt;publications/&quot;] --&gt; B[&quot;Oxygen XML Editor&lt;br/&gt;on an author's PC&quot;]
+  T[&quot;Publishing template&lt;br/&gt;template/&quot;] --&gt; B
+  B --&gt; C[&quot;Static HTML&lt;br/&gt;site/, committed&quot;]
+  C --&gt; D[&quot;Checks and&lt;br/&gt;PR preview&quot;]
+  D --&gt; E[&quot;GitHub Pages&quot;]
+  T --&gt; R[&quot;Versioned&lt;br/&gt;release zip&quot;]
+  R --&gt; G[&quot;Air-gapped network:&lt;br/&gt;real content, same Oxygen version&quot;]</pre>
+<p>Two things leave this repository:</p>
+<ul>
+<li><strong>The website</strong>, for demonstration and review. It is generated on an author&#39;s PC, committed, and copied to GitHub Pages.</li>
+<li><strong>The template release</strong>, a zip file. It crosses to the air-gapped network, where Oxygen applies it to the real content.</li>
+</ul>
+<h2 id="where-to-start">Where to start</h2>
+<div class="table"><table><thead><tr><th>You are</th><th>Read</th></tr></thead><tbody><tr><td>A stakeholder who wants to understand the approach</td><td><a href="publications.html">The publications</a>, then <a href="strategies.html">Strategies</a></td></tr>
+<tr><td>New to DITA or Oxygen</td><td><a href="technologies.html">Technologies</a>, with the <a href="glossary.html">Glossary</a> to hand</td></tr>
+<tr><td>Writing or editing content</td><td><a href="authoring.html">Authoring content</a></td></tr>
+<tr><td>Changing how pages look or behave</td><td><a href="publishing-template.html">The publishing template</a> and <a href="interactive-features.html">Interactive features</a></td></tr>
+<tr><td>Publishing, or releasing the template</td><td><a href="publishing-and-release.html">Publishing and release</a></td></tr>
+<tr><td>Maintaining the repository, as a person or an AI assistant</td><td><a href="maintenance.html">Maintenance guide</a> first</td></tr></tbody></table></div>
+<h2 id="repository-map">Repository map</h2>
+<div class="table"><table><thead><tr><th>Folder</th><th>Contents</th></tr></thead><tbody><tr><td><a href="https://github.com/DeepBlueCLtd/Fi3ldMan/tree/main/publications"><code>publications/</code></a></td><td>DITA source for each publication, and scripts that audit it</td></tr>
+<tr><td><a href="https://github.com/DeepBlueCLtd/Fi3ldMan/tree/main/template"><code>template/</code></a></td><td>The publishing template all three publications share</td></tr>
+<tr><td><a href="https://github.com/DeepBlueCLtd/Fi3ldMan/tree/main/site"><code>site/</code></a></td><td>Published output, served as it stands by GitHub Pages</td></tr>
+<tr><td><a href="https://github.com/DeepBlueCLtd/Fi3ldMan/tree/main/tests"><code>tests/</code></a></td><td>Browser tests that run against the published output</td></tr>
+<tr><td><a href="https://github.com/DeepBlueCLtd/Fi3ldMan/tree/main/docs"><code>docs/</code></a></td><td>These pages</td></tr>
+<tr><td><a href="https://github.com/DeepBlueCLtd/Fi3ldMan/tree/main/context-docs"><code>context-docs/</code></a></td><td>Detailed working notes and decision records</td></tr>
+<tr><td><a href="https://github.com/DeepBlueCLtd/Fi3ldMan/tree/main/archive"><code>archive/</code></a></td><td>Superseded material, kept for reference</td></tr></tbody></table></div>
+
+<footer>Rendered from <a href="https://github.com/DeepBlueCLtd/Fi3ldMan/blob/main/docs/README.md">docs/README.md</a>. Edit it there.</footer>
+</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.min.js" integrity="sha384-EOXBFmc3gx5mb+vn0vPvvGqACToJD24hhacX5Yx+8NUUQrHIle/Qi5Bg9o3zKwW2" crossorigin="anonymous"></script>
+<script>window.mermaid && mermaid.initialize({ startOnLoad: true, theme: 'neutral' })</script>
+</body>
+</html>

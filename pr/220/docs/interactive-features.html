@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive features | Fi3ldMan documentation</title>
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="banner"><strong>Preview of pull request #220</strong> &middot; not the live site.</div>
+<div class="layout">
+<nav aria-label="Documentation">
+<a class="home" href="../index.html">&larr; Fi3ldMan site</a>
+<ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="publications.html">The publications</a></li>
+<li><a href="technologies.html">Technologies</a></li>
+<li><a href="strategies.html">Strategies</a></li>
+<li><a href="authoring.html">Authoring content</a></li>
+<li><a href="publishing-template.html">The publishing template</a></li>
+<li><a href="interactive-features.html" aria-current="page">Interactive features</a></li>
+<li><a href="publishing-and-release.html">Publishing and release</a></li>
+<li><a href="maintenance.html">Maintenance guide</a></li>
+<li><a href="glossary.html">Glossary</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="interactive-features">Interactive features</h1>
+<p>Five scripts load on every topic page. Each looks for the content it needs, and does nothing if that content is absent. They run entirely in the reader&#39;s browser and send no data anywhere.</p>
+<div class="table"><table><thead><tr><th>Script</th><th>Feature</th><th>Used by</th><th>Triggered by</th></tr></thead><tbody><tr><td><code>harmonics.js</code></td><td>Harmonic calculator</td><td>Pub-5</td><td>A six-column table</td></tr>
+<tr><td><code>sorttable.js</code></td><td>Sortable tables</td><td>Pub-5</td><td>A table with the style <code>sortable</code></td></tr>
+<tr><td><code>current-handler.js</code></td><td>Current page marking</td><td>All</td><td>Any link</td></tr>
+<tr><td><code>gramframe.bundle.js</code></td><td>GramFrame spectrogram viewer</td><td>Pub-9/10</td><td>A table with the style <code>gram-config</code></td></tr>
+<tr><td><code>gram-expand.js</code></td><td>Opens GramFrame at full width</td><td>Pub-9/10</td><td>GramFrame on the page</td></tr></tbody></table></div>
+<p>All are in <a href="https://github.com/DeepBlueCLtd/Fi3ldMan/tree/main/template/resources"><code>template/resources/</code></a>.</p>
+<h2 id="harmonic-calculator">Harmonic calculator</h2>
+<p>Helps a reader match frequencies they have observed with a signature table.</p>
+<ul>
+<li>The reader enters a shaft rate (SR), a corrected shaft rate (CSR), and any observed frequencies.</li>
+<li>The script works out the harmonics for each row of the table.</li>
+<li>Rows with a harmonic <strong>within 1 Hz</strong> of an observed frequency are highlighted, and the total number of matches is shown.</li>
+<li>Rows with absolute frequencies are included only when the reader ticks &quot;Calc absolute&quot;.</li>
+<li>Values are remembered in the browser, so they carry over from page to page.</li>
+</ul>
+<p>The tolerance is fixed, by <code>FREQ_ERROR</code> at the top of the script. A selectable precision and a speed calculator were planned. Parts of the speed calculator are in the code but hidden.</p>
+<p>The calculator depends on how ratios are written. See <a href="authoring.html#pub-5-signature-tables">signature tables</a>.</p>
+<h2 id="sortable-tables">Sortable tables</h2>
+<p>Selecting a column heading sorts by that column; selecting it again reverses the order. This is a well-known open-source script, changed for Fi3ldMan so that a number in brackets takes priority when sorting.</p>
+<h2 id="current-page-marking">Current page marking</h2>
+<p>Greys out any related link that points to where the reader already is. Links that lead to another page carry an icon, and links within the page don&#39;t. The marking updates as the reader moves around a page.</p>
+<h2 id="gramframe">GramFrame</h2>
+<p>Turns a spectrogram image into a measuring instrument. The reader can see the time and frequency under the cursor, and place markers, harmonic sets, sidebands and Doppler curves. They can also zoom and pan.</p>
+<p>GramFrame is developed in <a href="https://github.com/DeepBlueCLtd/GramFrame">a separate repository</a>. The copy here is version 0.6.0. To change how it behaves, change it there, release it, and then <a href="maintenance.html#update-gramframe">bring the new version in</a>.</p>
+<p>The link between Fi3ldMan and GramFrame is small and worth protecting: a table with the class <code>gram-config</code>, holding an image followed by rows of settings. See <a href="authoring.html#pub-910-gram-pages">gram pages</a>.</p>
+<h3 id="what-gramframe-remembers">What GramFrame remembers</h3>
+<p>GramFrame treats instructor and trainee pages differently:</p>
+<div class="table"><table><thead><tr><th></th><th>Pub-10 (instructor)</th><th>Pub-9 (trainee)</th></tr></thead><tbody><tr><td>Annotations</td><td>Kept in the browser between visits</td><td>Kept for the session only, for up to 24 hours</td></tr></tbody></table></div>
+<p>It decides by looking for a link on the page with the exact text <code>ANALYSIS</code>. Pub-10 gram pages have one and Pub-9 pages don&#39;t, because of the edition filter. <strong>Renaming that link in Pub-10 would stop instructors&#39; annotations being kept</strong>, with no error. GramFrame also accepts an explicit marker, <code>gf-persistent</code>, which Fi3ldMan doesn&#39;t use yet.</p>
+<h2 id="changing-a-script">Changing a script</h2>
+<ul>
+<li>Edit the file in <code>template/resources/</code>, republish, then run the tests. The published copies under <code>site/</code> are output, so changes made there are lost.</li>
+<li>Keep to plain JavaScript that works without a build step or an internet connection.</li>
+<li>A new script must be added to <code>page-templates-fragments/topic-page-head.xml</code>, and to the list in <code>check-publish.py</code>.</li>
+</ul>
+
+<footer>Rendered from <a href="https://github.com/DeepBlueCLtd/Fi3ldMan/blob/main/docs/interactive-features.md">docs/interactive-features.md</a>. Edit it there.</footer>
+</main>
+</div>
+</body>
+</html>
