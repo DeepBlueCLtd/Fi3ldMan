@@ -13,6 +13,11 @@ https://deepbluecltd.github.io/Fi3ldMan/pr/193/    PR #193, updated on every pus
 
 The preview is deleted when the PR closes, merged or not.
 
+> **Later change (December 2026).** The workflow also renders `docs/*.md` with
+> `.github/scripts/build-docs.mjs` and publishes the result at `docs/`, on the
+> live site and in previews. A PR that changes only `docs/` now gets a preview
+> too. To run `gh-pages-publish.sh` by hand, run `npm run docs` first.
+
 ## What had to change, and the one thing you have to do by hand
 
 GitHub Pages serves **one** source per repository. It used to be "GitHub

@@ -1,0 +1,186 @@
+#!/usr/bin/env node
+/*
+ * Renders docs/*.md to HTML for the GitHub Pages site.
+ *
+ *   node .github/scripts/build-docs.mjs [output-dir]     default: dist/docs
+ *
+ * The Markdown is the source, and reads correctly on GitHub as it stands. This
+ * adds the page shell and navigation, and rewrites links: `x.md` to `x.html`,
+ * and a path elsewhere in the repository to that file on GitHub, because only
+ * site/ and docs/ are published.
+ *
+ * It fails on a link to a file or heading that does not exist, and on a page
+ * missing from PAGES. Documentation goes wrong quietly; a renamed script
+ * should not leave a dead link behind.
+ *
+ * DOCS_PREVIEW, when set, is shown in a banner on every page.
+ */
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { basename, dirname, join, relative, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { Marked } from 'marked'
+
+const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
+const DOCS = join(REPO, 'docs')
+const OUT = resolve(process.argv[2] || join(REPO, 'dist/docs'))
+const GITHUB = 'https://github.com/DeepBlueCLtd/Fi3ldMan'
+
+// Reading order, and the labels in the navigation. README.md becomes index.html.
+const PAGES = [
+  ['README.md', 'Overview'],
+  ['publications.md', 'The publications'],
+  ['technologies.md', 'Technologies'],
+  ['strategies.md', 'Strategies'],
+  ['authoring.md', 'Authoring content'],
+  ['publishing-template.md', 'The publishing template'],
+  ['interactive-features.md', 'Interactive features'],
+  ['publishing-and-release.md', 'Publishing and release'],
+  ['maintenance.md', 'Maintenance guide'],
+  ['glossary.md', 'Glossary'],
+]
+
+// Diagrams: GitHub draws ```mermaid blocks itself, the site needs the library.
+// Pinned, with its hash. If it cannot load, the diagram's source is shown.
+const MERMAID_URL = 'https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.min.js'
+const MERMAID_SRI = 'sha384-EOXBFmc3gx5mb+vn0vPvvGqACToJD24hhacX5Yx+8NUUQrHIle/Qi5Bg9o3zKwW2'
+
+const errors = []
+const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+const htmlName = (md) => (md === 'README.md' ? 'index.html' : md.replace(/\.md$/, '.html'))
+
+// The id GitHub gives a heading, so one #anchor works in both places.
+const slug = (text) =>
+  text.toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, '').trim().replace(/\s/g, '-')
+
+const plain = (tokens) =>
+  tokens.map((t) => (t.tokens ? plain(t.tokens) : t.text ?? '')).join('')
+
+const lexer = new Marked()
+const sources = new Map()
+for (const [file] of PAGES) {
+  const text = readFileSync(join(DOCS, file), 'utf8')
+  const headings = lexer.lexer(text).filter((t) => t.type === 'heading')
+  sources.set(file, { text, ids: new Set(headings.map((h) => slug(plain(h.tokens)))), title: plain(headings[0].tokens) })
+}
+for (const file of readdirSync(DOCS).filter((f) => f.endsWith('.md'))) {
+  if (!sources.has(file)) errors.push(`docs/${file} is not listed in PAGES in build-docs.mjs`)
+}
+
+function rewrite(href, from) {
+  if (/^[a-z]+:/i.test(href)) return href
+  const [path, anchor] = href.split('#')
+  const file = path ? resolve(DOCS, decodeURIComponent(path)) : join(DOCS, from)
+  const suffix = anchor ? `#${anchor}` : ''
+  if (!existsSync(file)) {
+    errors.push(`docs/${from}: no such file: ${href}`)
+    return href
+  }
+  if (dirname(file) === DOCS && sources.has(basename(file))) {
+    if (anchor && !sources.get(basename(file)).ids.has(anchor)) errors.push(`docs/${from}: no such heading: ${href}`)
+    return path ? htmlName(basename(file)) + suffix : suffix
+  }
+  const kind = statSync(file).isDirectory() ? 'tree' : 'blob'
+  return `${GITHUB}/${kind}/main/${encodeURI(relative(REPO, file).replaceAll('\\', '/'))}${suffix}`
+}
+
+function render(file) {
+  const marked = new Marked({
+    gfm: true,
+    renderer: {
+      heading({ tokens, depth }) {
+        return `<h${depth} id="${slug(plain(tokens))}">${this.parser.parseInline(tokens)}</h${depth}>\n`
+      },
+      link({ href, tokens }) {
+        return `<a href="${escape(rewrite(href, file))}">${this.parser.parseInline(tokens)}</a>`
+      },
+      table(token) {
+        const row = (cells, tag) =>
+          `<tr>${cells.map((c) => `<${tag}>${this.parser.parseInline(c.tokens)}</${tag}>`).join('')}</tr>`
+        return `<div class="table"><table><thead>${row(token.header, 'th')}</thead>` +
+          `<tbody>${token.rows.map((r) => row(r, 'td')).join('\n')}</tbody></table></div>\n`
+      },
+      code({ text, lang }) {
+        if (lang === 'mermaid') return `<pre class="mermaid">${escape(text)}</pre>\n`
+        return `<pre><code>${escape(text)}</code></pre>\n`
+      },
+    },
+  })
+  return marked.parse(sources.get(file).text)
+}
+
+const CSS = `
+:root{--ink:#1c2430;--muted:#5b6675;--rule:#dde2e8;--link:#1a4f8b;--panel:#f6f8fa}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#fff;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--link)}
+.banner{background:#fff3cd;border-bottom:1px solid #e0c97f;padding:10px 16px;font-size:14px;color:#5c4500}
+.layout{display:grid;grid-template-columns:15rem minmax(0,1fr);max-width:76rem;margin:0 auto}
+nav{padding:2rem 1.25rem;border-right:1px solid var(--rule)}
+nav .home{font-weight:600;text-decoration:none}
+nav ul{list-style:none;margin:1rem 0;padding:0}
+nav li a{display:block;padding:.3rem .6rem;border-radius:5px;text-decoration:none;color:var(--ink)}
+nav li a:hover{background:var(--panel)}
+nav li a[aria-current]{background:#e3ecf6;color:#24557f;font-weight:600}
+main{padding:2rem 2.5rem 4rem;min-width:0}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 1rem}
+h2{font-size:1.35rem;margin:2.5rem 0 .75rem;padding-bottom:.3rem;border-bottom:1px solid var(--rule)}
+h3{font-size:1.08rem;margin:1.75rem 0 .5rem}
+p,ul,ol{max-width:46rem}
+code{font:.875em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--panel);padding:.1em .3em;border-radius:3px;overflow-wrap:anywhere}
+pre{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:.9rem 1rem;overflow-x:auto;line-height:1.45}
+pre code{background:none;padding:0;overflow-wrap:normal}
+pre.mermaid{background:#fff}
+pre.mermaid[data-processed]{text-align:center}
+.table{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;font-size:.94rem}
+th,td{border:1px solid var(--rule);padding:.45rem .7rem;text-align:left;vertical-align:top}
+th{background:var(--panel)}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule);color:var(--muted);font-size:.875rem}
+@media(max-width:800px){.layout{display:block}nav{border-right:0;border-bottom:1px solid var(--rule);padding:1rem 1.25rem}nav ul{columns:2}main{padding:1.5rem 1.25rem 3rem}}
+@media print{nav,.banner{display:none}.layout{display:block}}
+`
+
+function shell(file, body) {
+  const nav = PAGES.map(([f, label]) =>
+    `<li><a href="${htmlName(f)}"${f === file ? ' aria-current="page"' : ''}>${escape(label)}</a></li>`).join('\n')
+  const banner = process.env.DOCS_PREVIEW
+    ? `<div class="banner"><strong>${escape(process.env.DOCS_PREVIEW)}</strong> &middot; not the live site.</div>\n` : ''
+  const mermaid = body.includes('class="mermaid"')
+    ? `<script src="${MERMAID_URL}" integrity="${MERMAID_SRI}" crossorigin="anonymous"></script>
+<script>window.mermaid && mermaid.initialize({ startOnLoad: true, theme: 'neutral' })</script>\n` : ''
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${escape(sources.get(file).title)} | Fi3ldMan documentation</title>
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+${banner}<div class="layout">
+<nav aria-label="Documentation">
+<a class="home" href="../index.html">&larr; Fi3ldMan site</a>
+<ul>
+${nav}
+</ul>
+</nav>
+<main>
+${body}
+<footer>Rendered from <a href="${GITHUB}/blob/main/docs/${file}">docs/${file}</a>. Edit it there.</footer>
+</main>
+</div>
+${mermaid}</body>
+</html>
+`
+}
+
+const pages = PAGES.map(([file]) => [htmlName(file), shell(file, render(file))])
+if (errors.length) {
+  console.error(errors.join('\n'))
+  process.exit(1)
+}
+rmSync(OUT, { recursive: true, force: true })
+mkdirSync(OUT, { recursive: true })
+writeFileSync(join(OUT, 'docs.css'), CSS.trimStart())
+for (const [name, html] of pages) writeFileSync(join(OUT, name), html)
+console.log(`${pages.length} pages written to ${OUT}`)
