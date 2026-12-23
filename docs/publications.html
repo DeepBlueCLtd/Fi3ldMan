@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The publications | Fi3ldMan documentation</title>
+<link rel="stylesheet" href="./docs.css">
+</head>
+<body>
+<div class="layout">
+<nav aria-label="Documentation">
+<a class="home" href="./../index.html">&larr; Fi3ldMan site</a>
+<form id="search" role="search" hidden>
+<input type="search" name="q" placeholder="Search" aria-label="Search the documentation" autocomplete="off">
+</form>
+<details id="contents" open><summary>Contents</summary>
+<ul>
+<li><a href="index.html">Overview</a></li>
+<li><details open><summary>About the system</summary>
+<ul>
+<li><a href="publications.html" aria-current="page">The publications</a></li>
+<li><a href="technologies.html">Technologies</a></li>
+<li><a href="strategies.html">Strategies</a></li>
+</ul>
+</details></li>
+<li><details><summary>User guide</summary>
+<ul>
+<li><a href="guide/index.html">All tasks</a></li>
+<li><details><summary>Getting started</summary>
+<ul>
+<li><a href="guide/start/open-project.html">Open the project</a></li>
+<li><a href="guide/start/oxygen-window.html">The Oxygen window</a></li>
+<li><a href="guide/start/open-page.html">Open a page</a></li>
+<li><a href="guide/start/add-page.html">Add a page</a></li>
+<li><a href="guide/start/find-and-replace.html">Find and replace</a></li>
+<li><a href="guide/start/settings-and-help.html">Settings and help</a></li>
+</ul>
+</details></li>
+<li><details><summary>Editing pages</summary>
+<ul>
+<li><a href="guide/edit/change-text.html">Change text</a></li>
+<li><a href="guide/edit/colour-text.html">Colour text</a></li>
+<li><a href="guide/edit/tables.html">Tables</a></li>
+<li><a href="guide/edit/pictures.html">Pictures</a></li>
+<li><a href="guide/edit/sound-and-video.html">Sound and video</a></li>
+<li><a href="guide/edit/whats-new-markers.html">&quot;What's New&quot; markers</a></li>
+</ul>
+</details></li>
+<li><details><summary>Working with links</summary>
+<ul>
+<li><a href="guide/links/link-to-page.html">Link to a page or file</a></li>
+<li><a href="guide/links/link-to-picture.html">Link to a picture</a></li>
+<li><a href="guide/links/change-link.html">Change a link</a></li>
+<li><a href="guide/links/colour-link.html">Colour a link</a></li>
+<li><a href="guide/links/unlink-picture.html">Remove a picture's link</a></li>
+<li><a href="guide/links/related-link.html">Related links</a></li>
+<li><a href="guide/links/gram-index-button.html">Gram index buttons</a></li>
+</ul>
+</details></li>
+<li><details><summary>Publishing</summary>
+<ul>
+<li><a href="guide/publish/edition-title.html">Edition title</a></li>
+<li><a href="guide/publish/publish.html">Publish</a></li>
+<li><a href="guide/publish/protective-marking.html">Protective marking</a></li>
+<li><a href="guide/publish/leave-content-out.html">Leave content out</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li><details><summary>Reference</summary>
+<ul>
+<li><a href="authoring.html">Authoring content</a></li>
+<li><a href="publishing-template.html">The publishing template</a></li>
+<li><a href="interactive-features.html">Interactive features</a></li>
+<li><a href="publishing-and-release.html">Publishing and release</a></li>
+<li><a href="maintenance.html">Maintenance guide</a></li>
+<li><a href="updating-docs.html">Updating these pages</a></li>
+<li><a href="glossary.html">Glossary</a></li>
+</ul>
+</details></li>
+</ul>
+</details>
+<script>if (matchMedia('(max-width: 800px)').matches) document.getElementById('contents').open = false</script>
+</nav>
+<main>
+<div id="results" hidden></div>
+<div id="article">
+<p class="trail">About the system</p>
+<h1 id="the-publications">The publications</h1>
+<p>Three publications share one template, one publishing tool and one deployment route. They differ in content, in how readers use them, and in how filtering is applied.</p>
+<h2 id="side-by-side">Side by side</h2>
+<div class="table"><table><thead><tr><th></th><th>Pub-5</th><th>Pub-9 and Pub-10</th></tr></thead><tbody><tr><td>Purpose</td><td>Look up equipment and match observed frequencies</td><td>Practise reading spectrograms</td></tr>
+<tr><td>Size in this repository</td><td>96 topics, 99 published pages</td><td>Pub-10 has 12 published pages, Pub-9 has 10</td></tr>
+<tr><td>Organised by</td><td>Country, then equipment class</td><td>Gram number</td></tr>
+<tr><td>Interactive tool</td><td>Harmonic calculator, sortable tables</td><td>GramFrame spectrogram viewer</td></tr>
+<tr><td>Editions</td><td>One. Tagged content can be <a href="guide/publish/leave-content-out.html">left out of an export</a></td><td>Two, produced by a filter on <code>audience</code></td></tr>
+<tr><td>Oxygen project</td><td><code>DITA_project_pub5.xpr</code></td><td><code>DITA_project_pub10.xpr</code></td></tr>
+<tr><td>Publishing scenarios</td><td><code>Fieldman Webhelp 2026</code></td><td><code>Pub-10 WebHelp Responsive (full)</code> and <code>Pub-9 WebHelp Responsive (redacted)</code></td></tr>
+<tr><td>Published to</td><td><code>site/pub-5/current/</code></td><td><code>site/pub-10/current/</code> and <code>site/pub-9/current/</code></td></tr>
+<tr><td>Earlier versions kept</td><td>Yes, one for each Oxygen version</td><td>No</td></tr></tbody></table></div>
+<h2 id="pub-5-the-reference-manual">Pub-5: the reference manual</h2>
+<p>Pub-5 has a landing page of tiles. The full-width &quot;Regions&quot; tile leads to a clickable map, then to a page for each country, and on to pages for each equipment class. Supporting pages cover abbreviations, a contents index and shared components.</p>
+<p>A class page typically holds a properties table, a signature table of frequencies, notes, pictures and links to related pages. The signature table is what the <a href="interactive-features.html#harmonic-calculator">harmonic calculator</a> works from.</p>
+<p>One page, <code>QuickLinksData/StyleSamples.dita</code>, shows every Fi3ldMan style in one place. It exists for visual checking and isn&#39;t part of the manual.</p>
+<h2 id="pub-9-and-pub-10-one-source-two-editions">Pub-9 and Pub-10: one source, two editions</h2>
+<p>Each gram page shows a spectrogram that the reader can measure on screen, a question table, and links to related pages. Pub-10 also names the vessel in each title and links to a worked analysis page. Pub-9 has neither.</p>
+<p>Both come from the same files. Content for one edition only carries an <code>audience</code> value, and each publishing scenario excludes the value it must not show:</p>
+<div class="table"><table><thead><tr><th><code>audience</code> value</th><th>Meaning</th><th>Pub-10</th><th>Pub-9</th></tr></thead><tbody><tr><td>(none)</td><td>Everyone</td><td>Shown</td><td>Shown</td></tr>
+<tr><td><code>-trainee</code></td><td>Withheld from trainees</td><td>Shown</td><td><strong>Removed</strong></td></tr>
+<tr><td><code>trainee</code></td><td>For trainees only</td><td><strong>Removed</strong></td><td>Shown</td></tr></tbody></table></div>
+<p>The publication title uses the same mechanism, so the file never needs editing to switch edition:</p>
+<pre><code>&lt;title&gt;Field Manual &lt;ph audience=&quot;-trainee&quot;&gt;Pub-10&lt;/ph&gt;&lt;ph audience=&quot;trainee&quot;&gt;Pub-9&lt;/ph&gt; Mar 2025&lt;/title&gt;</code></pre>
+<p>The analysis pages aren&#39;t listed in the map. They are published because gram pages link to them. When the filter removes those links, Oxygen has no route to the pages and leaves them out of Pub-9 altogether.</p>
+<h2 id="what-they-have-in-common">What they have in common</h2>
+<ul>
+<li>The same <a href="publishing-template.html">publishing template</a>, with no variant for either publication.</li>
+<li>A protective marking at the top and bottom of every page. The default text, <code>COMMERCIALLY SENSITIVE</code>, can be changed for each export.</li>
+<li>Output that is plain files: it can be served by any web server, with no database or server-side code.</li>
+<li>The same checks before release, plus some specific to each.</li>
+</ul>
+<h2 id="older-material">Older material</h2>
+<ul>
+<li><strong>Pub-5 snapshots.</strong> <code>site/pub-5/oxygen-25/</code>, <code>oxygen-26/</code> and <code>oxygen-28/</code> are frozen copies, one for each Oxygen version. They are the reference for comparing a new publish. See <a href="https://github.com/DeepBlueCLtd/Fi3ldMan/blob/main/site/pub-5/README.md"><code>site/pub-5/README.md</code></a>.</li>
+<li><strong>Legacy regions.</strong> An earlier version of the Pub-5 content that extended DITA with custom elements. It is no longer developed. <a href="strategies.html#use-standard-dita">Strategies</a> explains why.</li>
+<li><strong>Mockups.</strong> Hand-built prototypes from before Pub-9/10 were in DITA, and experiments with dynamic tables.</li>
+</ul>
+
+</div>
+<footer>Rendered from <a href="https://github.com/DeepBlueCLtd/Fi3ldMan/blob/main/docs/publications.md">docs/publications.md</a>. Edit it there.</footer>
+</main>
+</div>
+<script src="./search-index.js"></script>
+<script src="./docs-search.js" data-root="./"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remove the &quot;What's New&quot; markers | Fi3ldMan documentation</title>
+<link rel="stylesheet" href="../../docs.css">
+</head>
+<body>
+<div class="layout">
+<nav aria-label="Documentation">
+<a class="home" href="../../../index.html">&larr; Fi3ldMan site</a>
+<form id="search" role="search" hidden>
+<input type="search" name="q" placeholder="Search" aria-label="Search the documentation" autocomplete="off">
+</form>
+<details id="contents" open><summary>Contents</summary>
+<ul>
+<li><a href="../../index.html">Overview</a></li>
+<li><details><summary>About the system</summary>
+<ul>
+<li><a href="../../publications.html">The publications</a></li>
+<li><a href="../../technologies.html">Technologies</a></li>
+<li><a href="../../strategies.html">Strategies</a></li>
+</ul>
+</details></li>
+<li><details open><summary>User guide</summary>
+<ul>
+<li><a href="../index.html">All tasks</a></li>
+<li><details><summary>Getting started</summary>
+<ul>
+<li><a href="../start/open-project.html">Open the project</a></li>
+<li><a href="../start/oxygen-window.html">The Oxygen window</a></li>
+<li><a href="../start/open-page.html">Open a page</a></li>
+<li><a href="../start/add-page.html">Add a page</a></li>
+<li><a href="../start/find-and-replace.html">Find and replace</a></li>
+<li><a href="../start/settings-and-help.html">Settings and help</a></li>
+</ul>
+</details></li>
+<li><details open><summary>Editing pages</summary>
+<ul>
+<li><a href="change-text.html">Change text</a></li>
+<li><a href="colour-text.html">Colour text</a></li>
+<li><a href="tables.html">Tables</a></li>
+<li><a href="pictures.html">Pictures</a></li>
+<li><a href="sound-and-video.html">Sound and video</a></li>
+<li><a href="whats-new-markers.html" aria-current="page">&quot;What's New&quot; markers</a></li>
+</ul>
+</details></li>
+<li><details><summary>Working with links</summary>
+<ul>
+<li><a href="../links/link-to-page.html">Link to a page or file</a></li>
+<li><a href="../links/link-to-picture.html">Link to a picture</a></li>
+<li><a href="../links/change-link.html">Change a link</a></li>
+<li><a href="../links/colour-link.html">Colour a link</a></li>
+<li><a href="../links/unlink-picture.html">Remove a picture's link</a></li>
+<li><a href="../links/related-link.html">Related links</a></li>
+<li><a href="../links/gram-index-button.html">Gram index buttons</a></li>
+</ul>
+</details></li>
+<li><details><summary>Publishing</summary>
+<ul>
+<li><a href="../publish/edition-title.html">Edition title</a></li>
+<li><a href="../publish/publish.html">Publish</a></li>
+<li><a href="../publish/protective-marking.html">Protective marking</a></li>
+<li><a href="../publish/leave-content-out.html">Leave content out</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li><details><summary>Reference</summary>
+<ul>
+<li><a href="../../authoring.html">Authoring content</a></li>
+<li><a href="../../publishing-template.html">The publishing template</a></li>
+<li><a href="../../interactive-features.html">Interactive features</a></li>
+<li><a href="../../publishing-and-release.html">Publishing and release</a></li>
+<li><a href="../../maintenance.html">Maintenance guide</a></li>
+<li><a href="../../updating-docs.html">Updating these pages</a></li>
+<li><a href="../../glossary.html">Glossary</a></li>
+</ul>
+</details></li>
+</ul>
+</details>
+<script>if (matchMedia('(max-width: 800px)').matches) document.getElementById('contents').open = false</script>
+</nav>
+<main>
+<div id="results" hidden></div>
+<div id="article">
+<p class="trail">User guide &rsaquo; Editing pages</p>
+<h1 id="remove-the-whats-new-markers">Remove the &quot;What&#39;s New&quot; markers</h1>
+<p>In Pub-5, a yellow star marks a recent change. When a new edition starts, the old stars need to go. The search pattern for this is in <a href="https://github.com/DeepBlueCLtd/Fi3ldMan/blob/main/publications/pub-5/clear_yellow_icons.txt"><code>clear_yellow_icons.txt</code></a>.</p>
+<ol>
+<li>Record your work in Git, so that you can go back.</li>
+<li>Open <strong>Find/Replace in Files</strong>, in Oxygen or in Notepad++.</li>
+<li>Paste the pattern as the text to find, and leave the replacement empty.</li>
+<li>Turn on <strong>Regular expression</strong>.</li>
+<li>Limit the search to <code>*.dita</code> files in <code>publications/pub-5/dita</code>.</li>
+<li>Click <strong>Find All</strong> and check the results, then <strong>Replace All</strong>.</li>
+<li>Search again for <code>Yellow3</code> and <code>Yellow4</code>, and look at what is left.</li>
+</ol>
+<p>The last step matters. The pattern leaves a star in place if it has no <code>id</code>, or if it has an <code>align</code> setting. The stars on the &quot;What&#39;s New&quot; page have <code>align</code>, so that they stay. Remove any others by hand.</p>
+
+</div>
+<footer>Rendered from <a href="https://github.com/DeepBlueCLtd/Fi3ldMan/blob/main/docs/guide/edit/whats-new-markers.md">docs/guide/edit/whats-new-markers.md</a>. Edit it there.</footer>
+</main>
+</div>
+<script src="../../search-index.js"></script>
+<script src="../../docs-search.js" data-root="../../"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strategies | Fi3ldMan documentation</title>
+<link rel="stylesheet" href="./docs.css">
+</head>
+<body>
+<div class="layout">
+<nav aria-label="Documentation">
+<a class="home" href="./../index.html">&larr; Fi3ldMan site</a>
+<form id="search" role="search" hidden>
+<input type="search" name="q" placeholder="Search" aria-label="Search the documentation" autocomplete="off">
+</form>
+<details id="contents" open><summary>Contents</summary>
+<ul>
+<li><a href="index.html">Overview</a></li>
+<li><details open><summary>About the system</summary>
+<ul>
+<li><a href="publications.html">The publications</a></li>
+<li><a href="technologies.html">Technologies</a></li>
+<li><a href="strategies.html" aria-current="page">Strategies</a></li>
+</ul>
+</details></li>
+<li><details><summary>User guide</summary>
+<ul>
+<li><a href="guide/index.html">All tasks</a></li>
+<li><details><summary>Getting started</summary>
+<ul>
+<li><a href="guide/start/open-project.html">Open the project</a></li>
+<li><a href="guide/start/oxygen-window.html">The Oxygen window</a></li>
+<li><a href="guide/start/open-page.html">Open a page</a></li>
+<li><a href="guide/start/add-page.html">Add a page</a></li>
+<li><a href="guide/start/find-and-replace.html">Find and replace</a></li>
+<li><a href="guide/start/settings-and-help.html">Settings and help</a></li>
+</ul>
+</details></li>
+<li><details><summary>Editing pages</summary>
+<ul>
+<li><a href="guide/edit/change-text.html">Change text</a></li>
+<li><a href="guide/edit/colour-text.html">Colour text</a></li>
+<li><a href="guide/edit/tables.html">Tables</a></li>
+<li><a href="guide/edit/pictures.html">Pictures</a></li>
+<li><a href="guide/edit/sound-and-video.html">Sound and video</a></li>
+<li><a href="guide/edit/whats-new-markers.html">&quot;What's New&quot; markers</a></li>
+</ul>
+</details></li>
+<li><details><summary>Working with links</summary>
+<ul>
+<li><a href="guide/links/link-to-page.html">Link to a page or file</a></li>
+<li><a href="guide/links/link-to-picture.html">Link to a picture</a></li>
+<li><a href="guide/links/change-link.html">Change a link</a></li>
+<li><a href="guide/links/colour-link.html">Colour a link</a></li>
+<li><a href="guide/links/unlink-picture.html">Remove a picture's link</a></li>
+<li><a href="guide/links/related-link.html">Related links</a></li>
+<li><a href="guide/links/gram-index-button.html">Gram index buttons</a></li>
+</ul>
+</details></li>
+<li><details><summary>Publishing</summary>
+<ul>
+<li><a href="guide/publish/edition-title.html">Edition title</a></li>
+<li><a href="guide/publish/publish.html">Publish</a></li>
+<li><a href="guide/publish/protective-marking.html">Protective marking</a></li>
+<li><a href="guide/publish/leave-content-out.html">Leave content out</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li><details><summary>Reference</summary>
+<ul>
+<li><a href="authoring.html">Authoring content</a></li>
+<li><a href="publishing-template.html">The publishing template</a></li>
+<li><a href="interactive-features.html">Interactive features</a></li>
+<li><a href="publishing-and-release.html">Publishing and release</a></li>
+<li><a href="maintenance.html">Maintenance guide</a></li>
+<li><a href="updating-docs.html">Updating these pages</a></li>
+<li><a href="glossary.html">Glossary</a></li>
+</ul>
+</details></li>
+</ul>
+</details>
+<script>if (matchMedia('(max-width: 800px)').matches) document.getElementById('contents').open = false</script>
+</nav>
+<main>
+<div id="results" hidden></div>
+<div id="article">
+<p class="trail">About the system</p>
+<h1 id="strategies">Strategies</h1>
+<p>These are the main decisions behind Fi3ldMan, with the reason for each and what it costs. Most follow from three facts:</p>
+<ul>
+<li>The real publications live on an <strong>air-gapped network</strong>: no internet, and files pass one way, inwards.</li>
+<li>Different readers must see <strong>different content</strong>, and leaving something in by mistake is a serious error.</li>
+<li>The system must be maintainable by <strong>a small team</strong>, over many years and several Oxygen versions.</li>
+</ul>
+<h2 id="content">Content</h2>
+<h3 id="keep-one-source-for-each-publication">Keep one source for each publication</h3>
+<p>Pub-9 and Pub-10 are published from the same files. The alternative, two copies, would need every correction made twice and would drift apart.</p>
+<p><strong>Cost:</strong> a mistake in marking could reveal an answer in Pub-9. Tests guard against this by searching every published text file for withheld wording. They can&#39;t detect sensitive content that nobody marked.</p>
+<h3 id="exclude-rather-than-include">Exclude, rather than include</h3>
+<p>Content is visible to everyone unless it is marked. Authors mark only the exceptions, which keeps the source readable. It also means that forgetting a mark reveals content, so new Pub-10 material needs a check in Pub-9 before release.</p>
+<h3 id="use-standard-dita">Use standard DITA</h3>
+<p>An early version extended DITA with custom elements for countries, classes and propulsion. It was precise but harder to write, and it tied the content to custom definitions. The active publications use standard DITA, with named styles where a table or link needs special treatment. The old version is kept in <a href="https://github.com/DeepBlueCLtd/Fi3ldMan/tree/main/publications/legacy-regions"><code>publications/legacy-regions/</code></a>.</p>
+<p><strong>Cost:</strong> nothing in the format enforces the structure of a signature table. The harmonic calculator has to interpret text written by people.</p>
+<h2 id="publishing">Publishing</h2>
+<h3 id="stay-close-to-standard-oxygen">Stay close to standard Oxygen</h3>
+<p>The template adds to Oxygen&#39;s output and changes as little of it as possible. It never refers to Oxygen&#39;s own files by name.</p>
+<p>This was learned the hard way. The 2024 template listed Oxygen&#39;s stylesheets and scripts by name. Oxygen 28 renamed them, and every page lost its styling even though the HTML was correct. The template was rebuilt so that a future rename shouldn&#39;t matter.</p>
+<h3 id="share-one-template">Share one template</h3>
+<p>Pub-5, Pub-9 and Pub-10 use the same template with no variants. Pub-10 once had its own copy, which fell behind and kept faults already fixed elsewhere.</p>
+<p><strong>Cost:</strong> Pub-5 pages load the spectrogram viewer and don&#39;t use it. That is one unused file, against a second template to keep in step.</p>
+<h3 id="produce-static-files">Produce static files</h3>
+<p>The output has no server-side code, database or login. It works on GitHub Pages, on an internal web server or from a folder, and it can be archived as it stands.</p>
+<p><strong>Cost:</strong> search and tools are limited to what a browser can do. Access control has to come from wherever the files are hosted.</p>
+<h3 id="commit-the-published-output">Commit the published output</h3>
+<p>Oxygen is licensed desktop software and doesn&#39;t run in the GitHub workflows. An author publishes on their own PC and commits the result. What was reviewed is exactly what is served.</p>
+<p><strong>Cost:</strong> the repository is large, and a change to source or template isn&#39;t live until somebody republishes. The PR preview says so when a change has no published output to show.</p>
+<h2 id="assurance">Assurance</h2>
+<h3 id="test-the-result-in-a-browser">Test the result in a browser</h3>
+<p>The Oxygen 28 failure left the HTML unchanged, so comparing files wouldn&#39;t have found it. The tests load pages in a real browser and check the styles, files and tools as the reader gets them.</p>
+<h3 id="test-only-what-fi3ldman-owns">Test only what Fi3ldMan owns</h3>
+<p>The tests don&#39;t check Oxygen&#39;s own fonts or layout. If Oxygen restyles something, the tests stay green. A failure should mean that Fi3ldMan broke something.</p>
+<h3 id="keep-a-snapshot-for-each-oxygen-version">Keep a snapshot for each Oxygen version</h3>
+<p>Pub-5 keeps one frozen publish per Oxygen version. An upgrade can be compared with a known reference. Pub-9/10 don&#39;t have snapshots yet.</p>
+<h2 id="delivery">Delivery</h2>
+<h3 id="number-every-template-release">Number every template release</h3>
+<p>Each release has a version number, and the number says whether the air-gapped network needs to act. The version is stamped into every publish made from a release, so any copy of a manual can be traced to the template that made it.</p>
+<h3 id="make-the-transfer-check-itself">Make the transfer check itself</h3>
+<p>Nobody on the far side can ask a question and get a quick answer. The transfer package carries checksums, a script to verify them and written instructions, with a fallback where scripts aren&#39;t allowed.</p>
+<h3 id="put-per-export-choices-in-settings">Put per-export choices in settings</h3>
+<p>The marking&#39;s text and colour are publishing parameters. Changing them on the air-gapped network is a local setting. Changing the template would need a new transfer.</p>
+<h2 id="known-limits">Known limits</h2>
+<ul>
+<li><strong>No automated checks on the air-gapped network.</strong> The tests run only on the development side. The far side uses a <a href="publishing-and-release.html#air-gapped-network">manual checklist</a>.</li>
+<li><strong>Tests run on request.</strong> They aren&#39;t part of the GitHub workflows, so they protect a release only if someone runs them.</li>
+<li><strong>Filtering by country is barely used in the sample.</strong> Pub-5 can <a href="guide/publish/leave-content-out.html">leave tagged content out of an export</a>, but only one table row here is tagged, and no test covers it. A filtered export needs careful checking by hand. The filter file <code>project.ditaval</code> isn&#39;t used by this method.</li>
+<li><strong>Search is basic.</strong> Frequency-range and faceted search have been discussed but not built.</li>
+</ul>
+
+</div>
+<footer>Rendered from <a href="https://github.com/DeepBlueCLtd/Fi3ldMan/blob/main/docs/strategies.md">docs/strategies.md</a>. Edit it there.</footer>
+</main>
+</div>
+<script src="./search-index.js"></script>
+<script src="./docs-search.js" data-root="./"></script>
+</body>
+</html>

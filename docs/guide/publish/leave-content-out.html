@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leave content out of an export | Fi3ldMan documentation</title>
+<link rel="stylesheet" href="../../docs.css">
+</head>
+<body>
+<div class="layout">
+<nav aria-label="Documentation">
+<a class="home" href="../../../index.html">&larr; Fi3ldMan site</a>
+<form id="search" role="search" hidden>
+<input type="search" name="q" placeholder="Search" aria-label="Search the documentation" autocomplete="off">
+</form>
+<details id="contents" open><summary>Contents</summary>
+<ul>
+<li><a href="../../index.html">Overview</a></li>
+<li><details><summary>About the system</summary>
+<ul>
+<li><a href="../../publications.html">The publications</a></li>
+<li><a href="../../technologies.html">Technologies</a></li>
+<li><a href="../../strategies.html">Strategies</a></li>
+</ul>
+</details></li>
+<li><details open><summary>User guide</summary>
+<ul>
+<li><a href="../index.html">All tasks</a></li>
+<li><details><summary>Getting started</summary>
+<ul>
+<li><a href="../start/open-project.html">Open the project</a></li>
+<li><a href="../start/oxygen-window.html">The Oxygen window</a></li>
+<li><a href="../start/open-page.html">Open a page</a></li>
+<li><a href="../start/add-page.html">Add a page</a></li>
+<li><a href="../start/find-and-replace.html">Find and replace</a></li>
+<li><a href="../start/settings-and-help.html">Settings and help</a></li>
+</ul>
+</details></li>
+<li><details><summary>Editing pages</summary>
+<ul>
+<li><a href="../edit/change-text.html">Change text</a></li>
+<li><a href="../edit/colour-text.html">Colour text</a></li>
+<li><a href="../edit/tables.html">Tables</a></li>
+<li><a href="../edit/pictures.html">Pictures</a></li>
+<li><a href="../edit/sound-and-video.html">Sound and video</a></li>
+<li><a href="../edit/whats-new-markers.html">&quot;What's New&quot; markers</a></li>
+</ul>
+</details></li>
+<li><details><summary>Working with links</summary>
+<ul>
+<li><a href="../links/link-to-page.html">Link to a page or file</a></li>
+<li><a href="../links/link-to-picture.html">Link to a picture</a></li>
+<li><a href="../links/change-link.html">Change a link</a></li>
+<li><a href="../links/colour-link.html">Colour a link</a></li>
+<li><a href="../links/unlink-picture.html">Remove a picture's link</a></li>
+<li><a href="../links/related-link.html">Related links</a></li>
+<li><a href="../links/gram-index-button.html">Gram index buttons</a></li>
+</ul>
+</details></li>
+<li><details open><summary>Publishing</summary>
+<ul>
+<li><a href="edition-title.html">Edition title</a></li>
+<li><a href="publish.html">Publish</a></li>
+<li><a href="protective-marking.html">Protective marking</a></li>
+<li><a href="leave-content-out.html" aria-current="page">Leave content out</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li><details><summary>Reference</summary>
+<ul>
+<li><a href="../../authoring.html">Authoring content</a></li>
+<li><a href="../../publishing-template.html">The publishing template</a></li>
+<li><a href="../../interactive-features.html">Interactive features</a></li>
+<li><a href="../../publishing-and-release.html">Publishing and release</a></li>
+<li><a href="../../maintenance.html">Maintenance guide</a></li>
+<li><a href="../../updating-docs.html">Updating these pages</a></li>
+<li><a href="../../glossary.html">Glossary</a></li>
+</ul>
+</details></li>
+</ul>
+</details>
+<script>if (matchMedia('(max-width: 800px)').matches) document.getElementById('contents').open = false</script>
+</nav>
+<main>
+<div id="results" hidden></div>
+<div id="article">
+<p class="trail">User guide &rsaquo; Publishing</p>
+<h1 id="leave-content-out-of-an-export">Leave content out of an export</h1>
+<p>Pub-5 can be exported without content that one audience shouldn&#39;t see. You tag the content once, then exclude the tag when publishing. The sample tag is <code>-france</code>: the minus sign means &quot;not for this audience&quot;.</p>
+<p>Pub-9/10 uses the same mechanism to withhold answers from trainees. Its scenarios already apply the filter, so these steps are for Pub-5.</p>
+<h2 id="tag-the-content">Tag the content</h2>
+<ol>
+<li>Click in the content, then select the whole element in the Outline. For a table row, select <code>row</code>, not a cell.</li>
+<li>Right-click it, and choose <strong>Edit Profiling Attributes</strong>.</li>
+<li>Under <strong>Audience</strong>, tick the tag, and click <strong>OK</strong>.</li>
+<li>Save the page.</li>
+</ol>
+<p><img src="../../images/profile-row-menu.png" alt="The menu for a table row, with Edit Profiling Attributes selected" loading="lazy"></p>
+<p><img src="../../images/profile-values.png" alt="The Edit Profiling Attributes window, with the -france tag ticked" loading="lazy"></p>
+<p>The available tags are listed in <code>countryFilters.ditamap</code>. To add one, copy the <code>subjectdef</code> that holds <code>-france</code>, change its <code>keys</code> value, then close and reopen Oxygen.</p>
+<h2 id="publish-without-it">Publish without it</h2>
+<p>Use a copy of the scenario, so that the filter can&#39;t be left on by mistake.</p>
+<ol>
+<li>In the scenario list, select <code>Fieldman Webhelp 2026</code> and click <strong>Duplicate</strong>. Give the copy a name that says who it is for.</li>
+<li>On the <strong>Filters</strong> tab, choose <strong>Exclude from output all elements with any of the following profiling attributes</strong>.</li>
+<li>Click <strong>+</strong>, and add the attribute <code>audience</code> with the value <code>-france</code>.</li>
+<li>On the <strong>Parameters</strong> tab, set the <a href="protective-marking.html">protective marking</a> for this audience.</li>
+<li>On the <strong>Output</strong> tab, choose a new folder. Otherwise the export replaces <code>site/pub-5/current/</code>.</li>
+<li>Set the <a href="edition-title.html">edition title</a>, if this export needs a different one.</li>
+<li>Publish with the copy.</li>
+</ol>
+<p><img src="../../images/filter-exclude.png" alt="The Filters tab, excluding audience -france" loading="lazy"></p>
+<h2 id="check-the-result">Check the result</h2>
+<p><strong>Don&#39;t assume that the filter caught everything.</strong> It removes only what was tagged. Before sharing the export:</p>
+<ul>
+<li>Search the output folder for names and terms that shouldn&#39;t be there.</li>
+<li>Look for pages that should be missing. A page is left out only when no remaining link leads to it.</li>
+<li>Look at pictures and file names. A text search can&#39;t see inside a picture.</li>
+</ul>
+<p>Afterwards, change the title back. Don&#39;t commit the export.</p>
+
+</div>
+<footer>Rendered from <a href="https://github.com/DeepBlueCLtd/Fi3ldMan/blob/main/docs/guide/publish/leave-content-out.md">docs/guide/publish/leave-content-out.md</a>. Edit it there.</footer>
+</main>
+</div>
+<script src="../../search-index.js"></script>
+<script src="../../docs-search.js" data-root="../../"></script>
+</body>
+</html>

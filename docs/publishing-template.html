@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The publishing template | Fi3ldMan documentation</title>
+<link rel="stylesheet" href="./docs.css">
+</head>
+<body>
+<div class="layout">
+<nav aria-label="Documentation">
+<a class="home" href="./../index.html">&larr; Fi3ldMan site</a>
+<form id="search" role="search" hidden>
+<input type="search" name="q" placeholder="Search" aria-label="Search the documentation" autocomplete="off">
+</form>
+<details id="contents" open><summary>Contents</summary>
+<ul>
+<li><a href="index.html">Overview</a></li>
+<li><details><summary>About the system</summary>
+<ul>
+<li><a href="publications.html">The publications</a></li>
+<li><a href="technologies.html">Technologies</a></li>
+<li><a href="strategies.html">Strategies</a></li>
+</ul>
+</details></li>
+<li><details><summary>User guide</summary>
+<ul>
+<li><a href="guide/index.html">All tasks</a></li>
+<li><details><summary>Getting started</summary>
+<ul>
+<li><a href="guide/start/open-project.html">Open the project</a></li>
+<li><a href="guide/start/oxygen-window.html">The Oxygen window</a></li>
+<li><a href="guide/start/open-page.html">Open a page</a></li>
+<li><a href="guide/start/add-page.html">Add a page</a></li>
+<li><a href="guide/start/find-and-replace.html">Find and replace</a></li>
+<li><a href="guide/start/settings-and-help.html">Settings and help</a></li>
+</ul>
+</details></li>
+<li><details><summary>Editing pages</summary>
+<ul>
+<li><a href="guide/edit/change-text.html">Change text</a></li>
+<li><a href="guide/edit/colour-text.html">Colour text</a></li>
+<li><a href="guide/edit/tables.html">Tables</a></li>
+<li><a href="guide/edit/pictures.html">Pictures</a></li>
+<li><a href="guide/edit/sound-and-video.html">Sound and video</a></li>
+<li><a href="guide/edit/whats-new-markers.html">&quot;What's New&quot; markers</a></li>
+</ul>
+</details></li>
+<li><details><summary>Working with links</summary>
+<ul>
+<li><a href="guide/links/link-to-page.html">Link to a page or file</a></li>
+<li><a href="guide/links/link-to-picture.html">Link to a picture</a></li>
+<li><a href="guide/links/change-link.html">Change a link</a></li>
+<li><a href="guide/links/colour-link.html">Colour a link</a></li>
+<li><a href="guide/links/unlink-picture.html">Remove a picture's link</a></li>
+<li><a href="guide/links/related-link.html">Related links</a></li>
+<li><a href="guide/links/gram-index-button.html">Gram index buttons</a></li>
+</ul>
+</details></li>
+<li><details><summary>Publishing</summary>
+<ul>
+<li><a href="guide/publish/edition-title.html">Edition title</a></li>
+<li><a href="guide/publish/publish.html">Publish</a></li>
+<li><a href="guide/publish/protective-marking.html">Protective marking</a></li>
+<li><a href="guide/publish/leave-content-out.html">Leave content out</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li><details open><summary>Reference</summary>
+<ul>
+<li><a href="authoring.html">Authoring content</a></li>
+<li><a href="publishing-template.html" aria-current="page">The publishing template</a></li>
+<li><a href="interactive-features.html">Interactive features</a></li>
+<li><a href="publishing-and-release.html">Publishing and release</a></li>
+<li><a href="maintenance.html">Maintenance guide</a></li>
+<li><a href="updating-docs.html">Updating these pages</a></li>
+<li><a href="glossary.html">Glossary</a></li>
+</ul>
+</details></li>
+</ul>
+</details>
+<script>if (matchMedia('(max-width: 800px)').matches) document.getElementById('contents').open = false</script>
+</nav>
+<main>
+<div id="results" hidden></div>
+<div id="article">
+<p class="trail">Reference</p>
+<h1 id="the-publishing-template">The publishing template</h1>
+<p><a href="https://github.com/DeepBlueCLtd/Fi3ldMan/tree/main/template"><code>template/</code></a> turns standard Oxygen WebHelp into Fi3ldMan. All three publications use it, and it is the part of this repository that is delivered to the air-gapped network.</p>
+<p>The reasons behind each choice are in <a href="https://github.com/DeepBlueCLtd/Fi3ldMan/blob/main/template/README.md"><code>template/README.md</code></a>, which travels with the template.</p>
+<h2 id="contents">Contents</h2>
+<div class="table"><table><thead><tr><th>File or folder</th><th>Purpose</th><th>Whose</th></tr></thead><tbody><tr><td><code>f13ldMan.opt</code></td><td>The descriptor. Lists everything below, with the settings</td><td>Fi3ldMan</td></tr>
+<tr><td><code>f13ldman.css</code></td><td>All Fi3ldMan styling</td><td>Fi3ldMan</td></tr>
+<tr><td><code>f13ldman_author_mode.css</code></td><td>Styling inside the Oxygen editor only</td><td>Fi3ldMan</td></tr>
+<tr><td><code>page-templates/</code></td><td>Page layouts, header and footer</td><td>Oxygen, with small marked changes</td></tr>
+<tr><td><code>page-templates-fragments/</code></td><td>Adds the scripts to topic pages</td><td>Fi3ldMan</td></tr>
+<tr><td><code>xslt/</code></td><td>Draws the protective markings</td><td>Fi3ldMan</td></tr>
+<tr><td><code>resources/</code></td><td>Scripts, fonts, images, logo and version stamp</td><td>Mostly Fi3ldMan</td></tr>
+<tr><td><code>resources/gramframe.bundle.js</code></td><td>The spectrogram viewer</td><td>GramFrame project. Never edit here</td></tr>
+<tr><td><code>oxygen.css</code>, <code>oxygen-theme.css</code>, <code>oxygen-print.css</code>, <code>notes.css</code></td><td>Standard styles</td><td>Oxygen. Never edit</td></tr></tbody></table></div>
+<p>Only <code>resources/</code> and the listed stylesheets are copied into the published output.</p>
+<h2 id="how-oxygen-applies-it">How Oxygen applies it</h2>
+<pre class="mermaid">flowchart TD
+  O[&quot;f13ldMan.opt&quot;] --&gt; L[&quot;Page layouts:&lt;br/&gt;main, topic, search, index&quot;]
+  O --&gt; F[&quot;Head fragment:&lt;br/&gt;five scripts on topic pages&quot;]
+  O --&gt; X[&quot;XSLT:&lt;br/&gt;protective markings&quot;]
+  O --&gt; P[&quot;Parameters&quot;]
+  O --&gt; S[&quot;Stylesheets, in order:&lt;br/&gt;oxygen-theme, oxygen, notes, f13ldman&quot;]
+  L &amp; F &amp; X &amp; P &amp; S --&gt; W[&quot;Published pages&quot;]</pre>
+<p><code>f13ldman.css</code> loads last, so that its rules take priority. Even so, an Oxygen rule with a more specific selector can win. That is why some Fi3ldMan rules use <code>!important</code>, and why the tests check the styles a browser actually applies.</p>
+<h2 id="settings">Settings</h2>
+<p>Defaults are in <code>f13ldMan.opt</code>. A publishing scenario can override them, which is the right way to vary a single export.</p>
+<div class="table"><table><thead><tr><th>Parameter</th><th>Default</th><th>Purpose</th></tr></thead><tbody><tr><td><code>webhelp.show.protection</code></td><td><code>yes</code></td><td>Show the protective markings</td></tr>
+<tr><td><code>webhelp.protection.text</code></td><td><code>COMMERCIALLY SENSITIVE</code></td><td>Marking text</td></tr>
+<tr><td><code>webhelp.protection.background.color</code></td><td>empty (green, from the stylesheet)</td><td>Marking colour</td></tr>
+<tr><td><code>webhelp.logo.image</code></td><td>path within the output</td><td>Logo. <strong>Never override in a scenario</strong></td></tr>
+<tr><td><code>webhelp.show.main.page.tiles</code></td><td><code>yes</code></td><td>Tiles on the landing page</td></tr>
+<tr><td><code>webhelp.top.menu.depth</code></td><td><code>3</code></td><td>Levels in the top menu</td></tr>
+<tr><td><code>webhelp.enable.dark.mode</code></td><td><code>no</code></td><td>Off, because Fi3ldMan&#39;s colours are fixed</td></tr></tbody></table></div>
+<p>The logo path is relative to the published output, so it looks wrong in the template. Setting it in a scenario tends to put an absolute path from one PC into every page. To change the logo, replace <code>resources/corp_logo.png</code> and keep the name.</p>
+<h2 id="differences-by-publication">Differences by publication</h2>
+<p>There is one template and no variants. Some parts have an effect only where the content calls for them:</p>
+<div class="table"><table><thead><tr><th>Feature</th><th>Pub-5</th><th>Pub-9/10</th></tr></thead><tbody><tr><td>Harmonic calculator</td><td>On pages with a signature table</td><td>Not triggered</td></tr>
+<tr><td>GramFrame</td><td>Loads and does nothing</td><td>Replaces each <code>gram-config</code> table</td></tr>
+<tr><td>Page width</td><td>Limited to 1,600 pixels</td><td>Gram pages use the full window</td></tr>
+<tr><td>&quot;Regions&quot; tile</td><td>Full width, matched on the file name <code>PD_1</code></td><td>Not present</td></tr></tbody></table></div>
+<p>Two values in <code>f13ldman.css</code> set picture sizes for Pub-5 (<code>--f13-image-row-height</code> and <code>--f13-image-link-height</code>). They were chosen from sample content and may need adjusting for the real publication.</p>
+<h2 id="rules-when-changing-it">Rules when changing it</h2>
+<ol>
+<li>Put style changes in <code>f13ldman.css</code>, never in Oxygen&#39;s files. Those are replaced at each upgrade.</li>
+<li>Never refer to one of Oxygen&#39;s own scripts or stylesheets by name.</li>
+<li>Keep comments in <code>page-templates/</code> to one short line. Oxygen copies them into every published page.</li>
+<li>Keep real names out of comments everywhere in the template. Stylesheets and scripts are part of the Pub-9 output.</li>
+<li>Consider all three publications. A rule that nothing uses in Pub-5 may matter in Pub-10.</li>
+<li>Republish to see the effect, then run the tests.</li>
+<li>Put <code>[minor]</code> in the pull request title. See <a href="publishing-and-release.html#version-numbers">version numbers</a>.</li>
+</ol>
+<h2 id="upgrading-oxygen">Upgrading Oxygen</h2>
+<ol>
+<li>Copy the four standard page layouts and the header from the new version, and reapply the marked changes. Search for <code>FI3LDMAN DELTA</code>, and see &quot;Page layouts&quot; in the template README for the header and footer.</li>
+<li>Replace the four Oxygen stylesheets outright.</li>
+<li>Leave <code>f13ldman.css</code>, <code>xslt/</code> and <code>page-templates-fragments/</code> alone.</li>
+<li>Publish, run the tests, and compare Pub-5 with the previous version&#39;s snapshot.</li>
+<li>Commit the first good Pub-5 publish twice: to <code>site/pub-5/current/</code> and as a new <code>site/pub-5/oxygen-NN/</code>.</li>
+<li>Arrange for the air-gapped network to upgrade at the same time. The template and Oxygen versions must match.</li>
+</ol>
+<p>More detail: <a href="https://github.com/DeepBlueCLtd/Fi3ldMan/blob/main/context-docs/11-publishing-template-2026.md"><code>context-docs/11</code></a>.</p>
+
+</div>
+<footer>Rendered from <a href="https://github.com/DeepBlueCLtd/Fi3ldMan/blob/main/docs/publishing-template.md">docs/publishing-template.md</a>. Edit it there.</footer>
+</main>
+</div>
+<script src="./search-index.js"></script>
+<script src="./docs-search.js" data-root="./"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.min.js" integrity="sha384-EOXBFmc3gx5mb+vn0vPvvGqACToJD24hhacX5Yx+8NUUQrHIle/Qi5Bg9o3zKwW2" crossorigin="anonymous"></script>
+<script>window.mermaid && mermaid.initialize({ startOnLoad: true, theme: 'neutral' })</script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keeping these pages up to date | Fi3ldMan documentation</title>
+<link rel="stylesheet" href="./docs.css">
+</head>
+<body>
+<div class="layout">
+<nav aria-label="Documentation">
+<a class="home" href="./../index.html">&larr; Fi3ldMan site</a>
+<form id="search" role="search" hidden>
+<input type="search" name="q" placeholder="Search" aria-label="Search the documentation" autocomplete="off">
+</form>
+<details id="contents" open><summary>Contents</summary>
+<ul>
+<li><a href="index.html">Overview</a></li>
+<li><details><summary>About the system</summary>
+<ul>
+<li><a href="publications.html">The publications</a></li>
+<li><a href="technologies.html">Technologies</a></li>
+<li><a href="strategies.html">Strategies</a></li>
+</ul>
+</details></li>
+<li><details><summary>User guide</summary>
+<ul>
+<li><a href="guide/index.html">All tasks</a></li>
+<li><details><summary>Getting started</summary>
+<ul>
+<li><a href="guide/start/open-project.html">Open the project</a></li>
+<li><a href="guide/start/oxygen-window.html">The Oxygen window</a></li>
+<li><a href="guide/start/open-page.html">Open a page</a></li>
+<li><a href="guide/start/add-page.html">Add a page</a></li>
+<li><a href="guide/start/find-and-replace.html">Find and replace</a></li>
+<li><a href="guide/start/settings-and-help.html">Settings and help</a></li>
+</ul>
+</details></li>
+<li><details><summary>Editing pages</summary>
+<ul>
+<li><a href="guide/edit/change-text.html">Change text</a></li>
+<li><a href="guide/edit/colour-text.html">Colour text</a></li>
+<li><a href="guide/edit/tables.html">Tables</a></li>
+<li><a href="guide/edit/pictures.html">Pictures</a></li>
+<li><a href="guide/edit/sound-and-video.html">Sound and video</a></li>
+<li><a href="guide/edit/whats-new-markers.html">&quot;What's New&quot; markers</a></li>
+</ul>
+</details></li>
+<li><details><summary>Working with links</summary>
+<ul>
+<li><a href="guide/links/link-to-page.html">Link to a page or file</a></li>
+<li><a href="guide/links/link-to-picture.html">Link to a picture</a></li>
+<li><a href="guide/links/change-link.html">Change a link</a></li>
+<li><a href="guide/links/colour-link.html">Colour a link</a></li>
+<li><a href="guide/links/unlink-picture.html">Remove a picture's link</a></li>
+<li><a href="guide/links/related-link.html">Related links</a></li>
+<li><a href="guide/links/gram-index-button.html">Gram index buttons</a></li>
+</ul>
+</details></li>
+<li><details><summary>Publishing</summary>
+<ul>
+<li><a href="guide/publish/edition-title.html">Edition title</a></li>
+<li><a href="guide/publish/publish.html">Publish</a></li>
+<li><a href="guide/publish/protective-marking.html">Protective marking</a></li>
+<li><a href="guide/publish/leave-content-out.html">Leave content out</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li><details open><summary>Reference</summary>
+<ul>
+<li><a href="authoring.html">Authoring content</a></li>
+<li><a href="publishing-template.html">The publishing template</a></li>
+<li><a href="interactive-features.html">Interactive features</a></li>
+<li><a href="publishing-and-release.html">Publishing and release</a></li>
+<li><a href="maintenance.html">Maintenance guide</a></li>
+<li><a href="updating-docs.html" aria-current="page">Updating these pages</a></li>
+<li><a href="glossary.html">Glossary</a></li>
+</ul>
+</details></li>
+</ul>
+</details>
+<script>if (matchMedia('(max-width: 800px)').matches) document.getElementById('contents').open = false</script>
+</nav>
+<main>
+<div id="results" hidden></div>
+<div id="article">
+<p class="trail">Reference</p>
+<h1 id="keeping-these-pages-up-to-date">Keeping these pages up to date</h1>
+<p>When to update this documentation, how to do it, and what helps you remember. It covers every page here, including the user guide.</p>
+<h2 id="the-rule">The rule</h2>
+<p><strong>Whoever makes a change updates the documentation in the same pull request.</strong> The reviewer checks that it was done. This applies equally to people and AI assistants.</p>
+<p>There is no automatic update. The website is rebuilt automatically, but only from what is written in <code>docs/</code>.</p>
+<h2 id="when-to-update">When to update</h2>
+<div class="table"><table><thead><tr><th>When this changes</th><th>Check these pages</th></tr></thead><tbody><tr><td>Styles in <code>template/f13ldman.css</code></td><td><a href="authoring.html#named-styles">Named styles</a> and <a href="guide/edit/colour-text.html#colours">Colour text</a></td></tr>
+<tr><td>Scripts or GramFrame</td><td><a href="interactive-features.html">Interactive features</a>, including the GramFrame version</td></tr>
+<tr><td>Template settings, in <code>f13ldMan.opt</code></td><td><a href="publishing-template.html#settings">The publishing template</a> and <a href="guide/publish/protective-marking.html">Protective marking</a></td></tr>
+<tr><td>Scenarios, filters or output folders, in an <code>.xpr</code> file</td><td><a href="guide/publish/publish.html">Publish</a>, <a href="guide/publish/leave-content-out.html">Leave content out</a> and <a href="publishing-and-release.html">Publishing and release</a></td></tr>
+<tr><td>The Oxygen version</td><td><a href="technologies.html#oxygen-xml-editor">Technologies</a>, then <strong>every page</strong> of the <a href="guide/index.html">user guide</a>, because menus and windows may differ</td></tr>
+<tr><td>Folders or file names</td><td><a href="index.html#repository-map">Repository map</a> and <a href="guide/start/open-project.html">Open the project</a></td></tr>
+<tr><td>Workflows, tests or releases</td><td><a href="publishing-and-release.html">Publishing and release</a> and the <a href="maintenance.html">Maintenance guide</a></td></tr>
+<tr><td>A page added to or removed from a publication</td><td><a href="publications.html#side-by-side">The publications</a>, for the page counts</td></tr>
+<tr><td>A decision, or the reason for one</td><td><a href="strategies.html">Strategies</a>. Record the new reason, not only the new fact</td></tr>
+<tr><td>An author is confused, or a step doesn&#39;t work</td><td>The user guide page for that task</td></tr></tbody></table></div>
+<p>Ordinary content edits don&#39;t need a documentation change.</p>
+<h2 id="when-to-review">When to review</h2>
+<p>Some changes slip through, so read the pages through at two points:</p>
+<ul>
+<li><strong>At each Oxygen upgrade.</strong> An author follows the user guide in the new version, and corrects any step or screenshot that no longer matches.</li>
+<li><strong>At each minor or major template release.</strong> The person preparing it checks the pages in the table above against what changed since the last one.</li>
+</ul>
+<h2 id="how-to-update-a-page">How to update a page</h2>
+<ol>
+<li><p>Edit the Markdown file in <code>docs/</code>. Every published page has a link to its file at the bottom. A small correction can be made on GitHub, with the pencil icon.</p>
+</li>
+<li><p>For anything larger, build the pages and look at them:</p>
+<pre><code>npm run docs
+npx serve dist/docs</code></pre>
+</li>
+<li><p>Open a pull request. A comment on it links to a preview.</p>
+</li>
+<li><p>Merge it. The website updates within a few minutes.</p>
+</li>
+</ol>
+<p>The output in <code>dist/</code> isn&#39;t committed.</p>
+<h3 id="add-move-or-remove-a-page">Add, move or remove a page</h3>
+<p>Change the navigation tree too: <code>NAVIGATION</code>, in <a href="https://github.com/DeepBlueCLtd/Fi3ldMan/blob/main/.github/scripts/build-docs.mjs"><code>build-docs.mjs</code></a>. In the user guide, keep to one task on each page, and add the page to the <a href="guide/index.html">list of tasks</a>.</p>
+<p>Search uses an index built with the pages. It has one entry for each heading, so use headings that say what the section is about.</p>
+<h3 id="add-or-replace-a-screenshot">Add or replace a screenshot</h3>
+<p>Put it in <code>docs/images/</code>, and describe it in the alt text. <strong>Check it first for names, file paths, markings and real content, because the site is public.</strong> Crop these out. Don&#39;t cover them with a shape, because the original may still be underneath.</p>
+<h2 id="pull-requests-show-the-change">Pull requests: show the change</h2>
+<p>A new pull request starts from a <a href="https://github.com/DeepBlueCLtd/Fi3ldMan/blob/main/.github/pull_request_template.md">template</a>. It asks for <strong>images that let the reviewer check the change without running it</strong>:</p>
+<ul>
+<li><strong>A visible change:</strong> before and after, taken at the same size. Say what to look at.</li>
+<li><strong>A new feature:</strong> each main state, and a phone-sized view if the layout changes.</li>
+<li><strong>Nothing to see:</strong> test output, a diagram or a sample of the result.</li>
+</ul>
+<p>Take the images from the real output. If it hasn&#39;t been republished from Oxygen yet, say so, and don&#39;t present a mock-up as the result. Check every image for names, file paths and real content, because the repository is public.</p>
+<p><strong>Adding an image.</strong> On GitHub, drag it into the description. An AI assistant can&#39;t do that, so it commits the image to the pull request&#39;s branch, deletes it in the next commit, and links to the first commit: <code>https://raw.githubusercontent.com/DeepBlueCLtd/Fi3ldMan/&lt;commit&gt;/&lt;path&gt;</code>. The link keeps working and the image doesn&#39;t stay in the project.</p>
+<h2 id="what-is-checked-for-you">What is checked for you</h2>
+<div class="table"><table><thead><tr><th>Check</th><th>When</th><th>Finds</th></tr></thead><tbody><tr><td>The build (<code>npm run docs</code>)</td><td>Every pull request that changes <code>docs/</code>, and every update of the site</td><td>Links to missing files or headings, missing images or alt text, pages left out of the tree</td></tr>
+<tr><td>A reminder comment</td><td>A pull request that changes the template, an Oxygen project or a workflow, but not <code>docs/</code></td><td>Documentation that may have been forgotten</td></tr></tbody></table></div>
+<p>The reminder doesn&#39;t block a merge, because some changes need no documentation. <strong>Neither check can tell whether what a page says is still true.</strong> Only the author and reviewer can.</p>
+<h2 id="one-copy">One copy</h2>
+<p>These pages replace the &quot;FieldMan User Guide&quot; slides. Make corrections here, not in the slides, so that there is only one version to keep right.</p>
+<p>The notes in <code>context-docs/</code> are different. They record how something was worked out at the time, and don&#39;t need updating when things change.</p>
+
+</div>
+<footer>Rendered from <a href="https://github.com/DeepBlueCLtd/Fi3ldMan/blob/main/docs/updating-docs.md">docs/updating-docs.md</a>. Edit it there.</footer>
+</main>
+</div>
+<script src="./search-index.js"></script>
+<script src="./docs-search.js" data-root="./"></script>
+</body>
+</html>
