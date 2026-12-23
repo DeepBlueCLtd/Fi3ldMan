@@ -11,6 +11,15 @@ nav li a{display:block;padding:.3rem .6rem;border-radius:5px;text-decoration:non
 nav li a:hover{background:var(--panel)}
 nav li a[aria-current]{background:#e3ecf6;color:#24557f;font-weight:600}
 main{padding:2rem 2.5rem 4rem;min-width:0}
+main img{max-width:100%;height:auto;border:1px solid var(--rule);border-radius:4px}
+#search{margin-top:1rem}
+#search input{width:100%;font:inherit;font-size:.94rem;padding:.4rem .6rem;border:1px solid #8a95a3;border-radius:5px;color:inherit;background:#fff}
+#results ol{list-style:none;padding:0}
+#results li{padding:.9rem 0;border-top:1px solid var(--rule)}
+#results li a{font-weight:600}
+#results li span{color:var(--muted);font-size:.875rem;margin-left:.6rem}
+#results li p{margin:.25rem 0 0;font-size:.94rem;overflow-wrap:anywhere}
+mark{background:#ffe9a8;color:inherit}
 h1{font-size:1.9rem;line-height:1.25;margin:0 0 1rem}
 h2{font-size:1.35rem;margin:2.5rem 0 .75rem;padding-bottom:.3rem;border-bottom:1px solid var(--rule)}
 h3{font-size:1.08rem;margin:1.75rem 0 .5rem}

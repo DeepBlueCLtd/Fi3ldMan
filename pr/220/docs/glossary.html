@@ -11,6 +11,9 @@
 <div class="layout">
 <nav aria-label="Documentation">
 <a class="home" href="../index.html">&larr; Fi3ldMan site</a>
+<form id="search" role="search" hidden>
+<input type="search" name="q" placeholder="Search" aria-label="Search the documentation" autocomplete="off">
+</form>
 <ul>
 <li><a href="index.html">Overview</a></li>
 <li><a href="publications.html">The publications</a></li>
@@ -25,6 +28,8 @@
 </ul>
 </nav>
 <main>
+<div id="results" hidden></div>
+<div id="article">
 <h1 id="glossary">Glossary</h1>
 <h2 id="publications-and-content">Publications and content</h2>
 <div class="table"><table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>Pub-5</td><td>The reference manual, organised by country</td></tr>
@@ -64,8 +69,11 @@
 <tr><td>Air-gapped network</td><td>The separate network, without internet, that holds the real publications</td></tr>
 <tr><td>Gateway</td><td>The one-way route for files into that network</td></tr></tbody></table></div>
 
+</div>
 <footer>Rendered from <a href="https://github.com/DeepBlueCLtd/Fi3ldMan/blob/main/docs/glossary.md">docs/glossary.md</a>. Edit it there.</footer>
 </main>
 </div>
+<script src="search-index.js"></script>
+<script src="docs-search.js"></script>
 </body>
 </html>

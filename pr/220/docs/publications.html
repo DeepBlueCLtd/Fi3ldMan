@@ -11,6 +11,9 @@
 <div class="layout">
 <nav aria-label="Documentation">
 <a class="home" href="../index.html">&larr; Fi3ldMan site</a>
+<form id="search" role="search" hidden>
+<input type="search" name="q" placeholder="Search" aria-label="Search the documentation" autocomplete="off">
+</form>
 <ul>
 <li><a href="index.html">Overview</a></li>
 <li><a href="publications.html" aria-current="page">The publications</a></li>
@@ -25,6 +28,8 @@
 </ul>
 </nav>
 <main>
+<div id="results" hidden></div>
+<div id="article">
 <h1 id="the-publications">The publications</h1>
 <p>Three publications share one template, one publishing tool and one deployment route. They differ in content, in how readers use them, and in how filtering is applied.</p>
 <h2 id="side-by-side">Side by side</h2>
@@ -64,8 +69,11 @@
 <li><strong>Mockups.</strong> Hand-built prototypes from before Pub-9/10 were in DITA, and experiments with dynamic tables.</li>
 </ul>
 
+</div>
 <footer>Rendered from <a href="https://github.com/DeepBlueCLtd/Fi3ldMan/blob/main/docs/publications.md">docs/publications.md</a>. Edit it there.</footer>
 </main>
 </div>
+<script src="search-index.js"></script>
+<script src="docs-search.js"></script>
 </body>
 </html>

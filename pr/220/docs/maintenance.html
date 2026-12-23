@@ -11,6 +11,9 @@
 <div class="layout">
 <nav aria-label="Documentation">
 <a class="home" href="../index.html">&larr; Fi3ldMan site</a>
+<form id="search" role="search" hidden>
+<input type="search" name="q" placeholder="Search" aria-label="Search the documentation" autocomplete="off">
+</form>
 <ul>
 <li><a href="index.html">Overview</a></li>
 <li><a href="publications.html">The publications</a></li>
@@ -25,6 +28,8 @@
 </ul>
 </nav>
 <main>
+<div id="results" hidden></div>
+<div id="article">
 <h1 id="maintenance-guide">Maintenance guide</h1>
 <p>For anyone changing the repository, whether a person or an AI assistant. It lists the rules that aren&#39;t obvious from the files, common tasks, and faults that have caught people out.</p>
 <h2 id="before-you-change-anything">Before you change anything</h2>
@@ -53,7 +58,7 @@
 <p>Edit the Markdown in <code>docs/</code>, then build and view it:</p>
 <pre><code>npm run docs
 npx serve dist/docs</code></pre>
-<p>The build fails if a link points to a missing file or heading. To add a page, also add it to <code>PAGES</code> in <a href="https://github.com/DeepBlueCLtd/Fi3ldMan/blob/main/.github/scripts/build-docs.mjs"><code>build-docs.mjs</code></a>. GitHub renders the pages for the site when <code>docs/</code> changes on <code>main</code>. The output in <code>dist/</code> isn&#39;t committed.</p>
+<p>The build fails if a link points to a missing file or heading. To add a page, also add it to <code>PAGES</code> in <a href="https://github.com/DeepBlueCLtd/Fi3ldMan/blob/main/.github/scripts/build-docs.mjs"><code>build-docs.mjs</code></a>. The search box works from an index built at the same time, one entry for each heading, so descriptive headings make pages easier to find. GitHub renders the pages for the site when <code>docs/</code> changes on <code>main</code>. The output in <code>dist/</code> isn&#39;t committed.</p>
 <h3 id="update-gramframe">Update GramFrame</h3>
 <ol>
 <li>Download a release of <a href="https://github.com/DeepBlueCLtd/GramFrame/releases">GramFrame</a>. Don&#39;t build it yourself, because only releases carry a version number.</li>
@@ -91,8 +96,11 @@ npx serve dist/docs</code></pre>
 <h2 id="keeping-these-pages-true">Keeping these pages true</h2>
 <p>Update <code>docs/</code> in the same pull request as the change it describes. The details most likely to go stale are page counts, version numbers, scenario names and the table of settings. When a decision changes, update <a href="strategies.html">Strategies</a> with the new reason, not only the new fact.</p>
 
+</div>
 <footer>Rendered from <a href="https://github.com/DeepBlueCLtd/Fi3ldMan/blob/main/docs/maintenance.md">docs/maintenance.md</a>. Edit it there.</footer>
 </main>
 </div>
+<script src="search-index.js"></script>
+<script src="docs-search.js"></script>
 </body>
 </html>

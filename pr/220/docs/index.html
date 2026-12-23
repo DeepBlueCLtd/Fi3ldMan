@@ -11,6 +11,9 @@
 <div class="layout">
 <nav aria-label="Documentation">
 <a class="home" href="../index.html">&larr; Fi3ldMan site</a>
+<form id="search" role="search" hidden>
+<input type="search" name="q" placeholder="Search" aria-label="Search the documentation" autocomplete="off">
+</form>
 <ul>
 <li><a href="index.html" aria-current="page">Overview</a></li>
 <li><a href="publications.html">The publications</a></li>
@@ -25,6 +28,8 @@
 </ul>
 </nav>
 <main>
+<div id="results" hidden></div>
+<div id="article">
 <h1 id="fi3ldman-system-documentation">Fi3ldMan system documentation</h1>
 <p>Fi3ldMan turns structured technical content into interactive web manuals. Authors write in DITA, an XML standard for technical documentation. Oxygen XML Editor converts it to a static website. A shared publishing template adds the Fi3ldMan look, protective markings and interactive analysis tools.</p>
 <p>These pages explain how the system works, which technologies it uses, and why it is built this way. They cover all three publications, and say so where they differ.</p>
@@ -66,9 +71,12 @@
 <tr><td><a href="https://github.com/DeepBlueCLtd/Fi3ldMan/tree/main/context-docs"><code>context-docs/</code></a></td><td>Detailed working notes and decision records</td></tr>
 <tr><td><a href="https://github.com/DeepBlueCLtd/Fi3ldMan/tree/main/archive"><code>archive/</code></a></td><td>Superseded material, kept for reference</td></tr></tbody></table></div>
 
+</div>
 <footer>Rendered from <a href="https://github.com/DeepBlueCLtd/Fi3ldMan/blob/main/docs/README.md">docs/README.md</a>. Edit it there.</footer>
 </main>
 </div>
+<script src="search-index.js"></script>
+<script src="docs-search.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.min.js" integrity="sha384-EOXBFmc3gx5mb+vn0vPvvGqACToJD24hhacX5Yx+8NUUQrHIle/Qi5Bg9o3zKwW2" crossorigin="anonymous"></script>
 <script>window.mermaid && mermaid.initialize({ startOnLoad: true, theme: 'neutral' })</script>
 </body>

@@ -11,6 +11,9 @@
 <div class="layout">
 <nav aria-label="Documentation">
 <a class="home" href="../index.html">&larr; Fi3ldMan site</a>
+<form id="search" role="search" hidden>
+<input type="search" name="q" placeholder="Search" aria-label="Search the documentation" autocomplete="off">
+</form>
 <ul>
 <li><a href="index.html">Overview</a></li>
 <li><a href="publications.html">The publications</a></li>
@@ -25,6 +28,8 @@
 </ul>
 </nav>
 <main>
+<div id="results" hidden></div>
+<div id="article">
 <h1 id="technologies">Technologies</h1>
 <p>This page introduces each technology in the system: what it is, what Fi3ldMan uses it for, and where to learn more. No prior knowledge is assumed.</p>
 <h2 id="at-a-glance">At a glance</h2>
@@ -73,8 +78,11 @@
 <h3 id="nodejs">Node.js</h3>
 <p>Needed on a developer&#39;s machine to run Playwright, to serve the site locally and to build these pages. Authors who only write and publish don&#39;t need it. The air-gapped network doesn&#39;t have it.</p>
 
+</div>
 <footer>Rendered from <a href="https://github.com/DeepBlueCLtd/Fi3ldMan/blob/main/docs/technologies.md">docs/technologies.md</a>. Edit it there.</footer>
 </main>
 </div>
+<script src="search-index.js"></script>
+<script src="docs-search.js"></script>
 </body>
 </html>
